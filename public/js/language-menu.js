@@ -23,7 +23,7 @@ export function buildLanguageMenu(doc, { lang, t, onSelect }) {
   const root = h(doc, "span", { class: "lang-menu" });
   const label = (code) => t(`lang.${code}`);
   const content = (code) => [flagElement(doc, code), h(doc, "span", { class: "code" }, code.toUpperCase())].filter(Boolean);
-  const button = h(doc, "button", { type: "button", class: "cur", lang, "data-ui": "lang-button", "aria-haspopup": "listbox", "aria-expanded": "false", title: t("lang.label"), "aria-label": `${t("lang.label")}: ${label(lang)}` }, ...content(lang));
+  const button = h(doc, "button", { type: "button", class: "cur", lang, "data-ui": "lang-button", "aria-haspopup": "listbox", "aria-expanded": "false", "data-hover-title": t("lang.label"), "data-hover-text": t("lang.tip"), "data-hover-close-on-click": "", "aria-label": `${t("lang.label")}: ${label(lang)}` }, ...content(lang));
   const list = h(doc, "ul", { role: "listbox", "aria-label": t("lang.label") });
   list.hidden = true;
   const items = options.map((code) => {

@@ -2412,8 +2412,14 @@
   "view.label": "Pohled",
   "view.simple": "Jednoduchý",
   "view.full": "Úplný",
-  "view.simpleHint": "Na každé obrazovce ukáže méně",
-  "view.fullHint": "Ukáže všechno",
+  "view.simpleHint": "Jednoduchý pohled: každá obrazovka ukáže jen to, co potřebuje první běh. Vytvořit má tři kroky s hotovými týmy, Přehrání dvě záložky (Kroky a Výstup) a stručnou kartu kroku. Pokročilá nastavení a podrobnosti jsou skryté, ne odebrané. Přepnout můžeš kdykoli.",
+  "view.fullHint": "Úplný pohled: každá obrazovka ukáže všechno. Vytvořit nabízí všechna nastavení (paměť, limity, nástroje, skills, vlastní agenty) a Přehrání má šest záložek s přesnými zprávami, tokeny, kontextem a nastavením každého volání. Zvol ho, když se chceš podívat dovnitř.",
+  "lang.tip": "Jazyk celého webu: nabídky, články i texty běhů v knihovně. Seznam ukazuje jazyky, které jsou hotové. Tvoje volba se pamatuje v tomto prohlížeči.",
+  "menu.playTip": "Vytvoř si vlastní tým agentů, spusť ho a přehraj krok za krokem. Záložka Knihovna obsahuje nahrané běhy k prohlédnutí.",
+  "menu.learnTip": "Krátké články a malé laboratoře o tom, jak agenti spolupracují: router, supervisor, handoff a další vzory.",
+  "menu.helpTip": "Jak používat Laboratoř, klíče, limity a náklady, a odpovědi na časté problémy.",
+  "menu.aboutTip": "Co je Agent Atlas, kdo ho dělá a proč.",
+  "menu.settingsTip": "Tvoje klíče a poskytovatelé, jazyk, pohled, limity, záloha a export tvých dat.",
   "sc.defaultSettings": "Používáš výchozí nastavení agentů.",
   "sc.showFull": "Zobrazit úplný pohled pro kontext, zprávy a volání API."
 }

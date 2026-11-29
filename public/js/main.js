@@ -122,7 +122,11 @@ function renderChrome(route) {
           href: item.href,
           class: item.icon ? "menu-icon" : undefined,
           "aria-label": item.icon ? t(item.key) : undefined,
-          title: item.icon ? t(item.key) : undefined,
+          // Every menu item says what is behind it; the card goes away with the click.
+          "data-ui": `menu-${item.route}`,
+          "data-hover-title": t(item.key),
+          "data-hover-text": t(`${item.key}Tip`),
+          "data-hover-close-on-click": "",
           "aria-current": item.route === active ? "page" : undefined,
         },
         item.icon ?? t(item.key),
@@ -140,7 +144,7 @@ function renderChrome(route) {
   viewSwitcher.setAttribute("aria-label", t("view.label"));
   viewSwitcher.replaceChildren(
     ...["simple", "full"].map((mode) => {
-      const button = h(doc, "button", { type: "button", "data-view": mode, "aria-pressed": String(settings.get().viewMode === mode), title: t(`view.${mode}Hint`) }, t(`view.${mode}`));
+      const button = h(doc, "button", { type: "button", "data-view": mode, "aria-pressed": String(settings.get().viewMode === mode), "data-ui": `view-${mode}`, "data-hover-title": t(`view.${mode}`), "data-hover-text": t(`view.${mode}Hint`), "data-hover-close-on-click": "" }, t(`view.${mode}`));
       button.addEventListener("click", () => switchView(mode));
       return button;
     }),

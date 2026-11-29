@@ -2411,8 +2411,14 @@
   "view.label": "View",
   "view.simple": "Simple",
   "view.full": "Full",
-  "view.simpleHint": "Show less on each screen",
-  "view.fullHint": "Show everything",
+  "view.simpleHint": "Simple view: every screen shows only what a first run needs. Create has three steps with ready teams, Replay has two tabs (Steps and Output) and a short step card. Advanced settings and details are hidden, not removed. You can switch at any time.",
+  "view.fullHint": "Full view: every screen shows everything. Create offers all settings (memory, limits, tools, skills, your own agents), and Replay has six tabs with the exact messages, tokens, context and settings of every call. Choose it when you want to look inside.",
+  "lang.tip": "Language of the whole site: menus, articles and the texts of the library runs. The list shows the languages that are ready. Your choice is remembered in this browser.",
+  "menu.playTip": "Create your own team of agents, run it and replay it step by step. The Library tab holds recorded runs to watch.",
+  "menu.learnTip": "Short articles and small labs on how agents work together: router, supervisor, handoff and the other patterns.",
+  "menu.helpTip": "How to use the Lab, keys, limits and costs, and answers to common problems.",
+  "menu.aboutTip": "What Agent Atlas is, who makes it and why.",
+  "menu.settingsTip": "Your keys and providers, language, view, limits, backup and export of your data.",
   "sc.defaultSettings": "You are using the default settings of the agents.",
   "sc.showFull": "Show the full view for the context, the messages and the API calls."
 }
