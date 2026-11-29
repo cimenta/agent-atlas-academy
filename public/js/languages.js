@@ -11,7 +11,7 @@
 export const LANGUAGES = {
   en: { name: "English", intl: "en-US", wiki: "en", promptName: "English", charsPerToken: 4, listSeparator: ", ", status: "complete", ui: "locales/en.json" },
   cs: { name: "Čeština", intl: "cs-CZ", wiki: "cs", promptName: "Czech", charsPerToken: 2.6, listSeparator: "; ", status: "complete", ui: "locales/cs.json" },
-  sk: { name: "Slovenčina", intl: "sk-SK", wiki: "sk", promptName: "Slovak", charsPerToken: 2.7, listSeparator: "; ", status: "draft", ui: "lang/sk/ui.json" },
+  sk: { name: "Slovenčina", intl: "sk-SK", wiki: "sk", promptName: "Slovak", charsPerToken: 2.7, listSeparator: "; ", status: "complete", ui: "lang/sk/ui.json" },
 };
 
 const CODE = /^[a-z]{2,3}$/;

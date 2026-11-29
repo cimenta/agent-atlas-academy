@@ -5,12 +5,18 @@ import { languageMenuOptions, moveFocus } from "../public/js/language-menu.js";
 import { FLAGS, hasFlag } from "../public/js/flags.js";
 
 test("the menu lists the complete languages in registry order", () => {
-  assert.deepEqual(languageMenuOptions("en"), ["en", "cs"]);
+  assert.deepEqual(languageMenuOptions("en"), ["en", "cs", "sk"]);
 });
 
 test("a draft language in use stays in the menu so the student can see where they are", () => {
-  assert.deepEqual(languageMenuOptions("sk"), ["en", "cs", "sk"]);
-  assert.deepEqual(languageMenuOptions("xx"), ["en", "cs"]);
+  LANGUAGES.sk.status = "draft";
+  try {
+    assert.deepEqual(languageMenuOptions("en"), ["en", "cs"]);
+    assert.deepEqual(languageMenuOptions("sk"), ["en", "cs", "sk"]);
+    assert.deepEqual(languageMenuOptions("xx"), ["en", "cs"]);
+  } finally {
+    LANGUAGES.sk.status = "complete";
+  }
 });
 
 test("the focus moves with the arrows and wraps round", () => {

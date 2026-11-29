@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { LANGUAGES, listedLanguages, isKnownLanguage, languageInfo, intlLocale } from "../public/js/languages.js";
 
 test("the listed languages are the complete ones", () => {
-  assert.deepEqual(listedLanguages(), ["en", "cs"]);
+  assert.deepEqual(listedLanguages(), ["en", "cs", "sk"]);
 });
 
 test("intlLocale gives the Intl locale of a language and English for an unknown one", () => {

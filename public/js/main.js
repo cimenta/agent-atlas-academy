@@ -257,6 +257,13 @@ async function switchView(mode) {
 async function switchLanguage(code) {
   lang = code;
   store.set(code);
+  // A ?lang= in the address would win over the choice on the next load, so a choice made in the menu replaces it.
+  const params = new URLSearchParams(globalThis.location?.search ?? "");
+  if (params.has("lang")) {
+    params.delete("lang");
+    const query = params.toString();
+    globalThis.history?.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
+  }
   translator = createTranslator(code === "en" ? englishDict : await loadDictionary(code, fetchFn), englishDict);
   await renderRoute(false);
 }

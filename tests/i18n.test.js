@@ -11,12 +11,13 @@ import {
   loadDictionary,
 } from "../public/js/i18n.js";
 import { checkUi } from "../scripts/i18n/check.js";
+import { languageInfo } from "../public/js/languages.js";
 
-const localesDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "locales");
-const readLocale = (lang) => JSON.parse(readFileSync(join(localesDir, `${lang}.json`), "utf8"));
+const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+const readLocale = (lang) => JSON.parse(readFileSync(join(publicDir, languageInfo(lang).ui), "utf8"));
 
-test("English and Czech are supported", () => {
-  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "cs"]);
+test("English, Czech and Slovak are supported", () => {
+  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "cs", "sk"]);
 });
 
 test("resolveLocale prefers a supported saved choice", () => {
