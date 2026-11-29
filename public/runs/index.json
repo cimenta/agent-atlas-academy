@@ -5,7 +5,7 @@
       "title": "Explain in three sentences, for a ten-year-old, why the sky …",
       "pattern": "sequential",
       "language": "en",
-      "timeScale": 3,
+      "timeScale": 1.5,
       "home": true,
       "provider": "cloudflare",
       "outcome": "finished",
