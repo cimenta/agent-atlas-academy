@@ -1,9 +1,42 @@
 export const SPEEDS = [0.25, 0.5, 1, 2];
 
+// The way replays wait between events comes from the settings (the page gives a function that reads them). Without one, a player uses its own
+// limit and the timeScale of the run.
+let policySource = null;
+export function setPlaybackPolicy(source) {
+  policySource = typeof source === "function" ? source : null;
+}
+
+// What the settings mean for a player: the longest wait of one pause (ms), how many times faster it plays and whether it starts by hand.
+export function playbackPolicy(playback) {
+  switch (playback?.mode) {
+    case "slow":
+      return { maxGapMs: playback.slowCap * 1000, factor: 1, manual: false };
+    case "fast":
+      return { maxGapMs: 2000, factor: playback.fastFactor, manual: false };
+    case "real":
+      return { maxGapMs: Infinity, factor: 1, manual: false };
+    case "manual":
+      return { maxGapMs: 2000, factor: 1, manual: true };
+    default:
+      return { maxGapMs: (playback?.normalCap ?? 2) * 1000, factor: 1, manual: false };
+  }
+}
+
+// True when the settings say a replay does not start by itself.
+export function playbackIsManual() {
+  return policySource ? Boolean(policySource()?.manual) : false;
+}
+
 const validSpeed = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
 
 export function createPlayer({ events, clock, maxGapMs = 2000, speeds = SPEEDS, speed = 1, timeScale = 1, live = false }) {
-  const scale = validSpeed(timeScale) ? timeScale : 1;
+  const ownScale = validSpeed(timeScale) ? timeScale : 1;
+  // The wait before the next event: a pause cut to the limit, divided by the speed. The settings (when the page gave them) win over the run.
+  const waitFor = (gap) => {
+    const policy = policySource ? policySource() : null;
+    return Math.min(gap, policy ? policy.maxGapMs : maxGapMs) / (currentSpeed * (policy ? policy.factor : ownScale));
+  };
   let isLive = Boolean(live);
   let following = true;
   let cursor = 0;
@@ -43,7 +76,7 @@ export function createPlayer({ events, clock, maxGapMs = 2000, speeds = SPEEDS, 
       playing = false;
       return;
     }
-    timer = clock.setTimeout(step, Math.min(gapBefore(cursor), maxGapMs) / (currentSpeed * scale));
+    timer = clock.setTimeout(step, waitFor(gapBefore(cursor)));
   }
 
   function step() {
@@ -68,7 +101,7 @@ export function createPlayer({ events, clock, maxGapMs = 2000, speeds = SPEEDS, 
     // How long the player waits before it shows the next event (0 when it is not playing): the timeline glides over this time.
     get stepDelay() {
       if (!playing || cursor >= events.length) return 0;
-      return Math.min(gapBefore(cursor), maxGapMs) / (currentSpeed * scale);
+      return waitFor(gapBefore(cursor));
     },
     get finished() {
       return isFinished();

@@ -4,7 +4,7 @@ import { providerSpec, freeSlotOf } from "../engine/providers.js";
 import { h } from "../dom.js";
 import { helpIcon } from "../help-popup.js";
 import { validateRun } from "../run-schema.js";
-import { createPlayer } from "./player.js";
+import { createPlayer, playbackIsManual } from "./player.js";
 import { debateProgress, deriveInspector, designLabel, evaluatorProgress, handoffOutcome, handoffProgress, handoffSender, loopOutcome, routerChoice, routerEnd, votingEnd, votingTally, partsOf, planOf, runsOfNode, dynamicEnd, createdOf, refusalsOf } from "./inspect-model.js";
 import { createdPanel } from "./created-view.js";
 import { designWithCreated } from "../engine/created.js";
@@ -1128,7 +1128,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
 
   const unsubscribe = player.subscribe(render);
   render();
-  if (autoStart) player.play();
+  if (autoStart && !playbackIsManual()) player.play();
 
   return {
     player,

@@ -1,6 +1,7 @@
 // The settings page: API key handling, the harness (limits and fixed rules) and local data.
 import { intlLocale } from "./languages.js";
-import { HOVER_TYPES } from "./storage/settings.js";
+import { HOVER_TYPES, PLAYBACK_CHOICES } from "./storage/settings.js";
+import { playbackPolicy } from "./replay/player.js";
 import { languageMenuOptions } from "./language-menu.js";
 import { tPlural } from "./plural.js";
 import { renderSkillsSettings } from "./skills-settings.js";
@@ -686,13 +687,6 @@ export function renderSettings(ctx) {
     say(t(libraryHelpBox.checked ? "settings.libraryHelpOn" : "settings.libraryHelpOff"));
   });
 
-  // Where the player buttons sit.
-  const layoutSelect = h(doc, "select", { id: "set-player-layout", "data-ui": "player-layout-select" }, h(doc, "option", { value: "side" }, t("settings.playerSide")), h(doc, "option", { value: "bar" }, t("settings.playerBar")));
-  layoutSelect.value = settings.get().playerLayout;
-  layoutSelect.addEventListener("change", () => {
-    settings.setPlayerLayout(layoutSelect.value);
-    say(t("settings.playerSaved"));
-  });
 
   // Which layout the Create page has: the guided steps or the workspace.
   // On a phone the language menu is not in the header, so the language is chosen here (the section is hidden on wider screens).
@@ -765,7 +759,128 @@ export function renderSettings(ctx) {
     h(doc, "div", { class: "field checkbox" }, libraryHelpBox, h(doc, "label", { for: "set-library-help" }, t("settings.libraryHelpLabel"))),
   );
   const hintsPane = h(doc, "div", { "data-ui": "hints-pane" }, hoverMaster.node, subTabs([["cards", "settings.hoverTabCards", hoverCardsPane], ["other", "settings.hoverTabOther", hoverOtherPane]], "cards", "hover-tab"), hoverCardsPane, hoverOtherPane);
-  const playerPane = h(doc, "div", { "data-ui": "player-pane" }, h(doc, "h3", {}, t("settings.playerHeading"), help("settings-player", t("settings.playerHeading"))), h(doc, "p", {}, t("settings.playerIntro")), field("set-player-layout", t("settings.playerLabel"), layoutSelect));
+  // Player: the layout of the controls (two cards with a small picture), and how a replay waits between the events of a record (five cards, a number in
+  // the card that has one, and a preview with a table of the real time against the time with this setting).
+  const miniPicture = (kind) => h(doc, "div", { class: `mini ${kind}`, "aria-hidden": "true" }, h(doc, "div", { class: "dg" }, "—"), h(doc, "div", { class: "ct" }, h(doc, "i"), h(doc, "i"), h(doc, "i"), h(doc, "i"), ...(kind === "bar" ? [h(doc, "span", { class: "rng" })] : [])));
+  const layoutCards = ["bar", "side"].map((kind) => {
+    const card = h(doc, "button", { type: "button", class: "opt2", role: "radio", "data-ui": `player-layout-${kind}`, "data-layout": kind }, miniPicture(kind), h(doc, "b", {}, t(kind === "bar" ? "settings.playerBar" : "settings.playerSide")), h(doc, "span", { class: "d" }, t(`settings.layoutDesc.${kind}`)));
+    card.addEventListener("click", () => {
+      settings.setPlayerLayout(kind);
+      paintLayout();
+      say(t("settings.playerSaved"));
+    });
+    return card;
+  });
+  const paintLayout = () => {
+    for (const card of layoutCards) {
+      const on = card.getAttribute("data-layout") === settings.get().playerLayout;
+      card.classList.toggle("on", on);
+      card.setAttribute("aria-checked", String(on));
+    }
+  };
+  paintLayout();
+  const layoutPane = h(doc, "div", { "data-ui": "player-layout-pane" }, h(doc, "p", {}, t("settings.playerIntro")), h(doc, "div", { class: "lay", role: "radiogroup", "aria-label": t("settings.playerLabel") }, ...layoutCards));
+
+  const EXAMPLE = [["Researcher", 12.3], ["Writer", 19.4]];
+  const PLAYBACK_CARDS = [
+    { id: "slow", param: "slowCap", unit: "s" },
+    { id: "normal", param: "normalCap", unit: "s" },
+    { id: "fast", param: "fastFactor", unit: "x" },
+    { id: "real" },
+    { id: "manual" },
+  ];
+  const num = (x) => x.toLocaleString(intlLocale(ctx.lang), { maximumFractionDigits: 1, minimumFractionDigits: x < 10 && x % 1 !== 0 ? 1 : 0 });
+  let previewSpeed = 1;
+  const waitOf = (gap) => {
+    const playback = settings.get().playback;
+    if (playback.mode === "manual") return null;
+    const policy = playbackPolicy(playback);
+    return Math.min(gap, policy.maxGapMs / 1000) / (policy.factor * previewSpeed);
+  };
+  const showSeconds = (x) => (x === null ? t("settings.playback.byHand") : `${num(x)} s`);
+  const afterCells = [...EXAMPLE.map(() => h(doc, "td", {})), h(doc, "td", {})];
+  const bars = EXAMPLE.map(() => h(doc, "i"));
+  let timers = [];
+  const manualNote = h(doc, "p", { class: "note", hidden: true }, t("settings.playback.manualNote"));
+  const paintPreview = () => {
+    const waits = EXAMPLE.map(([, gap]) => waitOf(gap));
+    waits.forEach((w, i) => afterCells[i].replaceChildren(h(doc, "b", {}, showSeconds(w))));
+    afterCells[EXAMPLE.length].replaceChildren(h(doc, "b", {}, showSeconds(waits.some((w) => w === null) ? null : waits.reduce((a, b) => a + b, 0))));
+    manualNote.hidden = settings.get().playback.mode !== "manual";
+  };
+  const playPreview = () => {
+    timers.forEach((id) => doc.defaultView.clearTimeout(id));
+    timers = [];
+    bars.forEach((bar) => {
+      bar.style.transition = "none";
+      bar.style.width = "0";
+    });
+    let at = 0;
+    EXAMPLE.forEach(([, gap], i) => {
+      const w = waitOf(gap);
+      if (w === null) return;
+      timers.push(
+        doc.defaultView.setTimeout(() => {
+          bars[i].style.transition = `width ${w}s linear`;
+          bars[i].style.width = "100%";
+        }, at * 1000 + 20),
+      );
+      at += w;
+    });
+  };
+  const speedSelect = h(doc, "select", { id: "set-preview-speed", "data-ui": "playback-preview-speed" }, ...[0.5, 1, 2].map((v) => h(doc, "option", { value: String(v) }, `${num(v)} x`)));
+  speedSelect.value = "1";
+  speedSelect.addEventListener("change", () => {
+    previewSpeed = Number(speedSelect.value);
+    paintPreview();
+  });
+  const previewButton = h(doc, "button", { type: "button", "data-ui": "playback-preview-play" }, t("settings.playback.previewPlay"));
+  previewButton.addEventListener("click", playPreview);
+  const playbackCards = PLAYBACK_CARDS.map(({ id, param, unit }) => {
+    const select = param ? h(doc, "select", { "data-ui": `playback-${param}`, "aria-label": t(`settings.playback.${id}Param`) }, ...PLAYBACK_CHOICES[param].map((v) => h(doc, "option", { value: String(v) }, `${num(v)} ${unit}`))) : null;
+    const card = h(doc, "div", { class: "card2", role: "radio", tabindex: "0", "data-ui": `playback-${id}`, "data-mode": id }, h(doc, "b", {}, t(`settings.playback.${id}`)), h(doc, "span", {}, t(`settings.playback.${id}Desc`)), select ? h(doc, "div", { class: "param" }, h(doc, "span", {}, t(`settings.playback.${id}Param`)), select) : h(doc, "div", { class: "none" }, t("settings.playback.noSetting")));
+    const choose = () => {
+      settings.setPlayback({ mode: id });
+      paintPlayback();
+      say(t("settings.hoverSaved"));
+    };
+    card.addEventListener("click", choose);
+    card.addEventListener("keydown", (event) => {
+      if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        choose();
+      }
+    });
+    if (select) {
+      select.addEventListener("click", (event) => event.stopPropagation());
+      select.addEventListener("change", () => {
+        settings.setPlayback({ mode: id, [param]: Number(select.value) });
+        paintPlayback();
+        say(t("settings.hoverSaved"));
+      });
+    }
+    return { id, param, select, card };
+  });
+  const paintPlayback = () => {
+    const playback = settings.get().playback;
+    for (const { id, param, select, card } of playbackCards) {
+      card.classList.toggle("on", playback.mode === id);
+      card.setAttribute("aria-checked", String(playback.mode === id));
+      if (select) select.value = String(playback[param]);
+    }
+    paintPreview();
+  };
+  const previewTable = h(
+    doc,
+    "table",
+    { class: "pvtab" },
+    h(doc, "thead", {}, h(doc, "tr", {}, h(doc, "th"), h(doc, "th", {}, t("settings.playback.colReal")), h(doc, "th", {}, t("settings.playback.colAfter")))),
+    h(doc, "tbody", {}, ...EXAMPLE.map(([name, gap], i) => h(doc, "tr", {}, h(doc, "th", { scope: "row" }, name), h(doc, "td", {}, `${num(gap)} s`), afterCells[i])), h(doc, "tr", {}, h(doc, "th", { scope: "row" }, t("settings.playback.total")), h(doc, "td", {}, `${num(EXAMPLE.reduce((a, [, g]) => a + g, 0))} s`), afterCells[EXAMPLE.length])),
+  );
+  const preview = h(doc, "div", { class: "preview", "data-ui": "playback-preview" }, h(doc, "strong", {}, t("settings.playback.previewTitle")), " ", previewButton, " ", h(doc, "label", { for: "set-preview-speed" }, t("settings.playback.previewSpeed")), " ", speedSelect, h(doc, "div", { class: "pvgrid" }, h(doc, "div", {}, ...EXAMPLE.map(([name], i) => h(doc, "div", { class: "prow2" }, h(doc, "span", {}, name), h(doc, "div", { class: "bar" }, bars[i])))), previewTable), manualNote);
+  paintPlayback();
+  const playbackPane = h(doc, "div", { "data-ui": "playback-pane" }, h(doc, "p", {}, t("settings.playback.intro")), h(doc, "div", { class: "cards", role: "radiogroup", "aria-label": t("settings.playerSubPlayback") }, ...playbackCards.map((c) => c.card)), preview, h(doc, "p", { class: "note" }, t("settings.playback.note")));
+  const playerPane = h(doc, "div", { "data-ui": "player-pane" }, subTabs([["layout", "settings.playerSubLayout", layoutPane], ["playback", "settings.playerSubPlayback", playbackPane]], "layout", "player-tab"), layoutPane, playbackPane);
   const createPane = h(doc, "div", { "data-ui": "create-pane" }, h(doc, "h3", {}, t("settings.createHeading"), help("settings-create", t("settings.createHeading"))), h(doc, "p", {}, t("settings.createIntro")), field("set-create-layout", t("settings.createLabel"), createLayoutSelect));
   const generalSubTabs = subTabs([["hints", "settings.generalSubHints", hintsPane], ["player", "settings.generalSubPlayer", playerPane], ["create", "settings.generalSubCreate", createPane]], "hints", "general-tab");
 

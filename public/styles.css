@@ -2218,3 +2218,36 @@ button.step.ho-row { background-color: var(--working-bg); border-style: dashed; 
 .field.checkbox.dim { opacity: 0.45; }
 .hover-try { margin: 12px 0 4px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: var(--radius); }
 .hover-try-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* Settings, General, Player: the layout cards and the playback cards with their preview. */
+[data-ui="player-pane"] .lay { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+[data-ui="player-pane"] .opt2 { width: 190px; margin: 0; padding: 8px 10px; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; min-height: 0; }
+[data-ui="player-pane"] .opt2.on, [data-ui="player-pane"] .card2.on { border-color: var(--accent-line); background: var(--accent-bg); }
+[data-ui="player-pane"] .opt2 b { display: block; margin-top: 6px; }
+[data-ui="player-pane"] .opt2 .d { font-size: 0.82rem; color: var(--muted); }
+[data-ui="player-pane"] .mini { display: grid; gap: 4px; height: 76px; padding: 5px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+[data-ui="player-pane"] .mini.bar { grid-template-rows: 1fr 14px; }
+[data-ui="player-pane"] .mini.side { grid-template-columns: 1fr 16px; }
+[data-ui="player-pane"] .mini .dg { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); border-radius: 4px; background: var(--card); color: var(--muted); font-size: 0.66rem; }
+[data-ui="player-pane"] .mini .ct { display: flex; gap: 3px; align-items: center; }
+[data-ui="player-pane"] .mini.side .ct { flex-direction: column; }
+[data-ui="player-pane"] .mini .ct i { display: block; width: 12px; height: 10px; border-radius: 3px; background: var(--accent); opacity: 0.85; }
+[data-ui="player-pane"] .mini.side .ct i { width: 14px; }
+[data-ui="player-pane"] .mini.bar .ct .rng { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+[data-ui="player-pane"] .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+[data-ui="player-pane"] .card2 { display: flex; flex-direction: column; padding: 10px; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+[data-ui="player-pane"] .card2 > span { font-size: 0.84rem; color: var(--muted); }
+[data-ui="player-pane"] .card2 .param, [data-ui="player-pane"] .card2 .none { display: flex; flex-direction: column; justify-content: flex-end; min-height: 52px; margin-top: auto; padding-top: 8px; font-size: 0.86rem; }
+[data-ui="player-pane"] .card2 .none { color: var(--muted); font-size: 0.8rem; }
+[data-ui="player-pane"] .card2 select { max-width: 100%; }
+[data-ui="player-pane"] .preview { margin: 14px 0 4px; padding: 12px; border: 1px dashed var(--border); border-radius: 10px; }
+[data-ui="player-pane"] .pvgrid { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin-top: 10px; }
+[data-ui="player-pane"] .prow2 { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 12px 0; font-size: 0.88rem; }
+[data-ui="player-pane"] .bar { height: 14px; border-radius: 7px; background: var(--surface, var(--border)); overflow: hidden; }
+[data-ui="player-pane"] .bar i { display: block; width: 0; height: 100%; background: var(--accent); }
+[data-ui="player-pane"] .pvtab { border-collapse: collapse; font-size: 0.88rem; }
+[data-ui="player-pane"] .pvtab th, [data-ui="player-pane"] .pvtab td { padding: 5px 12px; text-align: right; white-space: nowrap; border: 1px solid var(--border); }
+[data-ui="player-pane"] .pvtab thead th { font-weight: 600; background: var(--surface, var(--card)); }
+[data-ui="player-pane"] .pvtab tbody th { font-weight: 500; text-align: left; }
+[data-ui="player-pane"] .note { margin-top: 10px; font-size: 0.84rem; color: var(--muted); }
+@media (max-width: 640px) { [data-ui="player-pane"] .pvgrid { grid-template-columns: 1fr; } }

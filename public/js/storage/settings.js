@@ -16,6 +16,19 @@ function mergeHoverTypes(stored) {
   return Object.fromEntries(HOVER_TYPES.map((type) => [type, stored?.[type] !== false]));
 }
 
+// How a replay waits between two events of a record (Settings, General, Player): the way (slow, normal, fast, real time or by hand) and the number each way has.
+export const PLAYBACK_MODES = ["slow", "normal", "fast", "real", "manual"];
+export const PLAYBACK_CHOICES = {
+  slowCap: [3, 4, 5, 6, 8, 10, 15, 20], // seconds: the longest wait of Slow
+  normalCap: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5], // seconds: the longest wait of Normal
+  fastFactor: [1.5, 2, 3, 4, 5, 8, 10], // times: how much faster Fast plays the shortened waits
+};
+export const PLAYBACK_DEFAULT = { mode: "normal", slowCap: 4, normalCap: 2, fastFactor: 3 };
+function mergePlayback(stored) {
+  const pick = (key) => (PLAYBACK_CHOICES[key].includes(stored?.[key]) ? stored[key] : PLAYBACK_DEFAULT[key]);
+  return { mode: PLAYBACK_MODES.includes(stored?.mode) ? stored.mode : PLAYBACK_DEFAULT.mode, slowCap: pick("slowCap"), normalCap: pick("normalCap"), fastFactor: pick("fastFactor") };
+}
+
 export function createSettingsStore(storage) {
   function get() {
     let stored = {};
@@ -28,7 +41,7 @@ export function createSettingsStore(storage) {
     // Tooltips are on unless the user turned them off.
     // The player controls sit on one slim bar ("bar") unless the user chose the side column ("side").
     const free = stored?.freeTier;
-    return { freeTier: Object.fromEntries(FREE_PROVIDERS.map((p) => [p, free?.[p] === true])), limits: clampLimits(stored?.limits), tooltips: stored?.tooltips !== false, helpButtons: stored?.helpButtons !== false, hoverHints: stored?.hoverHints !== false, hoverTypes: mergeHoverTypes(stored?.hoverTypes), libraryHelp: stored?.libraryHelp !== false, webSearch: stored?.webSearch !== false, ownTools: stored?.ownTools !== false, fallback: clampFallback(stored?.fallback), formatEnforcement: stored?.formatEnforcement !== false, playerLayout: stored?.playerLayout === "side" ? "side" : "bar", createLayout: stored?.createLayout === "workspace" ? "workspace" : "steps", viewMode: stored?.viewMode === "full" ? "full" : "simple", shortcuts: stored?.shortcuts !== false, goKeys: mergeGoKeys(stored?.goKeys), providerColors: mergeProviderColors(stored?.providerColors), requestTimeoutSec: clampTimeoutSec(stored?.requestTimeoutSec), maxOutputTokens: clampOutputTokens(stored?.maxOutputTokens), retries: clampRetries(stored?.retries ?? undefined), retryDelaySec: clampRetryDelaySec(stored?.retryDelaySec), repeatStop: clampRepeatStop(stored?.repeatStop), handoffChars: clampHandoffChars(stored?.handoffChars), modelOverrides: cleanOverrides(stored?.modelOverrides) };
+    return { freeTier: Object.fromEntries(FREE_PROVIDERS.map((p) => [p, free?.[p] === true])), limits: clampLimits(stored?.limits), tooltips: stored?.tooltips !== false, helpButtons: stored?.helpButtons !== false, hoverHints: stored?.hoverHints !== false, playback: mergePlayback(stored?.playback), hoverTypes: mergeHoverTypes(stored?.hoverTypes), libraryHelp: stored?.libraryHelp !== false, webSearch: stored?.webSearch !== false, ownTools: stored?.ownTools !== false, fallback: clampFallback(stored?.fallback), formatEnforcement: stored?.formatEnforcement !== false, playerLayout: stored?.playerLayout === "side" ? "side" : "bar", createLayout: stored?.createLayout === "workspace" ? "workspace" : "steps", viewMode: stored?.viewMode === "full" ? "full" : "simple", shortcuts: stored?.shortcuts !== false, goKeys: mergeGoKeys(stored?.goKeys), providerColors: mergeProviderColors(stored?.providerColors), requestTimeoutSec: clampTimeoutSec(stored?.requestTimeoutSec), maxOutputTokens: clampOutputTokens(stored?.maxOutputTokens), retries: clampRetries(stored?.retries ?? undefined), retryDelaySec: clampRetryDelaySec(stored?.retryDelaySec), repeatStop: clampRepeatStop(stored?.repeatStop), handoffChars: clampHandoffChars(stored?.handoffChars), modelOverrides: cleanOverrides(stored?.modelOverrides) };
   }
   function save(next) {
     try {
@@ -97,6 +110,13 @@ export function createSettingsStore(storage) {
     // The round ? buttons that open a section of Help: shown unless turned off.
     setHelpButtons(on) {
       save({ ...get(), helpButtons: on !== false });
+    },
+    // How replays wait between events; a part that is not valid is ignored.
+    setPlayback(part) {
+      const next = { ...get().playback };
+      if (PLAYBACK_MODES.includes(part?.mode)) next.mode = part.mode;
+      for (const key of Object.keys(PLAYBACK_CHOICES)) if (PLAYBACK_CHOICES[key].includes(part?.[key])) next[key] = part[key];
+      save({ ...get(), playback: next });
     },
     // The hover cards: one master switch and one switch for each kind (all on until the student turns them off).
     setHoverHints(on) {

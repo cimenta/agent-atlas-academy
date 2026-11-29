@@ -34,6 +34,7 @@ import {
 } from "./pages.js";
 import { renderHelp } from "./help-page.js";
 import { installHover } from "./hover.js";
+import { playbackPolicy, setPlaybackPolicy } from "./replay/player.js";
 
 const doc = document;
 // The hover cards follow the switches of Settings, General, Help (the master one and one for each kind; a plain title with the full text of a cut-short name stays on).
@@ -68,6 +69,8 @@ const store = createLanguageStore(safeStorage());
 const vault = createVault({ storage });
 const settings = createSettingsStore(storage);
 migrateGeminiKey({ storage, settings });
+// Replays wait between events the way Settings, General, Player says (read each time a player needs it).
+setPlaybackPolicy(() => playbackPolicy(settings.get().playback));
 const skills = createSkillsStore(storage);
 // A new agent starts with the default skills its student set for its type (Settings, Skills).
 setDefaultSkills((agent) => defaultEntries(skills.library(), skills.defaults(), agent));
@@ -207,7 +210,7 @@ async function renderRoute(isNavigation) {
     backup,
     tab: route.params?.tab,
     slot: route.params?.slot,
-    autoStart: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+    autoStart: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) && settings.get().playback.mode !== "manual",
     isStale: () => mine !== token,
     onLeave: (fn) => cleanups.push(fn),
     setLanguage: switchLanguage,
