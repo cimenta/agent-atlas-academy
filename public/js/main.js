@@ -16,7 +16,7 @@ import { createBackupService, createFolderStore } from "./data-backup.js";
 import { createVerdictStore } from "./compare-verdict.js";
 import { renderPlay } from "./play-pages.js";
 import { renderLab } from "./harness-lab.js";
-import { buildLanguageMenu } from "./language-menu.js";
+import { buildLanguageLinks, buildLanguageMenu } from "./language-menu.js";
 import {
   createLanguageStore,
   createTranslator,
@@ -133,6 +133,8 @@ function renderChrome(route) {
       ),
     ),
   );
+  // On a phone the header has no language button; the languages are items of this menu (hidden by the styles on a wide screen).
+  menu.append(buildLanguageLinks(doc, { lang, t, onSelect: switchLanguage }));
   markUnlockAlert(doc, vault, t);
   menuToggle.textContent = "\u2630";
   menuToggle.setAttribute("aria-label", t("menu.toggle"));

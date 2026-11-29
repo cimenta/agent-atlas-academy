@@ -18,6 +18,19 @@ export function moveFocus(index, count, key) {
   return index;
 }
 
+// The languages as plain items of the phone menu (the header button is not there): a small heading, then one link with a flag for each language.
+export function buildLanguageLinks(doc, { lang, t, onSelect }) {
+  const links = languageMenuOptions(lang).map((code) => {
+    const link = h(doc, "a", { href: "#", lang: code, "data-lang": code, "aria-current": code === lang ? "true" : undefined }, ...[flagElement(doc, code), h(doc, "span", {}, t(`lang.${code}`))].filter(Boolean));
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (code !== lang) onSelect(code);
+    });
+    return link;
+  });
+  return h(doc, "div", { class: "menu-lang", role: "group", "aria-label": t("lang.label") }, h(doc, "p", { class: "menu-lang-title" }, t("lang.label")), ...links);
+}
+
 export function buildLanguageMenu(doc, { lang, t, onSelect }) {
   const options = languageMenuOptions(lang);
   const root = h(doc, "span", { class: "lang-menu" });

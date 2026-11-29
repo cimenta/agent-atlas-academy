@@ -128,6 +128,12 @@ button.primary:hover { border-color: var(--accent-line); filter: brightness(1.08
 .menu a:hover { background: var(--surface); }
 .menu a[aria-current="page"] { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
 .language-switcher { display: flex; gap: 0; }
+.menu-lang { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+.menu-lang-title { margin: 0 12px; color: var(--muted); font-size: 0.8rem; }
+.menu-lang a { gap: 10px; }
+.menu-lang a[aria-current="true"] { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.menu-lang .flag { width: 22px; height: 15px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+@media (min-width: 720px) { .menu .menu-lang { display: none; } }
 .view-switcher button { border-radius: 0; margin-left: -1px; min-width: 40px; }
 .view-switcher button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
 .view-switcher button:last-child { border-radius: 0 8px 8px 0; }
@@ -136,12 +142,13 @@ button.primary:hover { border-color: var(--accent-line); filter: brightness(1.08
 .lang-menu > button.cur { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; font-weight: 600; background: var(--card); }
 .lang-menu > button.cur::after { content: "\25be"; font-weight: 400; }
 .lang-menu .flag { width: 22px; height: 15px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
-.lang-menu ul { position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; min-width: 170px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.lang-menu ul { position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; min-width: 170px; width: max-content; max-width: calc(100vw - 24px); overflow: visible; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
 .lang-menu ul[hidden] { display: none; }
 .lang-menu li button { display: flex; width: 100%; min-width: 0; gap: 8px; align-items: center; justify-content: space-between; text-align: left; border: 0; border-radius: 6px; margin: 0; padding: 6px 10px; background: none; font: inherit; }
 .lang-menu li button:hover, .lang-menu li button:focus-visible { background: var(--accent-bg); }
 .lang-menu li button[aria-current="true"] { font-weight: 700; }
-.lang-menu li .name { display: flex; gap: 8px; align-items: center; }
+.lang-menu li .name { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.lang-menu li .code { flex: none; }
 .lang-menu li .code { color: var(--muted); font-size: 0.8rem; }
 
 .main { max-width: var(--max); margin: 0 auto; padding: var(--gutter); }
