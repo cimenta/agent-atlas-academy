@@ -133,6 +133,8 @@ export async function applyBackup(backup, { runStore, settingsStore, vault, mode
   if (typeof backup.settings?.webSearch === "boolean") settingsStore.setWebSearch(backup.settings.webSearch);
   if (typeof backup.settings?.ownTools === "boolean") settingsStore.setOwnTools(backup.settings.ownTools);
   if (typeof backup.settings?.helpButtons === "boolean") settingsStore.setHelpButtons(backup.settings.helpButtons);
+  if (typeof backup.settings?.hoverHints === "boolean") settingsStore.setHoverHints(backup.settings.hoverHints);
+  if (isObject(backup.settings?.hoverTypes)) for (const [type, on] of Object.entries(backup.settings.hoverTypes)) if (typeof on === "boolean") settingsStore.setHoverType(type, on);
   if (backup.settings?.playerLayout === "bar" || backup.settings?.playerLayout === "side") settingsStore.setPlayerLayout(backup.settings.playerLayout);
   if (backup.settings?.createLayout === "steps" || backup.settings?.createLayout === "workspace") settingsStore.setCreateLayout(backup.settings.createLayout);
   if (typeof backup.settings?.shortcuts === "boolean") settingsStore.setShortcuts(backup.settings.shortcuts);

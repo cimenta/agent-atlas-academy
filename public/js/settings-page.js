@@ -1,5 +1,6 @@
 // The settings page: API key handling, the harness (limits and fixed rules) and local data.
 import { intlLocale } from "./languages.js";
+import { HOVER_TYPES } from "./storage/settings.js";
 import { languageMenuOptions } from "./language-menu.js";
 import { tPlural } from "./plural.js";
 import { renderSkillsSettings } from "./skills-settings.js";
@@ -705,6 +706,69 @@ export function renderSettings(ctx) {
     say(t("settings.createSaved"));
   });
 
+  // General: sub-tabs (Help, Player, Create); Help has the hover cards (one master switch and one for each kind) and the other helps.
+  const subTabs = (defs, firstId, prefix) => {
+    const buttons = defs.map(([id, labelKey]) => h(doc, "button", { type: "button", class: "tab provider-tab", role: "tab", "data-ui": `${prefix}-${id}`, "data-sub": id }, t(labelKey)));
+    const show = (id) => {
+      defs.forEach(([subId, , node]) => {
+        node.hidden = subId !== id;
+      });
+      buttons.forEach((b) => b.setAttribute("aria-selected", String(b.getAttribute("data-sub") === id)));
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.getAttribute("data-sub"))));
+    show(firstId);
+    return h(doc, "div", { class: "provider-tabs", role: "tablist", "data-ui": prefix }, ...buttons);
+  };
+  const switchField = (id, ui, checked, labelText, descText) => {
+    const box = h(doc, "input", { id, type: "checkbox", "data-ui": ui });
+    box.checked = checked;
+    return { box, node: h(doc, "div", { class: "field checkbox" }, box, h(doc, "label", { for: id }, labelText), ...(descText ? [h(doc, "p", { class: "hint" }, descText)] : [])) };
+  };
+  const hoverMaster = switchField("set-hover-hints", "set-hover-hints", settings.get().hoverHints, t("settings.hoverMasterLabel"), t("settings.hoverMasterIntro"));
+  const hoverRows = HOVER_TYPES.map((type) => {
+    const row = switchField(`set-hover-${type}`, `set-hover-${type}`, settings.get().hoverTypes[type], t(`settings.hoverType.${type}`), t(`settings.hoverType.${type}Desc`));
+    row.box.addEventListener("change", () => {
+      settings.setHoverType(type, row.box.checked);
+      refreshHover();
+      say(t("settings.hoverSaved"));
+    });
+    return { type, ...row };
+  });
+  const hoverLong = switchField("set-hover-long", "set-hover-long", true, t("settings.hoverType.long"), t("settings.hoverType.longDesc"));
+  hoverLong.box.disabled = true;
+  const hoverTry = h(doc, "div", { class: "hover-try", "data-ui": "hover-try" }, h(doc, "p", {}, h(doc, "strong", {}, t("settings.hoverTryTitle")), " ", t("settings.hoverTryIntro")), h(doc, "div", { class: "hover-try-row" }, ...HOVER_TYPES.map((type) => h(doc, "button", { type: "button", "data-hover-type": type, "data-hover-title": t(`settings.hoverType.${type}`), "data-hover-text": t(`settings.hoverType.${type}Desc`) }, t(`settings.hoverType.${type}`)))));
+  const refreshHover = () => {
+    const on = settings.get().hoverHints;
+    for (const row of hoverRows) row.box.disabled = !on;
+    hoverLong.node.classList.toggle("dim", !on);
+    for (const row of hoverRows) row.node.classList.toggle("dim", !on);
+  };
+  hoverMaster.box.addEventListener("change", () => {
+    settings.setHoverHints(hoverMaster.box.checked);
+    refreshHover();
+    say(t("settings.hoverSaved"));
+  });
+  refreshHover();
+  const hoverCardsPane = h(doc, "div", { "data-ui": "hover-cards-pane" }, h(doc, "p", {}, t("settings.hoverCardsIntro")), ...hoverRows.map((row) => row.node), hoverLong.node, hoverTry);
+  const hoverOtherPane = h(
+    doc,
+    "div",
+    { "data-ui": "hover-other-pane" },
+    h(doc, "h3", {}, t("settings.helpButtonsHeading"), help("settings-help-buttons", t("settings.helpButtonsHeading"))),
+    h(doc, "p", {}, t("settings.helpButtonsIntro")),
+    h(doc, "div", { class: "field checkbox" }, helpBox, h(doc, "label", { for: "set-help-buttons" }, t("settings.helpButtonsLabel"))),
+    h(doc, "h3", {}, t("settings.tooltipsHeading"), help("settings-tooltips", t("settings.tooltipsHeading"))),
+    h(doc, "p", {}, t("settings.tooltipsIntro")),
+    h(doc, "div", { class: "field checkbox" }, tipsBox, h(doc, "label", { for: "set-tooltips" }, t("settings.tooltipsLabel"))),
+    h(doc, "h3", {}, t("settings.libraryHelpHeading")),
+    h(doc, "p", {}, t("settings.libraryHelpIntro")),
+    h(doc, "div", { class: "field checkbox" }, libraryHelpBox, h(doc, "label", { for: "set-library-help" }, t("settings.libraryHelpLabel"))),
+  );
+  const hintsPane = h(doc, "div", { "data-ui": "hints-pane" }, hoverMaster.node, subTabs([["cards", "settings.hoverTabCards", hoverCardsPane], ["other", "settings.hoverTabOther", hoverOtherPane]], "cards", "hover-tab"), hoverCardsPane, hoverOtherPane);
+  const playerPane = h(doc, "div", { "data-ui": "player-pane" }, h(doc, "h3", {}, t("settings.playerHeading"), help("settings-player", t("settings.playerHeading"))), h(doc, "p", {}, t("settings.playerIntro")), field("set-player-layout", t("settings.playerLabel"), layoutSelect));
+  const createPane = h(doc, "div", { "data-ui": "create-pane" }, h(doc, "h3", {}, t("settings.createHeading"), help("settings-create", t("settings.createHeading"))), h(doc, "p", {}, t("settings.createIntro")), field("set-create-layout", t("settings.createLabel"), createLayoutSelect));
+  const generalSubTabs = subTabs([["hints", "settings.generalSubHints", hintsPane], ["player", "settings.generalSubPlayer", playerPane], ["create", "settings.generalSubCreate", createPane]], "hints", "general-tab");
+
   // Keyboard shortcuts: an on/off box and the list of keys.
   const shortcutsBox = h(doc, "input", { id: "set-shortcuts", type: "checkbox" });
   shortcutsBox.checked = settings.get().shortcuts;
@@ -850,7 +914,7 @@ export function renderSettings(ctx) {
   });
   const securityNone = h(doc, "p", { class: "notice", "data-ui": "security-none" }, t("settings.securityNone"));
   const lockedTag = h(doc, "span", { class: "tag-alert", "data-ui": "security-locked-tag", title: t("settings.unlockAlert"), hidden: true }, "!");
-  // The sections, in the order they were written: keys, harness, tooltips, player, data, security.
+  // The sections, in the order they were written: keys, harness, general, shortcuts, data, security.
   const written = [
     h(
       doc,
@@ -869,20 +933,11 @@ export function renderSettings(ctx) {
       { class: "settings-section" },
       h(doc, "h2", {}, t("settings.tabGeneral"), help("settings-general", t("settings.tabGeneral"))),
       h(doc, "div", { class: "phone-only", "data-ui": "language-setting" }, h(doc, "h3", {}, t("settings.languageHeading")), h(doc, "p", {}, t("settings.languageIntro")), field("set-language", t("lang.label"), languageSelect)),
-      h(doc, "h3", {}, t("settings.tooltipsHeading"), help("settings-tooltips", t("settings.tooltipsHeading"))),
-      h(doc, "p", {}, t("settings.tooltipsIntro")),
-      h(doc, "div", { class: "field checkbox" }, tipsBox, h(doc, "label", { for: "set-tooltips" }, t("settings.tooltipsLabel"))),
-      h(doc, "h3", {}, t("settings.helpButtonsHeading"), help("settings-help-buttons", t("settings.helpButtonsHeading"))),
-      h(doc, "p", {}, t("settings.helpButtonsIntro")),
-      h(doc, "div", { class: "field checkbox" }, helpBox, h(doc, "label", { for: "set-help-buttons" }, t("settings.helpButtonsLabel"))),
-      h(doc, "h3", {}, t("settings.libraryHelpHeading")),
-      h(doc, "p", {}, t("settings.libraryHelpIntro")),
-      h(doc, "div", { class: "field checkbox" }, libraryHelpBox, h(doc, "label", { for: "set-library-help" }, t("settings.libraryHelpLabel"))),
-      h(doc, "h3", {}, t("settings.createHeading"), help("settings-create", t("settings.createHeading"))),
-      h(doc, "p", {}, t("settings.createIntro")),
-      field("set-create-layout", t("settings.createLabel"), createLayoutSelect),
+      generalSubTabs,
+      hintsPane,
+      playerPane,
+      createPane,
     ),
-    h(doc, "section", { class: "settings-section" }, h(doc, "h2", {}, t("settings.playerHeading"), help("settings-player", t("settings.playerHeading"))), h(doc, "p", {}, t("settings.playerIntro")), field("set-player-layout", t("settings.playerLabel"), layoutSelect)),
     h(doc, "section", { class: "settings-section", "data-ui": "shortcuts-section" }, h(doc, "h2", {}, t("shortcuts.heading"), help("settings-shortcuts", t("shortcuts.heading"))), h(doc, "p", {}, t("shortcuts.intro")), h(doc, "div", { class: "field checkbox" }, shortcutsBox, h(doc, "label", { for: "set-shortcuts" }, t("shortcuts.enable"))), h(doc, "p", {}, t("shortcuts.changeHint")), shortcutList, resetKeys),
     h(
       doc,
@@ -893,14 +948,13 @@ export function renderSettings(ctx) {
     h(doc, "section", { class: "settings-section" }, h(doc, "h2", {}, t("settings.securityHeading"), help("settings-security", t("settings.securityHeading"))), h(doc, "div", { class: "sec-switch", "data-ui": "sec-switch", role: "group", "aria-label": t("settings.secProvider") }, ...secSwitch), securityNone, secLead, secSteps, unlockForm, secActions),
   ];
   const skillsSection = ctx.skills ? h(doc, "section", { class: "settings-section", "data-ui": "skills-section" }, h(doc, "h2", {}, t("skills.heading"), help("settings-skills", t("skills.heading"))), renderSkillsSettings({ doc, t, store: ctx.skills })) : null;
-  const [keySection, harnessSection, tooltipsSection, playerSection, shortcutsSection, dataSection, securitySection] = written;
+  const [keySection, harnessSection, tooltipsSection, shortcutsSection, dataSection, securitySection] = written;
   // Tabs down the left (a row on a phone); one section is shown at a time.
   const keyTag = h(doc, "span", { class: "key-dot key-dot-inline", "data-ui": "key-saved-tag", role: "img", hidden: true });
   const panels = [
     ["key", "settings.tabKeys", keySection],
     ["harness", "harness.title", harnessSection],
     ...(skillsSection ? [["skills", "skills.heading", skillsSection]] : []),
-    ["player", "settings.playerHeading", playerSection],
     ["general", "settings.tabGeneral", tooltipsSection],
     ["data", "settings.dataHeading", dataSection],
     ["shortcuts", "shortcuts.heading", shortcutsSection],

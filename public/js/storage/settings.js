@@ -10,6 +10,12 @@ const KEY = "aa.settings";
 // The providers that have a free tier (Gemini): the visitor says whether the key is on it.
 const FREE_PROVIDERS = PROVIDER_IDS.filter((p) => freeSlotOf(p) !== null);
 
+// The kinds of hover card a student can turn off one by one (Settings, General, Help). A kind that is not listed is on.
+export const HOVER_TYPES = ["menu", "player", "actions", "data", "fields", "library"];
+function mergeHoverTypes(stored) {
+  return Object.fromEntries(HOVER_TYPES.map((type) => [type, stored?.[type] !== false]));
+}
+
 export function createSettingsStore(storage) {
   function get() {
     let stored = {};
@@ -22,7 +28,7 @@ export function createSettingsStore(storage) {
     // Tooltips are on unless the user turned them off.
     // The player controls sit on one slim bar ("bar") unless the user chose the side column ("side").
     const free = stored?.freeTier;
-    return { freeTier: Object.fromEntries(FREE_PROVIDERS.map((p) => [p, free?.[p] === true])), limits: clampLimits(stored?.limits), tooltips: stored?.tooltips !== false, helpButtons: stored?.helpButtons !== false, libraryHelp: stored?.libraryHelp !== false, webSearch: stored?.webSearch !== false, ownTools: stored?.ownTools !== false, fallback: clampFallback(stored?.fallback), formatEnforcement: stored?.formatEnforcement !== false, playerLayout: stored?.playerLayout === "side" ? "side" : "bar", createLayout: stored?.createLayout === "workspace" ? "workspace" : "steps", viewMode: stored?.viewMode === "full" ? "full" : "simple", shortcuts: stored?.shortcuts !== false, goKeys: mergeGoKeys(stored?.goKeys), providerColors: mergeProviderColors(stored?.providerColors), requestTimeoutSec: clampTimeoutSec(stored?.requestTimeoutSec), maxOutputTokens: clampOutputTokens(stored?.maxOutputTokens), retries: clampRetries(stored?.retries ?? undefined), retryDelaySec: clampRetryDelaySec(stored?.retryDelaySec), repeatStop: clampRepeatStop(stored?.repeatStop), handoffChars: clampHandoffChars(stored?.handoffChars), modelOverrides: cleanOverrides(stored?.modelOverrides) };
+    return { freeTier: Object.fromEntries(FREE_PROVIDERS.map((p) => [p, free?.[p] === true])), limits: clampLimits(stored?.limits), tooltips: stored?.tooltips !== false, helpButtons: stored?.helpButtons !== false, hoverHints: stored?.hoverHints !== false, hoverTypes: mergeHoverTypes(stored?.hoverTypes), libraryHelp: stored?.libraryHelp !== false, webSearch: stored?.webSearch !== false, ownTools: stored?.ownTools !== false, fallback: clampFallback(stored?.fallback), formatEnforcement: stored?.formatEnforcement !== false, playerLayout: stored?.playerLayout === "side" ? "side" : "bar", createLayout: stored?.createLayout === "workspace" ? "workspace" : "steps", viewMode: stored?.viewMode === "full" ? "full" : "simple", shortcuts: stored?.shortcuts !== false, goKeys: mergeGoKeys(stored?.goKeys), providerColors: mergeProviderColors(stored?.providerColors), requestTimeoutSec: clampTimeoutSec(stored?.requestTimeoutSec), maxOutputTokens: clampOutputTokens(stored?.maxOutputTokens), retries: clampRetries(stored?.retries ?? undefined), retryDelaySec: clampRetryDelaySec(stored?.retryDelaySec), repeatStop: clampRepeatStop(stored?.repeatStop), handoffChars: clampHandoffChars(stored?.handoffChars), modelOverrides: cleanOverrides(stored?.modelOverrides) };
   }
   function save(next) {
     try {
@@ -91,6 +97,14 @@ export function createSettingsStore(storage) {
     // The round ? buttons that open a section of Help: shown unless turned off.
     setHelpButtons(on) {
       save({ ...get(), helpButtons: on !== false });
+    },
+    // The hover cards: one master switch and one switch for each kind (all on until the student turns them off).
+    setHoverHints(on) {
+      save({ ...get(), hoverHints: on !== false });
+    },
+    setHoverType(type, on) {
+      if (!HOVER_TYPES.includes(type)) return;
+      save({ ...get(), hoverTypes: { ...get().hoverTypes, [type]: on !== false } });
     },
     // The Library help window opens by itself when the Library opens, unless the student turned it off (Do not show again, or Settings).
     setLibraryHelp(on) {

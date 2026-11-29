@@ -23,6 +23,23 @@ export function adoptTitle(el) {
   el.removeAttribute("title");
 }
 
+// The kind of card an element has, so Settings can turn the kinds off one by one: menu (header), player (the player controls), library (tags and chips of the
+// Library), actions (buttons and links), fields (form fields), data (cards about the run), long (a plain title that gives the full text of something cut short).
+// An element (or a parent) can say it itself with data-hover-type.
+export function hoverTypeOf(el) {
+  const closest = (selector) => el?.closest?.(selector) ?? null;
+  const explicit = closest("[data-hover-type]")?.getAttribute("data-hover-type");
+  if (explicit) return explicit;
+  if (closest('[data-ui="site-header"]')) return "menu";
+  if (closest('[data-ui="player-controls"]')) return "player";
+  if (closest(".tag-word, .tag-key, [data-ui=\"stats-study-head\"], [data-ui=\"library-pane\"] .chip, [data-ui=\"library-pane\"] [data-hover-title]")) return "library";
+  if (closest("button, a[href], [role=\"button\"], summary")) return "actions";
+  if (closest("input, select, textarea, label, .field")) return "fields";
+  const own = el?.getAttribute?.bind(el);
+  if (own && own("title") && own("data-hover-title") === null && own("data-hover-text") === null) return "long";
+  return "data";
+}
+
 // What the card shows for an element: { title?, badge?, text?, hint?, rows? }, or null when the element has nothing to say.
 export function hoverInfoOf(el) {
   const get = (name) => {
@@ -43,7 +60,7 @@ export function hoverInfoOf(el) {
 }
 
 // Wires the card to the whole document: pointer, keyboard focus, Escape, scrolling and clicks close it.
-export function installHover({ doc, clock, delayMs }) {
+export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   const card = createHoverCard({ doc, clock, delayMs });
   let active = null;
   let muted = null; // data-ui of an element whose card a click closed: it stays shut until the pointer has been elsewhere (the button may be drawn again under the pointer)
@@ -56,8 +73,9 @@ export function installHover({ doc, clock, delayMs }) {
   const open = (el) => {
     if (el === active) return;
     if (muted && keyOf(el) === muted) return;
+    const type = hoverTypeOf(el);
     adoptTitle(el);
-    if (!hoverInfoOf(el)) return;
+    if (!hoverInfoOf(el) || !isAllowed(type)) return;
     active = el;
     card.show(() => hoverInfoOf(el), el);
   };

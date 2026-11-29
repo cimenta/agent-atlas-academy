@@ -36,7 +36,14 @@ import { renderHelp } from "./help-page.js";
 import { installHover } from "./hover.js";
 
 const doc = document;
-installHover({ doc });
+// The hover cards follow the switches of Settings, General, Help (the master one and one for each kind; a plain title with the full text of a cut-short name stays on).
+installHover({
+  doc,
+  isAllowed: (type) => {
+    const { hoverHints, hoverTypes } = settings.get();
+    return hoverHints && (type === "long" || hoverTypes[type] !== false);
+  },
+});
 const fetchFn = (url) => fetch(url);
 
 function safeStorage() {

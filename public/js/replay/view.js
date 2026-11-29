@@ -160,7 +160,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     : null;
   const exportButton = runMenu ? runMenu.element : "";
   // Small icon buttons; the full name is the tooltip and the accessible label.
-  const iconButton = (attrs, glyph, name) => h(doc, "button", { type: "button", title: name, "aria-label": name, ...attrs }, glyph);
+  const iconButton = (attrs, glyph, name) => h(doc, "button", { type: "button", title: name, "aria-label": name, "data-hover-close-on-click": "", ...attrs }, glyph);
   const playButton = iconButton({ class: "ib primary", "data-ui": "play-button" }, GLYPH.play, t("player.play"));
   const liveBadge = h(doc, "span", { class: "live-badge", "data-ui": "live-badge" }, t("player.live"));
   const stopButton = iconButton({ class: "ib danger", "data-ui": "stop-button" }, GLYPH.stop, t("player.stop"));
@@ -929,6 +929,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     const playName = player.playing ? t("player.pause") : t("player.play");
     playButton.textContent = player.playing ? GLYPH.pause : GLYPH.play;
     playButton.setAttribute("title", playName);
+    playButton.setAttribute("data-hover-title", playName);
     playButton.setAttribute("aria-label", playName);
     if (sideLayout) speedGroup.textContent = t("player.speedOption", { speed: player.speed });
     else speedMobile.textContent = t("player.speedOption", { speed: player.speed });
