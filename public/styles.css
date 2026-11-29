@@ -142,8 +142,9 @@ button.primary:hover { border-color: var(--accent-line); filter: brightness(1.08
 .lang-menu > button.cur { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; font-weight: 600; background: var(--card); }
 .lang-menu > button.cur::after { content: "\25be"; font-weight: 400; }
 .lang-menu .flag { width: 22px; height: 15px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
-.lang-menu ul { position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; min-width: 170px; width: max-content; max-width: calc(100vw - 24px); overflow: visible; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.lang-menu ul { position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; min-width: 170px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
 .lang-menu ul[hidden] { display: none; }
+.lang-menu ul.end { left: auto; right: 0; }
 .lang-menu li button { display: flex; width: 100%; min-width: 0; gap: 8px; align-items: center; justify-content: space-between; text-align: left; border: 0; border-radius: 6px; margin: 0; padding: 6px 10px; background: none; font: inherit; }
 .lang-menu li button:hover, .lang-menu li button:focus-visible { background: var(--accent-bg); }
 .lang-menu li button[aria-current="true"] { font-weight: 700; }

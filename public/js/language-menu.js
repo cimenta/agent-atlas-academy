@@ -51,6 +51,10 @@ export function buildLanguageMenu(doc, { lang, t, onSelect }) {
   });
   const open = () => {
     list.hidden = false;
+    // The list opens under the button, to the right. Where the button is near the right edge of the window (a wide screen), it opens to the left instead.
+    list.classList.remove("end");
+    const right = list.getBoundingClientRect?.().right ?? 0;
+    if (right > (doc.documentElement?.clientWidth ?? Infinity) - 8) list.classList.add("end");
     button.setAttribute("aria-expanded", "true");
     (items.find((item) => item.dataset.lang === lang) ?? items[0]).focus();
   };
