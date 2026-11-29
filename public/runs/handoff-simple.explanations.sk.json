@@ -1,0 +1,10 @@
+{
+  "0": "Každý beh začína úlohou. Hovorí agentom, aby hľadali v školskom IT pomocnom liste.",
+  "3": "Helpdesk sa rozhodne odovzdať problém odborníkovi na sieť a napíše poznámku.",
+  "4": "Handoff: poznámka je všetko, čo odborník o úlohe vie.",
+  "7": "Odborník hľadá v pomocnom liste vlastnými slovami. Celý list nevidí.",
+  "8": "Nástroj vráti najlepšiu pasáž s názvom súboru a miestom v texte.",
+  "10": "Druhé vyhľadávanie inými slovami, pre časť, ktorú prvé minulo.",
+  "12": "Odborník skončí s krokmi z pomocného listu.",
+  "13": "Beh končí. Konečná odpoveď je text odborníka."
+}

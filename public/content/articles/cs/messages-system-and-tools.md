@@ -10,7 +10,7 @@ Když aplikace „mluví“ s modelem, pošle jeden webový požadavek a dostane
 
 **Volání si nic nepamatuje**
 
-Model si mezi voláními nepamatuje nic. Zeptáte-li se a pak doptáte, doplňující otázka dává smysl jen proto, že aplikace pošle znovu první otázku i první odpověď a k nim novou otázku. „Konverzace“ není věc, kterou model drží. Je to **seznam, který aplikace vede a při každém volání posílá celý znovu**. To je nejdůležitější fakt na této stránce a vysvětluje, proč dlouhá konverzace s každým kolem stojí víc. Viz [kontextové okno](#/learn/context-window).
+Model si mezi voláními nepamatuje nic. Zeptáte-li se a pak doptáte, doplňující otázka dává smysl jen proto, že aplikace pošle znovu první otázku i první odpověď a k nim novou otázku. „Konverzace“ není věc, kterou model drží. Je to **seznam, který aplikace vede a při každém volání posílá celý znovu**. To je nejdůležitější fakt na této stránce a vysvětluje, proč dlouhá konverzace s každým kolem stojí víc. Viz [context window](#/learn/context-window).
 
 **Hlavní části požadavku**
 

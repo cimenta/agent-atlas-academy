@@ -11,7 +11,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -24,7 +25,8 @@
       },
       "teaches": {
         "en": "How a chain passes work along: each agent gets the text of the one before it.",
-        "cs": "Jak řetěz předává práci dál: každý agent dostane text toho před sebou."
+        "cs": "Jak řetěz předává práci dál: každý agent dostane text toho před sebou.",
+        "sk": "Ako reťaz posúva prácu: každý agent dostane text agenta pred sebou."
       },
       "studyMinutes": 9,
       "runSeconds": 32
@@ -39,7 +41,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -52,7 +55,8 @@
       },
       "teaches": {
         "en": "With a supervisor every result returns to the boss, who decides what happens next.",
-        "cs": "U supervizora se každý výsledek vrací šéfovi, který rozhodne, co dál."
+        "cs": "U supervizora se každý výsledek vrací šéfovi, který rozhodne, co dál.",
+        "sk": "Pri supervízorovi sa každý výsledok vracia šéfovi, ktorý rozhoduje, čo sa stane ďalej."
       },
       "studyMinutes": 15,
       "runSeconds": 11
@@ -67,7 +71,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "tool-choice",
@@ -82,7 +87,8 @@
       },
       "teaches": {
         "en": "A router can choose wrongly when a question fits two specialists. The history specialist can call a tool: here a Wikipedia lookup, so its facts do not come from memory alone.",
-        "cs": "Směrovač se může splést, když otázka sedí dvěma specialistům. Specialista na historii může zavolat nástroj: tady hledání na Wikipedii, takže fakta nebere jen z paměti."
+        "cs": "Směrovač se může splést, když otázka sedí dvěma specialistům. Specialista na historii může zavolat nástroj: tady hledání na Wikipedii, takže fakta nebere jen z paměti.",
+        "sk": "Smerovač sa môže pomýliť, keď otázka patrí dvom špecialistom. Špecialista na dejepis môže zavolať nástroj: tu vyhľadávanie na Wikipédii, takže jeho fakty nepochádzajú len z pamäte."
       },
       "studyMinutes": 12,
       "runSeconds": 6
@@ -97,7 +103,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "tool-choice",
@@ -108,7 +115,8 @@
       "paths": {},
       "teaches": {
         "en": "One design can use several providers; each agent runs on the one that suits it, and the replay shows who answered.",
-        "cs": "Jeden návrh může používat víc providerů; každý agent běží na tom, který se mu hodí, a replay ukáže, kdo odpověděl."
+        "cs": "Jeden návrh může používat víc providerů; každý agent běží na tom, který se mu hodí, a replay ukáže, kdo odpověděl.",
+        "sk": "Jeden návrh môže používať viacerých poskytovateľov; každý agent beží na tom, ktorý mu vyhovuje, a prehranie ukazuje, kto odpovedal."
       },
       "studyMinutes": 12,
       "runSeconds": 3
@@ -123,7 +131,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -136,7 +145,8 @@
       },
       "teaches": {
         "en": "Agents that disagree on purpose bring out arguments a single answer would miss.",
-        "cs": "Agenti, kteří se záměrně neshodnou, odhalí argumenty, které by jedna odpověď přehlédla."
+        "cs": "Agenti, kteří se záměrně neshodnou, odhalí argumenty, které by jedna odpověď přehlédla.",
+        "sk": "Agenti, ktorí sa naschvál nezhodnú, prinesú argumenty, ktoré by jedna odpoveď minula."
       },
       "studyMinutes": 11,
       "runSeconds": 4
@@ -151,7 +161,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -166,7 +177,8 @@
       },
       "teaches": {
         "en": "A router chooses one path and the others never start. The chosen specialist can call a tool: here a calculator, so it does not work the sum out itself.",
-        "cs": "Směrovač zvolí jednu cestu a ostatní se nespustí. Zvolený specialista může zavolat nástroj: tady kalkulačku, takže příklad nepočítá sám."
+        "cs": "Směrovač zvolí jednu cestu a ostatní se nespustí. Zvolený specialista může zavolat nástroj: tady kalkulačku, takže příklad nepočítá sám.",
+        "sk": "Smerovač vyberie jednu cestu a ostatné sa nikdy nespustia. Vybraný špecialista môže zavolať nástroj: tu kalkulačku, takže príklad nepočíta sám."
       },
       "studyMinutes": 10,
       "runSeconds": 5
@@ -181,7 +193,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -196,7 +209,8 @@
       },
       "teaches": {
         "en": "A loop with a clear check makes the answer better, as far as the criteria say. The evaluator counts words with a tool, because a model counts badly.",
-        "cs": "Smyčka s jasnou kontrolou zlepší odpověď, jak říkají kritéria. Hodnotitel počítá slova nástrojem, protože model počítá špatně."
+        "cs": "Smyčka s jasnou kontrolou zlepší odpověď, jak říkají kritéria. Hodnotitel počítá slova nástrojem, protože model počítá špatně.",
+        "sk": "Slučka s jasnou kontrolou zlepší odpoveď, pokiaľ to kritériá hovoria. Hodnotiteľ počíta slová nástrojom, pretože model počíta zle."
       },
       "studyMinutes": 11,
       "runSeconds": 9
@@ -211,7 +225,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "prompt-chaining",
@@ -224,7 +239,8 @@
       },
       "teaches": {
         "en": "A longer chain adds quality at each step, but also time and cost, and an early mistake travels down the line.",
-        "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál."
+        "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál.",
+        "sk": "Dlhšia reťaz pridáva kvalitu v každom kroku, ale aj čas a cenu, a skorá chyba putuje po celej línii."
       },
       "studyMinutes": 14,
       "runSeconds": 67
@@ -239,7 +255,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "parallel-work",
@@ -252,7 +269,8 @@
       },
       "teaches": {
         "en": "One worker design runs many times on different parts, so the work grows with the task, not with the number of agents.",
-        "cs": "Jeden návrh pracovníka běží opakovaně na různých částech, takže práce roste s úkolem, ne s počtem agentů."
+        "cs": "Jeden návrh pracovníka běží opakovaně na různých částech, takže práce roste s úkolem, ne s počtem agentů.",
+        "sk": "Jeden návrh pracovníka beží mnohokrát na rôznych častiach, takže práca rastie s úlohou, nie s počtom agentov."
       },
       "studyMinutes": 10,
       "runSeconds": 55
@@ -267,7 +285,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "planning",
@@ -282,7 +301,8 @@
       },
       "teaches": {
         "en": "A plan made first gives the run a shape. The executor can call a tool: here the weather forecast, a fact no model can know.",
-        "cs": "Plán vytvořený předem dává běhu tvar. Vykonavatel může zavolat nástroj: tady předpověď počasí, fakt, který žádný model nezná."
+        "cs": "Plán vytvořený předem dává běhu tvar. Vykonavatel může zavolat nástroj: tady předpověď počasí, fakt, který žádný model nezná.",
+        "sk": "Plán urobený najprv dá behu tvar. Vykonávateľ môže zavolať nástroj: tu predpoveď počasia, fakt, ktorý žiadny model nemôže vedieť."
       },
       "studyMinutes": 14,
       "runSeconds": 11
@@ -297,7 +317,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "planning",
@@ -312,7 +333,8 @@
       },
       "teaches": {
         "en": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
-        "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den."
+        "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den.",
+        "sk": "Kvalita celého behu závisí od plánu. Vykonávateľ môže zavolať nástroj: tu hodiny, pretože model nevie, aký je dnes deň."
       },
       "studyMinutes": 17,
       "runSeconds": 15
@@ -327,7 +349,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "parallel-work",
@@ -340,7 +363,8 @@
       },
       "teaches": {
         "en": "Map-reduce scales with the number of parts: the steps, the tokens and the cost, while the design stays the same.",
-        "cs": "Map-reduce roste s počtem částí: kroky, tokeny i cena, zatímco návrh zůstává stejný."
+        "cs": "Map-reduce roste s počtem částí: kroky, tokeny i cena, zatímco návrh zůstává stejný.",
+        "sk": "Map-reduce sa škáluje s počtom častí: kroky, tokeny a cena, zatiaľ čo návrh zostáva rovnaký."
       },
       "studyMinutes": 10,
       "runSeconds": 29
@@ -355,7 +379,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "handoff",
@@ -370,7 +395,8 @@
       },
       "teaches": {
         "en": "In a handoff control moves forward and the note is all the next agent knows. The expert reads the help sheet only through a search tool, never whole.",
-        "cs": "U předání řízení postupuje dopředu a poznámka je vše, co další agent ví. Expert čte příručku jen přes nástroj hledání, nikdy celou."
+        "cs": "U předání řízení postupuje dopředu a poznámka je vše, co další agent ví. Expert čte příručku jen přes nástroj hledání, nikdy celou.",
+        "sk": "Pri odovzdaní sa riadenie presúva dopredu a poznámka je všetko, čo ďalší agent vie. Odborník číta pomocný list iba cez vyhľadávací nástroj, nikdy celý."
       },
       "studyMinutes": 11,
       "runSeconds": 4
@@ -385,7 +411,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "handoff",
@@ -398,7 +425,8 @@
       },
       "teaches": {
         "en": "A poor note starves the next agent, and a path with many handoffs can lose the second problem.",
-        "cs": "Špatná poznámka připraví dalšího agenta o informace a cesta s mnoha předáními může druhý problém ztratit."
+        "cs": "Špatná poznámka připraví dalšího agenta o informace a cesta s mnoha předáními může druhý problém ztratit.",
+        "sk": "Slabá poznámka vyhladuje ďalšieho agenta a cesta s mnohými odovzdaniami môže stratiť druhý problém."
       },
       "studyMinutes": 11,
       "runSeconds": 8
@@ -413,7 +441,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "supervisor",
@@ -428,7 +457,8 @@
       },
       "teaches": {
         "en": "A supervisor sees everything, which is useful and expensive. The workers can leave notes in a shared notebook with a tool, so later workers know what earlier ones found.",
-        "cs": "Supervizor vidí všechno, což je užitečné a drahé. Pracovníci mohou nástrojem nechat poznámky ve sdíleném zápisníku, takže další vědí, co zjistili předchozí."
+        "cs": "Supervizor vidí všechno, což je užitečné a drahé. Pracovníci mohou nástrojem nechat poznámky ve sdíleném zápisníku, takže další vědí, co zjistili předchozí.",
+        "sk": "Supervízor vidí všetko, čo je užitočné a drahé. Pracovníci môžu nástrojom nechávať poznámky v zdieľanom zápisníku, takže neskorší pracovníci vedia, čo skorší našli."
       },
       "studyMinutes": 14,
       "runSeconds": 16
@@ -443,7 +473,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -458,7 +489,8 @@
       },
       "teaches": {
         "en": "The strongest model on every step is the most expensive; most of these steps would do well on a lighter model.",
-        "cs": "Nejsilnější model v každém kroku je nejdražší; většinu kroků by zvládl lehčí model."
+        "cs": "Nejsilnější model v každém kroku je nejdražší; většinu kroků by zvládl lehčí model.",
+        "sk": "Najsilnejší model v každom kroku je najdrahší; väčšina týchto krokov by si vystačila s ľahším modelom."
       },
       "studyMinutes": 12,
       "runSeconds": 35
@@ -473,7 +505,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -488,7 +521,8 @@
       },
       "teaches": {
         "en": "The same task, a fraction of the cost: use the stronger model only where the step needs it.",
-        "cs": "Stejné zadání za zlomek ceny: silnější model jen tam, kde ho krok potřebuje."
+        "cs": "Stejné zadání za zlomek ceny: silnější model jen tam, kde ho krok potřebuje.",
+        "sk": "Tá istá úloha za zlomok ceny: silnejší model používajte len tam, kde ho krok potrebuje."
       },
       "studyMinutes": 12,
       "runSeconds": 23
@@ -503,7 +537,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "speed",
@@ -518,7 +553,8 @@
       },
       "teaches": {
         "en": "A chain waits for every step; the same analyses take about three times as long as side by side.",
-        "cs": "Řetěz čeká na každý krok; stejné rozbory trvají asi třikrát déle než vedle sebe."
+        "cs": "Řetěz čeká na každý krok; stejné rozbory trvají asi třikrát déle než vedle sebe.",
+        "sk": "Reťaz čaká na každý krok; tie isté analýzy trvajú asi trikrát dlhšie než vedľa seba."
       },
       "studyMinutes": 13,
       "runSeconds": 14
@@ -533,7 +569,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "speed",
@@ -548,7 +585,8 @@
       },
       "teaches": {
         "en": "Working side by side shortens the time; the cost stays almost the same.",
-        "cs": "Souběžná práce zkrátí čas; cena zůstane skoro stejná."
+        "cs": "Souběžná práce zkrátí čas; cena zůstane skoro stejná.",
+        "sk": "Práca vedľa seba skracuje čas; cena zostáva takmer rovnaká."
       },
       "studyMinutes": 15,
       "runSeconds": 11
@@ -563,7 +601,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -578,7 +617,8 @@
       },
       "teaches": {
         "en": "Without search a run is cheap, but the answer has no sources.",
-        "cs": "Bez hledání je běh levný, ale odpověď nemá zdroje."
+        "cs": "Bez hledání je běh levný, ale odpověď nemá zdroje.",
+        "sk": "Bez vyhľadávania je beh lacný, ale odpoveď nemá zdroje."
       },
       "studyMinutes": 8,
       "runSeconds": 7
@@ -593,7 +633,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -608,7 +649,8 @@
       },
       "teaches": {
         "en": "A search has its own price for every query; the answer gets sources.",
-        "cs": "Hledání má vlastní cenu za každý dotaz; odpověď dostane zdroje."
+        "cs": "Hledání má vlastní cenu za každý dotaz; odpověď dostane zdroje.",
+        "sk": "Vyhľadávanie má vlastnú cenu za každý dopyt; odpoveď získa zdroje."
       },
       "studyMinutes": 10,
       "runSeconds": 11
@@ -623,7 +665,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -638,7 +681,8 @@
       },
       "teaches": {
         "en": "Free text is easy to read for a person, but the next agent must guess where each fact is.",
-        "cs": "Volný text se člověku dobře čte, ale další agent musí hádat, kde je který údaj."
+        "cs": "Volný text se člověku dobře čte, ale další agent musí hádat, kde je který údaj.",
+        "sk": "Voľný text sa človeku ľahko číta, ale ďalší agent musí hádať, kde je každý fakt."
       },
       "studyMinutes": 7,
       "runSeconds": 1
@@ -653,7 +697,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -668,7 +713,8 @@
       },
       "teaches": {
         "en": "A fixed answer format makes the facts easy to find and checked; a wrong answer is asked for again.",
-        "cs": "Pevný formát odpovědi usnadní nalezení údajů a kontroluje se; špatná odpověď se vyžádá znovu."
+        "cs": "Pevný formát odpovědi usnadní nalezení údajů a kontroluje se; špatná odpověď se vyžádá znovu.",
+        "sk": "Pevný formát odpovede uľahčí nájdenie faktov a kontroluje sa; zlá odpoveď sa vyžiada znova."
       },
       "studyMinutes": 7,
       "runSeconds": 1
@@ -683,7 +729,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -698,7 +745,8 @@
       },
       "teaches": {
         "en": "Vague criteria give the evaluator nothing to measure; it accepts at once or asks for changes without a reason.",
-        "cs": "Vágní kritéria nedají hodnotiteli nic k měření; přijme hned, nebo žádá změny bez důvodu."
+        "cs": "Vágní kritéria nedají hodnotiteli nic k měření; přijme hned, nebo žádá změny bez důvodu.",
+        "sk": "Vágne kritériá nedajú hodnotiteľovi nič na meranie; prijme hneď alebo žiada zmeny bez dôvodu."
       },
       "studyMinutes": 8,
       "runSeconds": 3
@@ -713,7 +761,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -728,7 +777,8 @@
       },
       "teaches": {
         "en": "Measurable criteria let the evaluator find a real fault and say exactly what to change.",
-        "cs": "Měřitelná kritéria umožní hodnotiteli najít skutečnou chybu a říct, co změnit."
+        "cs": "Měřitelná kritéria umožní hodnotiteli najít skutečnou chybu a říct, co změnit.",
+        "sk": "Merateľné kritériá umožnia hodnotiteľovi nájsť skutočnú chybu a povedať presne, čo zmeniť."
       },
       "studyMinutes": 9,
       "runSeconds": 4
@@ -743,7 +793,8 @@
       "outcome": "failed",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "risk-analysis",
@@ -758,7 +809,8 @@
       },
       "teaches": {
         "en": "A guardrail checks the text before it moves on and stops the run when a secret would go out.",
-        "cs": "Guardrail zkontroluje text dřív, než půjde dál, a zastaví běh, když by tajný údaj odešel."
+        "cs": "Guardrail zkontroluje text dřív, než půjde dál, a zastaví běh, když by tajný údaj odešel.",
+        "sk": "Poistka skontroluje text skôr, než ide ďalej, a zastaví beh, keď by tajomstvo odišlo."
       },
       "studyMinutes": 8,
       "runSeconds": 3
@@ -773,7 +825,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "risk-analysis",
@@ -788,7 +841,8 @@
       },
       "teaches": {
         "en": "Without a guardrail an agent may copy a secret from its input into a text everyone reads.",
-        "cs": "Bez guardrailu může agent zkopírovat tajný údaj ze vstupu do textu, který čtou všichni."
+        "cs": "Bez guardrailu může agent zkopírovat tajný údaj ze vstupu do textu, který čtou všichni.",
+        "sk": "Bez poistky môže agent skopírovať tajomstvo zo svojho vstupu do textu, ktorý všetci čítajú."
       },
       "studyMinutes": 7,
       "runSeconds": 3
@@ -803,7 +857,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "risk-analysis",
@@ -816,7 +871,8 @@
       },
       "teaches": {
         "en": "A guardrail can ask the agent to repair its own answer instead of stopping the run.",
-        "cs": "Guardrail může požádat agenta, aby svou odpověď opravil, místo aby zastavil běh."
+        "cs": "Guardrail může požádat agenta, aby svou odpověď opravil, místo aby zastavil běh.",
+        "sk": "Poistka môže požiadať agenta, aby opravil vlastnú odpoveď, namiesto zastavenia behu."
       },
       "studyMinutes": 9,
       "runSeconds": 6
@@ -831,7 +887,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "risk-analysis",
@@ -846,7 +903,8 @@
       },
       "teaches": {
         "en": "A step that sends text to others can wait for a person; approving lets the run go on.",
-        "cs": "Krok, který posílá text dalším lidem, může čekat na člověka; schválení nechá běh pokračovat."
+        "cs": "Krok, který posílá text dalším lidem, může čekat na člověka; schválení nechá běh pokračovat.",
+        "sk": "Krok, ktorý posiela text iným, môže čakať na človeka; schválenie nechá beh pokračovať."
       },
       "studyMinutes": 11,
       "runSeconds": 11
@@ -861,7 +919,8 @@
       "outcome": "stopped_user",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "risk-analysis",
@@ -876,7 +935,8 @@
       },
       "teaches": {
         "en": "A refusal ends the step before it does anything; the run shows what was stopped and why.",
-        "cs": "Odmítnutí ukončí krok dřív, než něco udělá; běh ukáže, co bylo zastaveno a proč."
+        "cs": "Odmítnutí ukončí krok dřív, než něco udělá; běh ukáže, co bylo zastaveno a proč.",
+        "sk": "Odmietnutie ukončí krok skôr, než niečo urobí; beh ukáže, čo bolo zastavené a prečo."
       },
       "studyMinutes": 9,
       "runSeconds": 6
@@ -891,7 +951,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "decision-making",
@@ -904,7 +965,8 @@
       },
       "teaches": {
         "en": "Self-critique costs one agent less, but it shares the writer's blind spots.",
-        "cs": "Sebekritika stojí o agenta méně, ale sdílí slepá místa pisatele."
+        "cs": "Sebekritika stojí o agenta méně, ale sdílí slepá místa pisatele.",
+        "sk": "Sebakritika stojí o jedného agenta menej, ale zdieľa slepé miesta pisateľa."
       },
       "studyMinutes": 8,
       "runSeconds": 3
@@ -919,7 +981,8 @@
       "outcome": "stopped_limit",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -934,7 +997,8 @@
       },
       "teaches": {
         "en": "A cost cap stops an expensive run before it can finish; you keep what was done and no more is spent.",
-        "cs": "Strop ceny zastaví drahý běh dřív, než doběhne; zachová se, co se udělalo, a víc se neutratí."
+        "cs": "Strop ceny zastaví drahý běh dřív, než doběhne; zachová se, co se udělalo, a víc se neutratí.",
+        "sk": "Strop ceny zastaví drahý beh skôr, než skončí; zachováte, čo sa urobilo, a nič sa už neminie."
       },
       "studyMinutes": 16,
       "runSeconds": 10
@@ -949,7 +1013,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -964,7 +1029,8 @@
       },
       "teaches": {
         "en": "With a cap above what the run needs, it finishes; the cap costs nothing until it is reached.",
-        "cs": "Se stropem nad potřebou běhu doběhne; strop nic nestojí, dokud se nedosáhne."
+        "cs": "Se stropem nad potřebou běhu doběhne; strop nic nestojí, dokud se nedosáhne.",
+        "sk": "So stropom nad tým, čo beh potrebuje, beh skončí; strop nestojí nič, kým sa nedosiahne."
       },
       "studyMinutes": 18,
       "runSeconds": 24
@@ -979,7 +1045,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -994,7 +1061,8 @@
       },
       "teaches": {
         "en": "Agents write at length when they may; a longer reply costs more tokens and more time.",
-        "cs": "Agenti píší dlouho, když smějí; delší odpověď stojí víc tokenů i času."
+        "cs": "Agenti píší dlouho, když smějí; delší odpověď stojí víc tokenů i času.",
+        "sk": "Agenti píšu obšírne, keď smú; dlhšia odpoveď stojí viac tokenov a viac času."
       },
       "studyMinutes": 10,
       "runSeconds": 11
@@ -1009,7 +1077,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1024,7 +1093,8 @@
       },
       "teaches": {
         "en": "A low limit shortens the answer and the cost, but may cut a sentence; choose it by the task.",
-        "cs": "Nízký strop zkrátí odpověď i cenu, ale může useknout větu; volí se podle úkolu."
+        "cs": "Nízký strop zkrátí odpověď i cenu, ale může useknout větu; volí se podle úkolu.",
+        "sk": "Nízky limit skráti odpoveď a cenu, ale môže odrezať vetu; vyberte ho podľa úlohy."
       },
       "studyMinutes": 8,
       "runSeconds": 11
@@ -1039,7 +1109,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1054,7 +1125,8 @@
       },
       "teaches": {
         "en": "In a long debate every round carries all the earlier text, so the input grows and the cost with it.",
-        "cs": "V dlouhé debatě nese každé kolo všechen dřívější text, takže vstup roste a s ním cena."
+        "cs": "V dlouhé debatě nese každé kolo všechen dřívější text, takže vstup roste a s ním cena.",
+        "sk": "V dlhej debate každé kolo nesie všetok skorší text, takže vstup rastie a s ním aj cena."
       },
       "studyMinutes": 16,
       "runSeconds": 43
@@ -1069,7 +1141,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1084,7 +1157,8 @@
       },
       "teaches": {
         "en": "Condensing keeps the input short and cheaper, at the price of an extra call and some lost detail.",
-        "cs": "Zhutnění drží vstup krátký a levnější, za cenu extra volání a ztráty části detailů."
+        "cs": "Zhutnění drží vstup krátký a levnější, za cenu extra volání a ztráty části detailů.",
+        "sk": "Zhusťovanie udrží vstup krátky a lacnejší, za cenu ďalšieho volania a straty časti detailov."
       },
       "studyMinutes": 16,
       "runSeconds": 55
@@ -1099,7 +1173,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "basics",
@@ -1114,7 +1189,8 @@
       },
       "teaches": {
         "en": "For a simple question one agent is enough: it is quick and cheap.",
-        "cs": "Na jednoduchou otázku stačí jeden agent: je rychlý a levný."
+        "cs": "Na jednoduchou otázku stačí jeden agent: je rychlý a levný.",
+        "sk": "Na jednoduchú otázku stačí jeden agent: je rýchly a lacný."
       },
       "studyMinutes": 6,
       "runSeconds": 1
@@ -1129,7 +1205,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "debate",
@@ -1144,7 +1221,8 @@
       },
       "teaches": {
         "en": "The wrong pattern for the task: a debate is for questions with two sides, and here it only repeats a known fact at many times the cost.",
-        "cs": "Špatný vzor pro úkol: debata je pro otázky se dvěma stranami, a tady jen mnohonásobně dráž opakuje známý fakt."
+        "cs": "Špatný vzor pro úkol: debata je pro otázky se dvěma stranami, a tady jen mnohonásobně dráž opakuje známý fakt.",
+        "sk": "Zlý vzor pre úlohu: debata je pre otázky s dvoma stranami a tu iba opakuje známy fakt za mnohonásobok ceny."
       },
       "studyMinutes": 11,
       "runSeconds": 14
@@ -1159,7 +1237,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "parallel-work",
@@ -1174,7 +1253,8 @@
       },
       "teaches": {
         "en": "The wrong pattern: agents side by side do not see each other's results, so the combiner joins parts that do not fit.",
-        "cs": "Špatný vzor: agenti vedle sebe nevidí výsledky ostatních, takže slučovač spojí části, které k sobě nesedí."
+        "cs": "Špatný vzor: agenti vedle sebe nevidí výsledky ostatních, takže slučovač spojí části, které k sobě nesedí.",
+        "sk": "Zlý vzor: agenti vedľa seba nevidia výsledky ostatných, takže zlučovač spája časti, ktoré do seba nezapadajú."
       },
       "studyMinutes": 13,
       "runSeconds": 15
@@ -1189,7 +1269,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "prompt-chaining",
@@ -1204,7 +1285,8 @@
       },
       "teaches": {
         "en": "The right pattern for steps that depend on each other: a chain passes the result on, so the plan fits together.",
-        "cs": "Správný vzor pro kroky, které na sobě závisejí: řetěz předává výsledek dál, takže plán drží pohromadě."
+        "cs": "Správný vzor pro kroky, které na sobě závisejí: řetěz předává výsledek dál, takže plán drží pohromadě.",
+        "sk": "Správny vzor pre kroky, ktoré od seba závisia: reťaz odovzdáva výsledok ďalej, takže plán do seba zapadá."
       },
       "studyMinutes": 11,
       "runSeconds": 17
@@ -1219,7 +1301,8 @@
       "outcome": "stopped_limit",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "supervisor",
@@ -1232,7 +1315,8 @@
       },
       "teaches": {
         "en": "A limit that is too low stops the work half way: the result is incomplete and the replay says which limit was reached.",
-        "cs": "Příliš nízký limit zastaví práci v půlce: výsledek je neúplný a replay říká, který limit byl dosažen."
+        "cs": "Příliš nízký limit zastaví práci v půlce: výsledek je neúplný a replay říká, který limit byl dosažen.",
+        "sk": "Príliš nízky limit zastaví prácu v polovici: výsledok je neúplný a prehranie povie, ktorý limit bol dosiahnutý."
       },
       "studyMinutes": 13,
       "runSeconds": 17
@@ -1247,7 +1331,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "decision-making",
@@ -1260,7 +1345,8 @@
       },
       "teaches": {
         "en": "Voting needs different views: five copies of the same agent only repeat the same answer five times, and you pay for all five.",
-        "cs": "Hlasování potřebuje různé pohledy: pět kopií téhož agenta jen pětkrát zopakuje tutéž odpověď a platíte za všech pět."
+        "cs": "Hlasování potřebuje různé pohledy: pět kopií téhož agenta jen pětkrát zopakuje tutéž odpověď a platíte za všech pět.",
+        "sk": "Hlasovanie potrebuje rôzne pohľady: päť kópií toho istého agenta iba opakuje tú istú odpoveď päťkrát a platíte za všetkých päť."
       },
       "studyMinutes": 10,
       "runSeconds": 2
@@ -1275,7 +1361,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "decision-making",
@@ -1288,7 +1375,8 @@
       },
       "teaches": {
         "en": "A reviewer that praises everything adds a step and a cost, but no quality: the instruction decides what it can find.",
-        "cs": "Recenzent, který všechno chválí, přidá krok a cenu, ale ne kvalitu: instrukce rozhoduje, co může najít."
+        "cs": "Recenzent, který všechno chválí, přidá krok a cenu, ale ne kvalitu: instrukce rozhoduje, co může najít.",
+        "sk": "Recenzent, ktorý chváli všetko, pridáva krok a cenu, ale nie kvalitu: pokyn rozhoduje, čo môže nájsť."
       },
       "studyMinutes": 7,
       "runSeconds": 3
@@ -1303,7 +1391,8 @@
       "outcome": "stopped_limit",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "parallel-work",
@@ -1316,7 +1405,8 @@
       },
       "teaches": {
         "en": "A limit on all tokens of a run stops it when the agents have used them up, even if the last one never ran: the report is missing.",
-        "cs": "Limit tokenů celého běhu ho zastaví, když je agenti spotřebují, i když poslední vůbec neběžel: zpráva chybí."
+        "cs": "Limit tokenů celého běhu ho zastaví, když je agenti spotřebují, i když poslední vůbec neběžel: zpráva chybí.",
+        "sk": "Limit všetkých tokenov behu ho zastaví, keď ich agenti vyčerpajú, aj keď posledný nikdy nebežal: správa chýba."
       },
       "studyMinutes": 15,
       "runSeconds": 5
@@ -1331,7 +1421,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "prompt-chaining",
@@ -1344,7 +1435,8 @@
       },
       "teaches": {
         "en": "A free plan has a limit per minute: a long chain can hit it, and the app waits and tries again instead of failing at once.",
-        "cs": "Bezplatný plán má limit za minutu: dlouhý řetěz na něj může narazit a aplikace počká a zkusí to znovu, místo aby hned selhala."
+        "cs": "Bezplatný plán má limit za minutu: dlouhý řetěz na něj může narazit a aplikace počká a zkusí to znovu, místo aby hned selhala.",
+        "sk": "Bezplatný plán má limit za minútu: dlhá reťaz ho môže dosiahnuť a aplikácia počká a skúsi znova namiesto okamžitého zlyhania."
       },
       "studyMinutes": 25,
       "runSeconds": 43
@@ -1359,7 +1451,8 @@
       "outcome": "failed",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "prompt-chaining",
@@ -1372,7 +1465,8 @@
       },
       "teaches": {
         "en": "A provider ends a call that lasts too long: a slow model with a long reply fails with a timeout, and the replay keeps what was written before.",
-        "cs": "Poskytovatel ukončí volání, které trvá příliš dlouho: pomalý model s dlouhou odpovědí skončí chybou timeout a replay zachová, co se napsalo předtím."
+        "cs": "Poskytovatel ukončí volání, které trvá příliš dlouho: pomalý model s dlouhou odpovědí skončí chybou timeout a replay zachová, co se napsalo předtím.",
+        "sk": "Poskytovateľ ukončí volanie, ktoré trvá príliš dlho: pomalý model s dlhou odpoveďou zlyhá s vypršaním času a prehranie uchová, čo bolo napísané predtým."
       },
       "studyMinutes": 16,
       "runSeconds": 240
@@ -1387,7 +1481,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "parallel-work",
@@ -1400,7 +1495,8 @@
       },
       "teaches": {
         "en": "Each agent can use its own provider: free workers do the many small calls and a paid model does only the two steps that need care.",
-        "cs": "Každý agent může mít vlastního poskytovatele: zdarma pracovníci dělají mnoho malých volání a placený model jen dva kroky, které vyžadují péči."
+        "cs": "Každý agent může mít vlastního poskytovatele: zdarma pracovníci dělají mnoho malých volání a placený model jen dva kroky, které vyžadují péči.",
+        "sk": "Každý agent môže používať vlastného poskytovateľa: bezplatní pracovníci robia veľa malých volaní a platený model iba dva kroky, ktoré vyžadujú starostlivosť."
       },
       "studyMinutes": 11,
       "runSeconds": 15
@@ -1415,7 +1511,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1429,7 +1526,8 @@
       },
       "teaches": {
         "en": "The same task on a paid provider is fast and every call has a price.",
-        "cs": "Stejné zadání u placeného poskytovatele je rychlé a každé volání má cenu."
+        "cs": "Stejné zadání u placeného poskytovatele je rychlé a každé volání má cenu.",
+        "sk": "Tá istá úloha na platenom poskytovateľovi je rýchla a každé volanie má cenu."
       },
       "studyMinutes": 11,
       "runSeconds": 18,
@@ -1448,7 +1546,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1462,7 +1561,8 @@
       },
       "teaches": {
         "en": "The same task on a free provider costs nothing, but its calls are spaced and the answers differ.",
-        "cs": "Stejné zadání u bezplatného poskytovatele nestojí nic, ale jeho volání jsou rozložená v čase a odpovědi se liší."
+        "cs": "Stejné zadání u bezplatného poskytovatele nestojí nic, ale jeho volání jsou rozložená v čase a odpovědi se liší.",
+        "sk": "Tá istá úloha na bezplatnom poskytovateľovi nestojí nič, ale jeho volania sú rozložené a odpovede sa líšia."
       },
       "studyMinutes": 11,
       "runSeconds": 6,
@@ -1481,7 +1581,8 @@
       "outcome": "finished",
       "detail": [
         "en",
-        "cs"
+        "cs",
+        "sk"
       ],
       "tags": [
         "cost",
@@ -1494,7 +1595,8 @@
       },
       "teaches": {
         "en": "The same task takes seconds on one provider and much longer on another: speed is a property of the provider, not only of the model.",
-        "cs": "Stejný úkol trvá na jednom poskytovateli sekundy a na jiném mnohem déle: rychlost je vlastnost poskytovatele, ne jen modelu."
+        "cs": "Stejný úkol trvá na jednom poskytovateli sekundy a na jiném mnohem déle: rychlost je vlastnost poskytovatele, ne jen modelu.",
+        "sk": "Tá istá úloha trvá sekundy na jednom poskytovateľovi a oveľa dlhšie na inom: rýchlosť je vlastnosť poskytovateľa, nielen modelu."
       },
       "studyMinutes": 11,
       "runSeconds": 63,
@@ -1529,10 +1631,16 @@
       "paths": {},
       "teaches": {
         "en": "A model chooses the right tool for each part of a task: a clock, a lookup, a search in documents, a calculator and a counter, in one run.",
-        "cs": "Model vybírá správný nástroj pro každou část úkolu: hodiny, vyhledání, hledání v dokumentech, kalkulačku a počítadlo, v jednom běhu."
+        "cs": "Model vybírá správný nástroj pro každou část úkolu: hodiny, vyhledání, hledání v dokumentech, kalkulačku a počítadlo, v jednom běhu.",
+        "sk": "Model vyberie správny nástroj pre každú časť úlohy: hodiny, vyhľadanie, hľadanie v dokumentoch, kalkulačku a počítadlo, v jednom behu."
       },
       "studyMinutes": 14,
-      "runSeconds": 26
+      "runSeconds": 26,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "parallel-tools-split",
@@ -1553,10 +1661,16 @@
       "paths": {},
       "teaches": {
         "en": "Parallel workers all get the same task, so different tools do not divide the work: each worker needs its part named, and the combiner needs to know whether to join or to compare.",
-        "cs": "Paralelní pracovníci dostanou všichni stejné zadání, takže jiné nástroje práci nerozdělí: každý pracovník potřebuje pojmenovanou svou část a slučovač musí vědět, zda má spojovat, nebo porovnávat."
+        "cs": "Paralelní pracovníci dostanou všichni stejné zadání, takže jiné nástroje práci nerozdělí: každý pracovník potřebuje pojmenovanou svou část a slučovač musí vědět, zda má spojovat, nebo porovnávat.",
+        "sk": "Paralelní pracovníci všetci dostanú tú istú úlohu, takže rôzne nástroje prácu nerozdelia: každému pracovníkovi treba pomenovať jeho časť a zlučovač musí vedieť, či spájať, alebo porovnávať."
       },
       "studyMinutes": 13,
-      "runSeconds": 15
+      "runSeconds": 15,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     }
   ]
 }

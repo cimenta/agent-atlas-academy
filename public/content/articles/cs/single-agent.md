@@ -17,7 +17,7 @@ V tomto vzoru **jeden agent dělá všechno**: plánuje, shání informace, pře
 
 **Slabé stránky**
 
-- Jedna sada pokynů musí pokrýt všechny dovednosti, které úloha vyžaduje.
+- Jedna sada pokynů musí pokrýt všechny skilly, které úloha vyžaduje.
 - Dlouhá úloha může zaplnit kontext agenta, takže ztratí přehled.
 - Chybí druhý názor.
 

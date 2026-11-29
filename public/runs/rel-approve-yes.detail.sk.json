@@ -1,0 +1,6 @@
+{
+  "about": "Supervisor pošle výskumníka a potom pisateľa, aby pripravili oznámenie rodičom. Pisateľ je označený, že čaká na človeka, a človek schváli.",
+  "how": "Skôr než pisateľ prvýkrát beží, beh sa zastaví a opýta sa: Schváliť a pokračovať, alebo Zastaviť tu.",
+  "learns": "Krok, ktorý posiela text iným, môže čakať na človeka; schválenie nechá beh pokračovať.",
+  "watch": "Krok schválenia pred pisateľom a schválený krok po ňom."
+}

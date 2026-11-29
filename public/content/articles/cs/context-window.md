@@ -1,12 +1,12 @@
 ---
-title: Kontextové okno
+title: Context window
 section: memory
 order: 10.9
 summary: Kolik textu model přečte v jednom volání a proč je dlouhý běh pomalejší a dražší.
 related: [what-each-agent-sees, memory-shared-conversation, memory-summaries, tokens-cost-and-time]
 ---
 
-Model si mezi voláními nic nepamatuje. Pokaždé, když agent udělá krok, pošle mu aplikace všechno, co má vědět, jako jeden blok textu. Nejvíc textu, který model v jednom volání přijme, je jeho **kontextové okno**.
+Model si mezi voláními nic nepamatuje. Pokaždé, když agent udělá krok, pošle mu aplikace všechno, co má vědět, jako jeden blok textu. Nejvíc textu, který model v jednom volání přijme, je jeho **context window**.
 
 **Co se do okna vejde**
 
@@ -33,7 +33,7 @@ Pokud se text nevejde, musí se zkrátit, shrnout nebo vynechat, jinak volání 
 **V Agent Atlasu**
 
 - Tokeny každého kroku ukazuje přehrávání, takže vidíte, jak vstup roste od kroku ke kroku.
-- **Velikost předání** v Nastavení, Harness ořízne, co jeden agent předá dalšímu, aby dlouhá odpověď nezaplnila okno dalšího agenta. Další agent se dozví, že text byl oříznut, a přehrávání si ponechá celou odpověď.
+- **Velikost handoffu** v Nastavení, Harness ořízne, co jeden agent předá dalšímu, aby dlouhá odpověď nezaplnila okno dalšího agenta. Další agent se dozví, že text byl oříznut, a přehrávání si ponechá celou odpověď.
 - **Nejvíce tokenů na běh** a **Nejvíce tokenů jedné odpovědi** omezují celek a nejdelší jednu odpověď.
 - Agent Atlas staré zprávy nesumarizuje. Každý agent dostane vstup, který určuje jeho vzor, a proto debata, kde všichni čtou celou dosavadní konverzaci, stojí víc než řetězec.
 

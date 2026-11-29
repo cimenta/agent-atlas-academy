@@ -1,0 +1,21 @@
+{
+  "about": "Terminology of the Czech texts (2026-11-29). AI and IT terms stay in English, written the same in every language and inflected like a Czech noun (handoffu, routeru, workeři). Buttons, navigation and ordinary words are translated. avoid = old translations that must not appear (regex, case insensitive, whole words); warn = only reported.",
+  "rules": [
+    { "term": "evaluator", "use": "evaluator", "gender": "m", "avoid": ["hodnotitel\\w*"] },
+    { "term": "handoff", "use": "handoff", "gender": "m", "avoid": ["předání řízení", "předáním řízení", "předání řízením"] },
+    { "term": "handoff (bare noun)", "use": "handoff", "gender": "m", "avoid": ["předání", "předávání"], "warn": true },
+    { "term": "supervisor", "use": "supervisor", "gender": "m", "avoid": ["supervizor\\w*"] },
+    { "term": "worker", "use": "worker", "gender": "m", "avoid": ["pracovní[ck]\\w*"] },
+    { "term": "splitter", "use": "splitter", "gender": "m", "avoid": ["rozdělovač\\w*"] },
+    { "term": "reducer", "use": "reducer", "gender": "m", "avoid": ["slučovač\\w*"] },
+    { "term": "planner", "use": "planner", "gender": "m", "avoid": ["plánovač\\w*"] },
+    { "term": "executor", "use": "executor", "gender": "m", "avoid": ["vykonavatel\\w*"] },
+    { "term": "router", "use": "router", "gender": "m", "avoid": ["směrovač\\w*"] },
+    { "term": "plan-and-execute", "use": "plan-and-execute", "avoid": ["plán\\w* a proveden\\w*", "plánuj a proveď"] },
+    { "term": "self-critique", "use": "self-critique", "gender": "f", "avoid": ["sebekritik\\w*"] },
+    { "term": "guardrails", "use": "guardrails", "gender": "pl", "avoid": ["pojistk\\w*"] },
+    { "term": "skill", "use": "skill", "gender": "m", "avoid": ["dovednost\\w*"] },
+    { "term": "context window", "use": "context window", "gender": "n", "avoid": ["kontextov\\w+ okn\\w*"] },
+    { "term": "least privilege", "use": "least privilege", "avoid": ["(?:nejmenší|nejnižší|nejnižších|nejmenších) oprávněn\\w*"] }
+  ]
+}

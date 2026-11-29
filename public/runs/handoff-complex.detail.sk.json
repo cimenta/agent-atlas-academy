@@ -1,0 +1,6 @@
+{
+  "about": "Tiket o prihlásení do portálu a pomalom notebooku putuje od helpdesku cez odborníkov na účty a sieť k odborníkovi na hardvér. Každý agent beží na Anthropic.",
+  "how": "Každý agent buď skončí, alebo odovzdá s poznámkou; tu tiket prešiel tromi handoffy a posledný agent skončil.",
+  "learns": "Reťaz handoffov môže posúvať prácu ďalej bez toho, aby ju niekto vyriešil celú: posledný odborník tu pokrýva iba časť o hardvéri.",
+  "watch": "Poznámky medzi agentmi a čo konečná odpoveď ponecháva nevyriešené."
+}

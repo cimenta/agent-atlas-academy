@@ -22,4 +22,4 @@ Při **debatě** dva nebo více **debatérů** odpovídají na stejnou úlohu st
 
 V Agent Atlasu potřebuje debata aspoň dva debatéry a jednoho soudce a počet kol zvolíte ve Vytvořit. Přehrávání ukazuje, ve kterém kole debata je, a rozsudek soudce. Jako u každého vzoru platí limity běhu: víc kol znamená víc kroků a tokenů, takže debata je vzor, který nejspíš na limit naráží. Vytvořit vás upozorní, když pravděpodobně naráží.
 
-Debatu použijte, když chcete rozhodnutí zvážit z více stran. [Sekvenční řetězec](#/learn/sequential-chain) použijte, když jsou fáze známé, a [supervizora](#/learn/supervisor-and-workers), když cesta známá není.
+Debatu použijte, když chcete rozhodnutí zvážit z více stran. [Sekvenční řetězec](#/learn/sequential-chain) použijte, když jsou fáze známé, a [supervisora](#/learn/supervisor-and-workers), když cesta známá není.

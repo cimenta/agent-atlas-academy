@@ -1,0 +1,8 @@
+{
+  "3": "Časti Splitteru: jedna veta rady na každý predmet.",
+  "4": "Každá časť sa odovzdá vlastnému workerovi.",
+  "13": "Odpoveď Workera 1. Workeri bežia súčasne a navzájom sa nevidia.",
+  "20": "Výsledok každého workera ide Reduceru.",
+  "26": "Reducer spojí štyri odpovede do jedného textu.",
+  "27": "Beh končí. Konečná odpoveď je text reduceru."
+}

@@ -1,0 +1,11 @@
+{
+  "0": "Obaja výskumníci dostanú túto tú istú úlohu. Nič v nej nehovorí, kto čo robí, takže to určujú pokyny každého.",
+  "4": "Výskumník faktov sa pýta Wikipédie na Brno.",
+  "7": "Výskumník počasia sa súčasne pýta na počasie v Brne: obaja pracujú paralelne.",
+  "10": "Výskumník faktov sa pýta na Ostravu, druhé mesto.",
+  "13": "Výskumník počasia sa pýta na počasie v Ostrave.",
+  "16": "Výskumník faktov odpovedá iba faktmi. Počasie nechá druhému, ako hovoria jeho pokyny.",
+  "18": "Výskumník počasia odpovedá iba predpoveďou.",
+  "23": "Reducer spojí fakty a predpoveď mesto po meste a dá jednu vetu rady. Netvrdí, že výskumníci sa zhodujú, pretože robili rôznu prácu.",
+  "24": "Beh končí."
+}

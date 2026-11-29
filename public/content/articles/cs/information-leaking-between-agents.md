@@ -19,7 +19,7 @@ Pokud agent dostane něco citlivého, například osobní údaje nebo tajemství
 Obrana se snadno popíše:
 
 - Sdílejte jen to, co další agent potřebuje.
-- Citlivé hodnoty před předáním odstraňte nebo zakryjte.
+- Citlivé hodnoty před handoffem odstraňte nebo zakryjte.
 - Nikdy nevkládejte tajemství, například API klíče, do pokynů ani zpráv.
 - Před zveřejněním běh projděte. Zveřejněný běh je veřejný a nelze ho úplně vzít zpět.
 

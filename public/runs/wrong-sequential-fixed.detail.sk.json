@@ -1,0 +1,6 @@
+{
+  "about": "Tí istí traja planneri a tá istá úloha, ale v reťazi: každý číta, čo rozhodol ten pred ním.",
+  "how": "Sekvenčný vzor: dátum, potom stánky, potom rozpočet.",
+  "learns": "Správny vzor pre kroky, ktoré od seba závisia: reťaz odovzdáva výsledok ďalej, takže celým plánom prechádza jeden dátum, a beh stojí menej tokenov: 1 800 vstupných a 3 500 výstupných namiesto 2 300 a 5 400.",
+  "watch": "Ten istý dátum vo všetkých troch odpovediach (20. september) a rozpočet postavený na vybraných stánkoch."
+}

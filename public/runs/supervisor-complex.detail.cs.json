@@ -1,6 +1,6 @@
 {
-  "about": "Supervizor rozdělí plán školního koláčového prodeje mezi pracovníky. Výzkumník uloží hlavní bod do sdíleného zápisníku nástrojem poznámek, poznámku pisatele doplní aplikace a supervizor skončí. Všechno běží na Anthropicu (placeno).",
-  "how": "Supervizor odpoví akcí: zavolat pracovníka s pokynem, nebo skončit. Pracovník s nástrojem poznámek napíše poznámku jeho zavoláním; poznámka jde do zápisníku běhu a další agenti ji vidí. Pisatel bez nástroje nechá poznámku ve značce.",
-  "learns": "Supervizor vidí všechno, což je užitečné a drahé. Pracovníci mohou nástrojem nechat poznámky ve sdíleném zápisníku, takže další vědí, co zjistili předchozí.",
-  "watch": "Řádek poznámky výzkumníka (nástroj) a poznámku pisatele (značka), co s nimi supervizor udělá a že kritik a pokladník se nezavolají vůbec."
+  "about": "Supervisor rozdělí plán školního koláčového prodeje mezi workery. Výzkumník uloží hlavní bod do sdíleného zápisníku nástrojem poznámek, poznámku pisatele doplní aplikace a supervisor skončí. Všechno běží na Anthropicu (placeno).",
+  "how": "Supervisor odpoví akcí: zavolat workera s pokynem, nebo skončit. Worker s nástrojem poznámek napíše poznámku jeho zavoláním; poznámka jde do zápisníku běhu a další agenti ji vidí. Pisatel bez nástroje nechá poznámku ve značce.",
+  "learns": "Supervisor vidí všechno, což je užitečné a drahé. Workery mohou nástrojem nechat poznámky ve sdíleném zápisníku, takže další vědí, co zjistili předchozí.",
+  "watch": "Řádek poznámky výzkumníka (nástroj) a poznámku pisatele (značka), co s nimi supervisor udělá a že kritik a pokladník se nezavolají vůbec."
 }

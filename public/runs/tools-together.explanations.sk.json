@@ -1,0 +1,16 @@
+{
+  "0": "Každý beh začína úlohou, ktorá potrebuje dátum, fakt, predpoveď, cenu a súčet.",
+  "3": "Výskumník sa pýta hodín na dátum: model nevie, aký je dnes deň.",
+  "5": "Vyhľadá Karlov most na Wikipédii.",
+  "7": "Pýta sa na počasie v Prahe.",
+  "8": "Predpoveď sa vráti od meteorologickej služby.",
+  "9": "Hľadá v cenníku, dokumente, ktorý je súčasťou behu, a vidí iba pasáž, ktorá sa hodí.",
+  "11": "Číta zápisník: v tomto okamihu je prázdny.",
+  "14": "Výskumník odovzdá fakty ďalej: piatok 27. novembra, most, predpoveď a ceny.",
+  "18": "Pisateľ vypočíta celkovú cenu kalkulačkou namiesto sčítania v hlave.",
+  "19": "Kalkulačka odpovie 6480.",
+  "21": "Pisateľ pošle návrh počítadlu slov na kontrolu limitu.",
+  "22": "Počítadlo odpovie: 109 slov, pod 120.",
+  "24": "Konečný text.",
+  "26": "Beh končí."
+}

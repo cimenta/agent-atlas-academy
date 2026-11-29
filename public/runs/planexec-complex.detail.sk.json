@@ -1,0 +1,6 @@
+{
+  "about": "Silnejší planner (Groq, Vyvážený) napíše plán piatich krokov pre krátku prezentáciu v triede a executor na rýchlom modeli ich urobí. V prvom kroku sa executor opýta hodín na skutočný dátum a vypočíta nasledujúci piatok. Groq, bezplatná úroveň.",
+  "how": "Planner odpovie raz so zoznamom krokov. Executor dostane každý krok s doterajšími výsledkami. V kroku 1 zavolá hodiny (dátum a deň v týždni); neskoršie kroky používajú tento dátum pre rozvrh skúšok.",
+  "learns": "Kvalita celého behu závisí od plánu. Executor môže zavolať nástroj: tu hodiny, pretože model nevie, aký je dnes deň.",
+  "watch": "Päť krokov plánu, riadok hodín v prvom kroku a ako piatok 27. novembra vyplýva z dátumu dňa."
+}

@@ -1,13 +1,13 @@
 {
   "0": "Každý běh začíná zadáním. Pomocníky žádá, aby uložili hlavní bod nástrojem poznámek.",
-  "3": "Supervizor nejdřív zavolá výzkumníka a dá mu pokyn.",
+  "3": "Supervisor nejdřív zavolá výzkumníka a dá mu pokyn.",
   "7": "Výzkumník uloží hlavní bod nástrojem poznámek (akce write).",
   "8": "Poznámka jde do sdíleného zápisníku běhu.",
   "9": "Nástroj odpoví: Poznámka 1 uložena.",
   "11": "Výzkumník odpoví fakty: rozpočet jako odhady.",
-  "15": "Supervizor zavolá pisatele s fakty.",
+  "15": "Supervisor zavolá pisatele s fakty.",
   "19": "Pisatel napíše plán.",
   "20": "Pisatel nemá nástroj poznámek, proto se jeho poznámka vezme ze značky v textu.",
-  "24": "Supervizor skončí s plánem. Kritik ani pokladník nebyli potřeba.",
+  "24": "Supervisor skončí s plánem. Kritik ani pokladník nebyli potřeba.",
   "25": "Běh končí."
 }

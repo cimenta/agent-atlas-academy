@@ -1,0 +1,6 @@
+{
+  "about": "Ten istý beh, ale tentoraz človek zastaví pred pisateľom.",
+  "how": "Pri kroku schválenia človek vyberie Zastaviť tu; pisateľ sa nikdy nespustí.",
+  "learns": "Odmietnutie ukončí krok skôr, než niečo urobí; beh uchová, čo sa urobilo, a ukáže, čo bolo zastavené.",
+  "watch": "Krok schválenia ako posledný krok a stav: zastavené používateľom."
+}

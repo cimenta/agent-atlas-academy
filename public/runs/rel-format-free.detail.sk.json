@@ -1,0 +1,6 @@
+{
+  "about": "Čitateľ vezme z poznámky o koláči jedlo, porcie a orechy a pisateľ vyrobí štítok. Čitateľ odpovedá voľným textom.",
+  "how": "Reťaz dvoch agentov; odpoveď čitateľa je akýkoľvek text, ktorý model zvolí.",
+  "learns": "Voľný text sa človeku ľahko číta, ale ďalší agent v ňom musí fakty nájsť sám.",
+  "watch": "Tvar odpovede čitateľa a porovnajte s dvojčaťom, ktoré musí vyplniť tri polia."
+}

@@ -1,0 +1,7 @@
+{
+  "3": "Helpdesk odovzdá odborníkovi na účty s poznámkou.",
+  "7": "Odborník na účty nemá nástroje na kontrolu účtu, preto odovzdá znova.",
+  "11": "Odborník na sieť tiež odovzdá.",
+  "15": "Odborník na hardvér skončí, ale hovorí, že pokrýva iba časť o hardvéri. Problém s prihlásením zostáva nevyriešený.",
+  "16": "Beh končí. Skončil, ale nie každá časť tiketu je vyriešená."
+}

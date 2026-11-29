@@ -34,6 +34,7 @@ import { fillSimpleTeam, teamSignature, QUICK_STARTS } from "./simple-team.js";
 import { draft, useDefinition, resetDecisions, decideLoaded, resetForLoad, showKeyStep } from "./draft.js";
 import { deriveInspector, designLabel } from "../replay/inspect-model.js";
 import { agentLabel } from "../engine/labels.js";
+import { intlLocale } from "../languages.js";
 import { createReplayDiagram } from "../replay/diagram.js";
 import { mountEditor } from "./editor-view.js";
 import { canRun, reviewSummary, handoffSkipper, createSkipper, resumeAnswers, agentRows, blockedByGoneModel } from "./create-model.js";
@@ -302,7 +303,7 @@ export function renderCreate(ctx) {
     // call) and the free key of OpenRouter (asked when it was chosen) say how many are left. Nothing stops the run: it only warns.
     const quotaWarnings = (rows, activations, neuronsOfAgent = new Map()) => {
       if (!(activations > 0) || rows.length === 0) return [];
-      const num = (n) => n.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US");
+      const num = (n) => n.toLocaleString(intlLocale(ctx.lang));
       const out = [];
       for (const [kind, key, name] of [["groq", "groq", "Groq"], ["openrouter", OVERRIDE_SLOT, "OpenRouter"]]) {
         const mine = rows.filter((r) => slotProvider(r.slot) === kind && (kind === "groq" || slotIsFree(r.slot)));
@@ -325,7 +326,7 @@ export function renderCreate(ctx) {
       if (cf.length > 0 && seenNeurons?.ok) {
         const need = Math.round(cf.reduce((sum, r) => sum + (neuronsOfAgent.get(r.id) ?? 0), 0));
         const fit = runFit(need, seenNeurons.remaining);
-        const numN = (n) => n.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US");
+        const numN = (n) => n.toLocaleString(intlLocale(ctx.lang));
         const paramsN = { provider: "Cloudflare", need: numN(need), remaining: numN(seenNeurons.remaining), used: numN(Math.round(seenNeurons.used)) };
         if (need > 0 && (fit === "over" || fit === "tight")) out.push(h(doc, "div", { class: "limit-warning", role: "status", "data-ui": "quota-warning-cloudflare" }, h(doc, "b", {}, t(seenNeurons.remaining <= 0 ? "quota.warnN.none" : fit === "over" ? "quota.warnN.over" : "quota.warnN.tight", paramsN)), " ", t(fit === "over" ? "quota.warnN.overTail" : "quota.warnN.tightTail")));
         else if (need > 0) out.push(h(doc, "p", { class: "hint", "data-ui": "quota-fit-cloudflare" }, t("quota.warnN.ok", paramsN)));
@@ -367,7 +368,7 @@ export function renderCreate(ctx) {
           if (selected && kind === "openrouter" && vaultFor(id).getSessionKey() === null) tip = `${tip}. ${t(state === "locked" ? "quota.locked" : "quota.noKey")}`;
           if (selected && kind === "openrouter" && quotaStore.busy(id)) parts.push(h(doc, "span", { class: "quota-pill", "data-ui": `quota-${id}`, "aria-live": "polite" }, "…"));
           else if (entry?.result.ok) {
-            parts.push(h(doc, "span", { class: `quota-pill ${quotaLevelOf(entry.result)}`, "data-ui": `quota-${id}`, "aria-live": "polite" }, entry.result.neurons ? t("quota.pillNeurons", { remaining: entry.result.remaining.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US"), limit: entry.result.limit.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US") }) : t("quota.pill", { remaining: entry.result.remaining, limit: entry.result.limit })));
+            parts.push(h(doc, "span", { class: `quota-pill ${quotaLevelOf(entry.result)}`, "data-ui": `quota-${id}`, "aria-live": "polite" }, entry.result.neurons ? t("quota.pillNeurons", { remaining: entry.result.remaining.toLocaleString(intlLocale(ctx.lang)), limit: entry.result.limit.toLocaleString(intlLocale(ctx.lang)) }) : t("quota.pill", { remaining: entry.result.remaining, limit: entry.result.limit })));
             tip = `${tip}. ${entry.result.seen ? quotaSeenTitle(t, entry) : quotaTitle(t, entry)}`;
           } else if (entry && !entry.result.ok) {
             // No number, but the reason is in the tooltip (the card itself stays quiet).
@@ -685,7 +686,7 @@ export function renderCreate(ctx) {
                   editorHandle.refresh();
                   drawReview();
                 });
-                return h(doc, "tr", {}, h(doc, "th", { scope: "row" }, r.label), h(doc, "td", {}, select), h(doc, "td", {}, h(doc, "code", {}, r.modelId), ...(agentNeurons.has(r.id) ? [" ", h(doc, "span", { class: "hint", "data-ui": `agent-neurons-${r.id}` }, t("create.agentNeurons", { n: new Intl.NumberFormat(ctx.lang === "cs" ? "cs-CZ" : "en-US").format(agentNeurons.get(r.id)) }))] : []), ...(r.slot === OVERRIDE_SLOT && goneKeys.includes(node?.model) ? [" ", h(doc, "span", { class: "bad", "data-ui": "model-gone-badge" }, t("create.modelGone.badge"))] : [])), h(doc, "td", {}, t(r.paid ? "create.paidYes" : "create.paidNo")), h(doc, "td", {}, t(r.search ? "create.searchOn" : "create.searchOff")));
+                return h(doc, "tr", {}, h(doc, "th", { scope: "row" }, r.label), h(doc, "td", {}, select), h(doc, "td", {}, h(doc, "code", {}, r.modelId), ...(agentNeurons.has(r.id) ? [" ", h(doc, "span", { class: "hint", "data-ui": `agent-neurons-${r.id}` }, t("create.agentNeurons", { n: new Intl.NumberFormat(intlLocale(ctx.lang)).format(agentNeurons.get(r.id)) }))] : []), ...(r.slot === OVERRIDE_SLOT && goneKeys.includes(node?.model) ? [" ", h(doc, "span", { class: "bad", "data-ui": "model-gone-badge" }, t("create.modelGone.badge"))] : [])), h(doc, "td", {}, t(r.paid ? "create.paidYes" : "create.paidNo")), h(doc, "td", {}, t(r.search ? "create.searchOn" : "create.searchOff")));
               }),
             ),
           )
@@ -701,7 +702,7 @@ export function renderCreate(ctx) {
         doc, t, findings: limitFound, offers: limitOffers({ ...limitArgs, loadedSlots: SLOT_IDS.filter((id) => keyState(vaultFor(id)) !== "none") }), summary: limitSummary(limitArgs),
         providerNameOf: (id) => providerCatalog(id).label,
         providerName: providerCatalog(slotProvider((design.nodes.find((n) => limitFound[0]?.agents?.includes(n.id) && slotFreeLimits(n.slot)) ?? design.nodes.find((n) => slotFreeLimits(n.slot)))?.slot)).label,
-        nameOf: (id) => rows.find((r) => r.id === id)?.label ?? id, slotName, num: (n) => new Intl.NumberFormat(ctx.lang === "cs" ? "cs-CZ" : "en-US").format(n),
+        nameOf: (id) => rows.find((r) => r.id === id)?.label ?? id, slotName, num: (n) => new Intl.NumberFormat(intlLocale(ctx.lang)).format(n),
         chosen: draft.limitsChoice, onApply: applyOffer,
       });
       lastEstimate = design.nodes.length > 0 && draft.decisions.model ? (isFree ? t(providerSpec(provider).text.estimateFree ?? "create.estimateFree") : t("create.ws.estimate", { usd: workspaceEstimateUsd(est) })) : "";
@@ -713,7 +714,7 @@ export function renderCreate(ctx) {
       ];
       if (summary.warning) {
         const w = summary.warning;
-        estimateLines.push(h(doc, "div", { class: "limit-warning", role: "status", "data-ui": "limit-warning" }, h(doc, "b", {}, t("create.limitWarning.title")), t("create.limitWarning.body", { turns: w.turns, tokens: w.tokens.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US"), steps: w.maxSteps, maxTokens: w.maxTokens.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US") }), " ", h(doc, "a", { href: "#/settings" }, t("create.limitWarning.link"))));
+        estimateLines.push(h(doc, "div", { class: "limit-warning", role: "status", "data-ui": "limit-warning" }, h(doc, "b", {}, t("create.limitWarning.title")), t("create.limitWarning.body", { turns: w.turns, tokens: w.tokens.toLocaleString(intlLocale(ctx.lang)), steps: w.maxSteps, maxTokens: w.maxTokens.toLocaleString(intlLocale(ctx.lang)) }), " ", h(doc, "a", { href: "#/settings" }, t("create.limitWarning.link"))));
       }
       if (summary.emptyCriteria) estimateLines.push(h(doc, "div", { class: "limit-warning", role: "status", "data-ui": "criteria-warning" }, t("create.criteriaWarning")));
       if (marked && summary.hasSearch) estimateLines.push(h(doc, "p", { class: "notice", "data-ui": "free-tier-search" }, t("create.freeTierSearch")));

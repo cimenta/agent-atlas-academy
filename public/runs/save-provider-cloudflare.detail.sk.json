@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá úloha a títo istí traja agenti, ale všetci na bezplatnom modeli Cloudflare Workers AI.",
+  "how": "Reťaz troch agentov na jednom bezplatnom poskytovateľovi, tretí poskytovateľ tej istej úlohy.",
+  "learns": "Tá istá úloha tu trvala 63 sekúnd, oproti 18 sekundám na Anthropic a 6 sekundám na Groq, s 812 vstupnými a 3 467 výstupnými tokenmi. Rýchlosť patrí poskytovateľovi, nielen modelu, a bezplatný plán neznamená rýchly.",
+  "watch": "Čas behu v Štatistikách oproti dvojčatám na Anthropic a Groq a ako dlho každý agent pracuje."
+}

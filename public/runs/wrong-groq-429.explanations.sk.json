@@ -1,0 +1,7 @@
+{
+  "3": "Prvý agent odpovedá ako historik. Každý neskorší agent pridáva vlastný pohľad a číta celý text pred sebou.",
+  "7": "Odpoveď je odrezaná limitom 1000 tokenov na jednu odpoveď. Beh iba upozorní a ide ďalej.",
+  "28": "Groq hovorí, že limit tokenov za minútu je dosiahnutý, a žiada aplikáciu, aby počkala 5 sekúnd. Aplikácia počká a skúsi siedmeho agenta znova.",
+  "33": "To isté sa stane pred ôsmym agentom, teraz s čakaním 11 sekúnd: vstup narástol, takže limit príde skôr.",
+  "37": "Beh končí ako dokončený s asi 6 600 vstupnými a 6 500 výstupnými tokenmi. Limit stál nejaké čakanie, nie odpoveď."
+}

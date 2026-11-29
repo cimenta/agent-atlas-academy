@@ -1,0 +1,7 @@
+{
+  "3": "Prvá uvítacia správa pisateľa je srdečná a dlhá, ďaleko nad 300 znakov.",
+  "4": "Kontrola dĺžky zlyhá. Guardrail opravuje namiesto zastavenia: pisateľ dostane ďalší pokus.",
+  "7": "Druhá odpoveď je krátka.",
+  "8": "Kontrola prejde, takže beh pokračuje.",
+  "9": "Beh skončí so stavom dokončený; guardrail stál jedno ďalšie volanie."
+}

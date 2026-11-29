@@ -1,0 +1,7 @@
+{
+  "3": "Výskumník urobí jedno vyhľadávanie na webe.",
+  "4": "Výsledok vyhľadávania sa vráti. Tento text sa pridá do vstupu ďalšej odpovede, preto vstup rastie.",
+  "5": "Výskumník odpovie z výsledku vyhľadávania a pomenuje svoje zdroje.",
+  "9": "Pisateľ z toho urobí dve vety s pomenovaným zdrojom.",
+  "10": "Beh končí: jedno vyhľadávanie, asi 15 000 vstupných tokenov, o pár sekúnd dlhšie než dvojča bez vyhľadávania."
+}

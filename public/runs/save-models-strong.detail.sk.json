@@ -1,0 +1,6 @@
+{
+  "about": "Výskumník, pisateľ a kritik vysvetlia fázy Mesiaca desaťročnému dieťaťu. Každý agent beží na modeli Silný od Anthropic.",
+  "how": "Traja agenti pracujú v reťazi; každý dostane úlohu a text predchádzajúceho. Všetci traja používajú Silný.",
+  "learns": "Najsilnejší model v každom kroku je najdrahší; väčšina týchto krokov by si vystačila s ľahším modelom.",
+  "watch": "Ako dlhý je každý krok a ako dlho beh trvá, potom porovnajte s dvojčaťom, ktoré používa ľahšie modely."
+}

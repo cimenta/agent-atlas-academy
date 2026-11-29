@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá otázka, ale teraz dvaja diskutujúci (jeden musí argumentovať za, jeden proti) a sudca, dve kolá.",
+  "how": "Diskutujúci odpovedajú striedavo, sudca prečíta všetko a rozhodne.",
+  "learns": "Zlý vzor pre úlohu: otázka s jednou správnou odpoveďou nemá druhú stranu. Diskutujúci, ktorý musí argumentovať proti, to nedokáže úprimne, a beh stojí mnohonásobne viac: 3 900 vstupných a 2 200 výstupných tokenov namiesto 81 a 62.",
+  "watch": "Diskutujúceho proti, ktorý odmieta predstierať, a verdikt sudcu. Porovnajte čísla v Štatistikách s jedným agentom."
+}

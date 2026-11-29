@@ -1,0 +1,6 @@
+{
+  "about": "Jeden agent napíše dve vety o jesenných listoch a potom posúdi vlastný návrh podľa kritérií: správne, dve vety, žiadny žargón.",
+  "how": "Je tu iba jeden agent: ten istý model píše, potom hrá evaluatora a potom prepisuje.",
+  "learns": "Self-critique ušetrí druhého agenta, ale stále dokáže nájsť skutočné chyby: tu zachytí žargónové slová v prvom návrhu.",
+  "watch": "Verdikt v kole 1 (prepracovať, kvôli chlorofylu a fotosyntéze) a jednoduchší druhý návrh."
+}

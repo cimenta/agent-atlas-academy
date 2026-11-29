@@ -1,0 +1,7 @@
+{
+  "3": "Supervisor sa rozhodne zavolať výskumníka. To už stojí jeden krok.",
+  "7": "Výskumník odpovie.",
+  "11": "Supervisor sa rozhoduje znova, míňa ďalší krok, a volá pisateľa.",
+  "14": "Limit 3 krokov na beh sa dosiahne práve vtedy, keď pisateľ začína: beh sa zastaví skôr, než mohol skončiť.",
+  "15": "Beh končí ako zastavený limitom, bez čoho odovzdať. S agentmi nebolo nič zlé: limit bol pre tento návrh príliš nízky."
+}

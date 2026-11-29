@@ -1,0 +1,6 @@
+{
+  "about": "Štyria agenti naplánujú jednodňový školský výlet do vedeckého múzea pre 30 študentov: planner, výskumník, pisateľ a kritik, jeden po druhom. Všetci bežia na Cloudflare, bezplatná úroveň.",
+  "how": "Každý agent dostane úlohu a text agenta pred sebou. Posledný agent, kritik, dá konečný text.",
+  "learns": "Dlhšia reťaz pridáva krok pre každý druh práce, ale každý krok stojí aj čas: štyria agenti trvali viac než minútu.",
+  "watch": "Čo každý agent pridáva a ako dlho trvá každý krok pri tomto poskytovateľovi."
+}

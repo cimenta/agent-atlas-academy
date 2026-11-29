@@ -1,0 +1,6 @@
+{
+  "about": "Tí istí dvaja agenti, ale čitateľ musí odpovedať tromi poľami: jedlo (text), porcie (číslo) a orechy (áno alebo nie).",
+  "how": "Odpoveď sa skontroluje voči poliam. Zlá odpoveď by sa vyžiadala znova.",
+  "learns": "Pevný formát odpovede uľahčí nájdenie faktov a kontroluje sa; zlá odpoveď sa vyžiada znova.",
+  "watch": "Krok kontroly formátu s fajkou a odpoveď čitateľa ako krátky objekt JSON."
+}

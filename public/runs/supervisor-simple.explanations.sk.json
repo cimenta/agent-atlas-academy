@@ -1,0 +1,14 @@
+{
+  "0": "Každý beh začína úlohou. V behu so supervisorom dostane Supervisor aj zoznam svojich workerov.",
+  "1": "Rola Supervisora: riadiť workerov a rozhodovať, kto pracuje ďalej. Odpovedá iba v JSON.",
+  "3": "Supervisor zavolá Výskumníka a povie, čo nájsť. Workeri vidia iba tento pokyn a úlohu.",
+  "4": "Handoff posiela pokyn workerovi.",
+  "5": "Rola Výskumníka: zhromaždiť fakty.",
+  "7": "Poznámky Výskumníka. Idú späť Supervisorovi, nie ďalšiemu workerovi.",
+  "8": "V tomto vzore sa každý výsledok vracia Supervisorovi.",
+  "11": "Supervisor zavolá Pisateľa. Vloží výskum do pokynu, pretože Pisateľ poznámky Výskumníka nevidí.",
+  "13": "Rola Pisateľa: napísať odpoveď z toho, čo mu Supervisor dal.",
+  "15": "Uvítacia správa Pisateľa. Ide späť Supervisorovi.",
+  "19": "Supervisor skončí: jeho odpoveď obsahuje konečnú odpoveď.",
+  "20": "Beh končí. Konečná odpoveď je tá, ktorú Supervisor vrátil."
+}

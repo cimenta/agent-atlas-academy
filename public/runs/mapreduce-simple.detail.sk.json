@@ -1,0 +1,6 @@
+{
+  "about": "Splitter rozreže úlohu na štyri časti, každá po jednom predmete, štyria workeri odpovedajú súčasne a reducer odpovede spojí. Všetko beží na Cloudflare, bezplatná úroveň.",
+  "how": "Splitter odpovie zoznamom častí, každá časť ide workerovi a reducer dostane všetky výsledky.",
+  "learns": "Map-reduce rozdelí jednu veľkú úlohu na veľa malých, ktoré bežia vedľa seba, a potom výsledky spojí.",
+  "watch": "Časti, ktoré splitter urobil, a ako reducer spojil štyri odpovede."
+}

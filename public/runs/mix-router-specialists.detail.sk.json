@@ -1,0 +1,6 @@
+{
+  "about": "Jeden router a štyria špecialisti na troch bezplatných poskytovateľoch: router na Groq, učitelia dejepisu a matematiky na Gemini, učitelia jazyka a prírodných vied na OpenRouter. Router vybral učiteľa dejepisu.",
+  "how": "Každý agent má vlastný slot na kľúč. Router odpovedá v JSON; spustí sa iba vybraný špecialista, na vlastnom poskytovateľovi.",
+  "learns": "Jeden návrh môže používať viacerých poskytovateľov; každý agent beží na tom, ktorý mu vyhovuje, a prehranie ukazuje, kto odpovedal.",
+  "watch": "Farbu a poskytovateľa každého agenta a štatistiky rozdelené podľa poskytovateľa."
+}

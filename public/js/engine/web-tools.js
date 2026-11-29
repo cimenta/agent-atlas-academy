@@ -1,9 +1,10 @@
 // The tools that call another service: Wikipedia and the weather (Open-Meteo). The hosts are fixed in this file,
 // a call has a time limit and a size limit, and every failure becomes a ToolError with a text the model can read.
 import { ToolError } from "./own-tools.js";
+import { LANGUAGES } from "../languages.js";
 
 export const WEB_TOOL_LIMITS = { timeoutMs: 8000, bodyMax: 300000, queryMax: 200, summaryChars: 1200, retryDelayMs: 1500 };
-const WIKI_LANGUAGES = ["en", "cs"];
+const WIKI_LANGUAGES = Object.values(LANGUAGES).map((info) => info.wiki);
 const WEATHER_CODES = { 0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "fog", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 71: "light snow", 73: "snow", 75: "heavy snow", 80: "rain showers", 81: "rain showers", 82: "heavy rain showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with hail" };
 
 // Gets one JSON document from a fixed host. fetchImpl and timeoutMs are replaced in tests.

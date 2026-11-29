@@ -11,7 +11,7 @@ Agent neví nic, co není v jeho vstupu. Proto je ústřední otázkou orchestra
 Běžné možnosti:
 
 - **Celá historie** všeho dosavadního.
-- **Jen předání**: výstup předchozího agenta nebo krátká poznámka.
+- **Jen handoff**: výstup předchozího agenta nebo krátká poznámka.
 - **Shrnutí** dřívějších kroků.
 - **Vybrané poznámky** ze sdíleného zápisníku.
 

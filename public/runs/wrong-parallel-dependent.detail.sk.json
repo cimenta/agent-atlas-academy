@@ -1,0 +1,6 @@
+{
+  "about": "Traja planneri (dátum, stánky, rozpočet) plánujú školský jarmok vedľa seba a reducer ich plány spojí. Stánky však závisia od dátumu a rozpočet od stánkov.",
+  "how": "Paralelný vzor: všetci traja začnú naraz a nikto nevidí, čo píšu ostatní.",
+  "learns": "Zlý vzor: agenti, ktorí pracujú vedľa seba, na sebe nemôžu stavať, takže každý si vymyslí vlastný dátum. Reducer musí spájať časti, ktoré do seba nezapadajú.",
+  "watch": "Tri plány s rôznymi dátumami (14. jún, 16. máj, 14. jún) a poznámku reduceru, že agenti sa nezhodujú."
+}

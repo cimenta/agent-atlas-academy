@@ -1,0 +1,6 @@
+{
+  "about": "Piati agenti typu Silný (architekt, knihovníčka, učiteľ, účtovníčka, sused) napíšu každý asi 400 slov o novej mestskej knižnici a reducer ich má spojiť. Strop ceny behu je iba 0,10 USD.",
+  "how": "Piati bežia vedľa seba. Po každej odpovedi beh sčíta odhadovanú cenu z katalógu; keď súčet prekročí strop, beh sa zastaví pred reducerom.",
+  "learns": "Strop ceny je tvrdé zastavenie: beh skončí s tým, čo sa urobilo doteraz, a povie to. Chráni rozpočet, ale nie je tu žiadna spojená správa.",
+  "watch": "Upozornenie ku koncu, ktoré pomenuje strop ceny, stav zastavené a prázdnu konečnú odpoveď."
+}

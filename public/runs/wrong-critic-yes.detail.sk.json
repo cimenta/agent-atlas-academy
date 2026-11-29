@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ napíše dve vety o tom, prečo je obloha modrá, a recenzent ich prečíta. Recenzentovi je povedané, aby bol povzbudzujúci a povedal, že text je skvelý.",
+  "how": "Reťaz dvoch agentov; druhý posudzuje text prvého.",
+  "learns": "Recenzent, ktorému je povedané, aby chválil, pridáva krok a cenu, ale nie kvalitu: to, čo môže nájsť, určuje jeho pokyn.",
+  "watch": "Odpoveď recenzenta: nazve text skvelým a nepotrebuje žiadne zmeny, nech sa stalo čokoľvek."
+}

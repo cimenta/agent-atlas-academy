@@ -128,10 +128,21 @@ button.primary:hover { border-color: var(--accent-line); filter: brightness(1.08
 .menu a:hover { background: var(--surface); }
 .menu a[aria-current="page"] { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
 .language-switcher { display: flex; gap: 0; }
-.language-switcher button { border-radius: 0; margin-left: -1px; min-width: 40px; }
-.language-switcher button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
-.language-switcher button:last-child { border-radius: 0 8px 8px 0; }
-.language-switcher button[aria-pressed="true"] { position: relative; z-index: 1; }
+.view-switcher button { border-radius: 0; margin-left: -1px; min-width: 40px; }
+.view-switcher button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.view-switcher button:last-child { border-radius: 0 8px 8px 0; }
+.view-switcher button[aria-pressed="true"] { position: relative; z-index: 1; }
+.lang-menu { position: relative; display: inline-block; }
+.lang-menu > button.cur { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 12px; border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; background: var(--card); }
+.lang-menu > button.cur::after { content: "\25be"; font-weight: 400; }
+.lang-menu .flag { width: 22px; height: 15px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.lang-menu ul { position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; min-width: 170px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.lang-menu ul[hidden] { display: none; }
+.lang-menu li button { display: flex; width: 100%; min-width: 0; gap: 8px; align-items: center; justify-content: space-between; text-align: left; border: 0; border-radius: 6px; margin: 0; padding: 6px 10px; background: none; font: inherit; }
+.lang-menu li button:hover, .lang-menu li button:focus-visible { background: var(--accent-bg); }
+.lang-menu li button[aria-current="true"] { font-weight: 700; }
+.lang-menu li .name { display: flex; gap: 8px; align-items: center; }
+.lang-menu li .code { color: var(--muted); font-size: 0.8rem; }
 
 .main { max-width: var(--max); margin: 0 auto; padding: var(--gutter); }
 .main:focus { outline: none; }
@@ -741,10 +752,10 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.75rem;
   .brand-block { display: contents; }
   .brand-row { margin-right: auto; }
   .language-switcher { display: none; }
+  .view-switcher button { min-height: 32px; min-width: 34px; padding: 0 8px; font-size: 0.8rem; }
   .menu-toggle { order: 2; min-height: 32px; padding: 0 10px; font-size: 1.1rem; line-height: 1; }
   .tagline { order: 3; flex-basis: 100%; }
   .menu { order: 4; }
-  .language-switcher button { min-height: 32px; min-width: 34px; padding: 0 8px; font-size: 0.8rem; }
 }
 /* The line under the title: the type chip and who recorded the run. */
 .replay .recorded { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -1701,7 +1712,7 @@ button.small { min-height: 32px; min-width: 0; padding: 2px 10px; font-size: 0.8
 .banner-stack .help-icon { flex: none; margin-left: auto; }
 
 /* Footer buttons and the language buttons: as high as the other compact buttons. */
-.step-footer button, .language-switcher button { min-height: 32px; }
+.step-footer button, .view-switcher button, .lang-menu > button.cur { min-height: 32px; }
 .step-footer .hint-go { min-height: 0; min-width: 0; padding: 0; font-size: inherit; }
 /* The diagram never runs under the sticky Back/Next bar: a tall one scrolls inside its box. */
 .step-panel .diagram-wrap { max-height: max(260px, calc(100vh - 390px)); }

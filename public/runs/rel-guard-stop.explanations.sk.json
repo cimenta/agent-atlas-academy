@@ -1,0 +1,6 @@
+{
+  "7": "Text pisateľa opäť obsahuje heslo.",
+  "8": "Guardrail tento text skontroluje: vyzerá ako tajomstvo (hodnota za slovom heslo).",
+  "9": "Beh zastavil guardrail 1 skôr, než text odíde. Porovnajte s dvojčaťom bez guardrails.",
+  "10": "Beh končí ako zlyhal a odpoveď je prázdna: nič neuniklo."
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Jeden agent odpovedá na otázku s jedinou známou odpoveďou: je Canberra hlavné mesto Austrálie? Beží na Anthropic Rýchly.",
+  "how": "Reťaz jedného agenta. Beh má jeden krok.",
+  "learns": "Na jednoduchú otázku stačí jeden agent: tu to trvá asi 1 sekundu a spolu 140 tokenov.",
+  "watch": "Veľmi malé čísla v Štatistikách: 81 vstupných tokenov, 62 výstupných, jeden krok. Porovnajte s debatou o tej istej otázke."
+}

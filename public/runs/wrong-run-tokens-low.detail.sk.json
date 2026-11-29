@@ -1,0 +1,6 @@
+{
+  "about": "Piati agenti typu Rýchly (architekt, knihovníčka, učiteľ, účtovníčka, sused) napíšu o novej mestskej knižnici a reducer má odpovede spojiť, ale celý beh smie použiť iba 3 000 tokenov.",
+  "how": "Piati bežia vedľa seba. Tokeny všetkých volaní sa sčítajú; keď súčet prekročí limit, beh sa zastaví.",
+  "learns": "Limit tokenov celého behu ho zastaví, keď ich agenti vyčerpajú: tu reducer nikdy nebežal, takže nie je správa, iba tri dokončené časti z piatich.",
+  "watch": "Upozornenie, ktoré pomenúva limit tokenov, agentov, ktorí nikdy neskončili, a prázdnu konečnú odpoveď."
+}

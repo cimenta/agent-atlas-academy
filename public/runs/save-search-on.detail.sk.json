@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá otázka, ale výskumník smie hľadať na webe, najviac dvakrát.",
+  "how": "Výskumník sa rozhodne, či bude hľadať; výsledok vyhľadávania sa vráti ako dodatočný vstup pre ďalšiu odpoveď.",
+  "learns": "Vyhľadávanie má vlastnú cenu: výsledok sa pridá do vstupu, tu asi 15 000 tokenov namiesto 600. Odpoveď získa zdroje.",
+  "watch": "Krok vyhľadávania v strede, vstup behu v Štatistikách a zdroje pomenované v odpovedi."
+}

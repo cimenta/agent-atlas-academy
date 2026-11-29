@@ -1,0 +1,6 @@
+{
+  "about": "Agent helpdesku odovzdá problém s Wi-Fi odborníkovi na sieť. Odborník prehľadá školský IT pomocný list (súčasť behu) a odpovie krokmi. Obaja agenti bežia na Anthropic (platený).",
+  "how": "Agent odpovedá akciou: odovzdať inému agentovi s poznámkou, alebo skončiť. Odborník nikdy nevidí celý pomocný list: zavolá vyhľadávací nástroj a ten vráti iba pasáže, ktoré zodpovedajú dopytu.",
+  "learns": "Pri handoffu sa riadenie presúva dopredu a poznámka je všetko, čo ďalší agent vie. Odborník číta pomocný list iba cez vyhľadávací nástroj, nikdy celý.",
+  "watch": "Poznámku handoffu (všetko, čo ďalší agent vie), dva riadky vyhľadávania (na čo sa pýtal, ktoré pasáže sa vrátili) a ako odpoveď sleduje pomocný list."
+}

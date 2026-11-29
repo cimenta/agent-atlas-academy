@@ -1,0 +1,6 @@
+{
+  "about": "Traja diskutujúci (za, proti, voľný) tri kolá argumentujú, či by školský deň mal začínať neskôr, a sudca rozhodne. Každý agent dostane všetok doteraz napísaný text.",
+  "how": "V každom kole diskutujúci čítajú celú históriu debaty, takže vstup každého volania rastie. Beh používa 10 krokov a asi 33 700 vstupných tokenov.",
+  "learns": "V dlhej debate každé kolo nesie všetok skorší text, takže vstup rastie kolo po kole a s ním aj cena.",
+  "watch": "Vstup behu v Štatistikách a porovnajte ho s dvojčaťom, ktoré vstup zhusťuje."
+}

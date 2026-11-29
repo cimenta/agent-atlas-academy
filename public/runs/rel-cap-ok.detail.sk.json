@@ -1,0 +1,6 @@
+{
+  "about": "Tí istí piati agenti typu Silný a ten istý reducer, ale strop ceny je 0,50 USD.",
+  "how": "Odhadovaná cena zostáva po celý čas pod stropom, takže beh sa nezastaví.",
+  "learns": "Strop nad tým, čo beh potrebuje, nemení nič: zastaví iba beh, ktorý by stál príliš veľa. Tento beh stojí asi 0,15 USD.",
+  "watch": "Päť odpovedí odovzdaných reduceru a hotovú spojenú správu. Porovnajte s dvojčaťom, ktoré bolo zastavené."
+}

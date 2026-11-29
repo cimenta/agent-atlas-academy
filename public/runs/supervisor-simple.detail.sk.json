@@ -1,0 +1,6 @@
+{
+  "about": "Supervisor si pýta od výskumníka fakty a od pisateľa text, potom vráti hotovú uvítaciu správu pre školský programátorský krúžok. Beží na Anthropic.",
+  "how": "Supervisor odpovedá iba v JSON a zakaždým vyberie workera alebo skončí; každý výsledok sa vráti supervisorovi.",
+  "learns": "Supervisor rozhoduje, kto pracuje ďalej, a vidí každý výsledok.",
+  "watch": "Pokyn supervisora každému workerovi a čo vložil od jedného workera k druhému."
+}

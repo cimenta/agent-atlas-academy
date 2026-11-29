@@ -1,0 +1,6 @@
+{
+  "about": "Šesť viet študijnej rady (matematika, dejepis, biológia, výtvarná výchova, hudobná výchova, zemepis) napíše šesť workerov a reducer ich spojí. Splitter a reducer bežia na Anthropic Rýchly, šiesti workeri na bezplatnom modeli Groq.",
+  "how": "Vzor map-reduce s iným poskytovateľom pre každú časť: splitter urobí šesť malých úloh, šiesti workeri napíšu po jednej vete a reducer vety spojí do jedného zoznamu.",
+  "learns": "Každý agent môže mať vlastného poskytovateľa. Veľa malých volaní ide bezplatnému modelu a nestojí nič a platený model robí iba dva kroky, ktoré vyžadujú starostlivosť: rozdelenie a konečný zoznam. Celý beh potrebuje 8 krokov a asi 3 100 tokenov.",
+  "watch": "Poskytovateľa uvedeného pri každom agentovi (Anthropic pre splitteru a reduceru, Groq pre workerov) a tabuľku podľa poskytovateľa v Štatistikách."
+}

@@ -131,7 +131,7 @@ if (isMain) {
       writeFile: (name, text) => writeFileSync(join(dir, name), text),
     });
     for (const warning of result.warnings) console.warn(`Warning: ${warning}`);
-    console.log(`Added ${result.entry.id} (level ${result.entry.level}). Next: write ${result.entry.id}.detail.en.json, .cs.json and the explanations files, then npm test.`);
+    console.log(`Added ${result.entry.id} (level ${result.entry.level}). Next: write ${result.entry.id}.detail.en.json, .cs.json (and .sk.json when the language is listed) and the explanations files, then npm test.`);
   } catch (error) {
     console.error(error.message);
     process.exit(1);

@@ -1,3 +1,4 @@
+import { languageInfo } from "../languages.js";
 // Condensing: the answers of earlier agents are shortened by one extra model call before an agent that asks for it reads them.
 // The task itself is never shortened, and a short text is passed on as it is.
 export const CONDENSE_MIN = 1500; // the material must be longer than this many characters
@@ -44,7 +45,7 @@ export function splitInput(input, task) {
 
 // The fixed instruction of the extra call.
 export function condenseInstruction(language = "en") {
-  return `You shorten text for another agent. Keep the facts, names, numbers and decisions. Drop repetition and detail that is not needed. Write at most ${CONDENSE_WORDS} words, in plain text, without comments of your own. Answer in ${language === "cs" ? "Czech" : "English"}.`;
+  return `You shorten text for another agent. Keep the facts, names, numbers and decisions. Drop repetition and detail that is not needed. Write at most ${CONDENSE_WORDS} words, in plain text, without comments of your own. Answer in ${languageInfo(language).promptName}.`;
 }
 
 // The input the agent gets in place of the long one.

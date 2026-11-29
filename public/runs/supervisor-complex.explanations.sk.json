@@ -1,0 +1,13 @@
+{
+  "0": "Každý beh začína úlohou. Žiada pomocníkov, aby uložili svoj hlavný bod nástrojom poznámok.",
+  "3": "Supervisor najprv zavolá výskumníka a dá mu pokyn.",
+  "7": "Výskumník uloží svoj hlavný bod nástrojom poznámok (akcia write).",
+  "8": "Poznámka ide do zdieľaného zápisníka behu.",
+  "9": "Nástroj odpovedá: Poznámka 1 uložená.",
+  "11": "Výskumník odpovie faktmi: rozpočet ako odhady.",
+  "15": "Supervisor zavolá pisateľa s faktmi.",
+  "19": "Pisateľ napíše plán.",
+  "20": "Pisateľ nemá nástroj poznámok, takže jeho poznámka sa vezme zo značky v jeho texte.",
+  "24": "Supervisor skončí s plánom. Kritik a pokladník neboli potrební.",
+  "25": "Beh končí."
+}

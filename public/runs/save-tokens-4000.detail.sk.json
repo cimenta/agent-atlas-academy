@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ príručky a redaktor pripravia študijnú príručku pre nových študentov. Každý agent smie v jednej odpovedi napísať až 4000 tokenov. Obaja bežia na Anthropic Rýchly.",
+  "how": "Reťaz dvoch agentov s vysokým limitom dĺžky jednej odpovede.",
+  "learns": "S vysokým limitom agent text dokončí: spolu asi 2 300 výstupných tokenov a nič sa neodreže.",
+  "watch": "Dve odpovede končia úplnou vetou a beh nemá žiadne upozornenie. Porovnajte s dvojčaťom, ktoré má limit 1000."
+}

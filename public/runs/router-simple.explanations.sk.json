@@ -1,0 +1,9 @@
+{
+  "0": "Každý beh začína úlohou. Otázka je jasne z matematiky.",
+  "3": "Router vyberie voľného agenta (učiteľa matematiky) a uvedie dôvod.",
+  "4": "Handoff spustí iba vybraného špecialistu; ostatní sa nevolajú.",
+  "7": "Učiteľ si pýta kalkulačku s výrazom 3/4. Model to sám nepočíta.",
+  "8": "Aplikácia výraz presne vypočítala a výsledok 0,75 ide späť modelu.",
+  "10": "Učiteľ odpovie s krokmi, pričom použije číslo z kalkulačky. Nikto nekontroluje, či bola voľba správna.",
+  "11": "Beh končí. Konečná odpoveď je text špecialistu."
+}

@@ -1,0 +1,22 @@
+{
+  "about": "Terminology of the Slovak texts (2026-11-29), the same decisions as terms.cs.json. AI and IT terms stay in English, written the same in every language and inflected like a Slovak noun (handoffu, routeri, workeri). Buttons, navigation and ordinary words are translated. avoid = old translations that must not appear (regex, case insensitive, whole words); warn = only reported.",
+  "rules": [
+    { "term": "evaluator", "use": "evaluator", "gender": "m", "avoid": ["hodnotiteľ\\w*"] },
+    { "term": "handoff", "use": "handoff", "gender": "m", "avoid": ["odovzdani\\w* riadenia", "odovzdaní riadenia", "odovzdaniami riadenia"] },
+    { "term": "handoff (bare noun)", "use": "handoff", "gender": "m", "avoid": ["odovzdanie", "odovzdania", "odovzdaní", "odovzdaniu", "odovzdaním", "odovzdaniach", "odovzdaniami"], "warn": true },
+    { "term": "supervisor", "use": "supervisor", "gender": "m", "avoid": ["supervízor\\w*"] },
+    { "term": "worker", "use": "worker", "gender": "m", "avoid": ["pracovní[ck]\\w*"] },
+    { "term": "splitter", "use": "splitter", "gender": "m", "avoid": ["rozdeľovač\\w*"] },
+    { "term": "reducer", "use": "reducer", "gender": "m", "avoid": ["zlučovač\\w*"] },
+    { "term": "planner", "use": "planner", "gender": "m", "avoid": ["plánovač\\w*"] },
+    { "term": "executor", "use": "executor", "gender": "m", "avoid": ["vykonávateľ\\w*"] },
+    { "term": "router", "use": "router", "gender": "m", "avoid": ["smerovač\\w*"] },
+    { "term": "plan-and-execute", "use": "plan-and-execute", "avoid": ["plán\\w* a vykon\\w*", "plánuj a vykonaj"] },
+    { "term": "self-critique", "use": "self-critique", "gender": "f", "avoid": ["sebakritik\\w*"] },
+    { "term": "harness", "use": "harness", "gender": "m", "avoid": ["obmedzovač\\w*"] },
+    { "term": "guardrails", "use": "guardrails", "gender": "pl", "avoid": ["poistk\\w*"] },
+    { "term": "skill", "use": "skill", "gender": "m", "avoid": ["zručnos\\w*"] },
+    { "term": "context window", "use": "context window", "gender": "n", "avoid": ["kontextov\\w+ okn\\w*"] },
+    { "term": "least privilege", "use": "least privilege", "avoid": ["najmenš\\w+ oprávneni\\w*", "najmenších oprávnení"] }
+  ]
+}

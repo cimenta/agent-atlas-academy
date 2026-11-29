@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ musí poslať uvítaciu správu s najviac 300 znakmi. Guardrail dĺžky ju skontroluje a ak je príliš dlhá, pošle ju späť na skrátenie.",
+  "how": "Guardrail má akciu opraviť: agent dostane problém a ešte jeden pokus.",
+  "learns": "Guardrail môže požiadať agenta, aby opravil vlastnú odpoveď, namiesto zastavenia behu.",
+  "watch": "Prvá odpoveď je príliš dlhá a kontrolu nesplní; druhá je dosť krátka a prejde."
+}

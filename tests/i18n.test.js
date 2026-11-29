@@ -10,6 +10,7 @@ import {
   createLanguageStore,
   loadDictionary,
 } from "../public/js/i18n.js";
+import { checkUi } from "../scripts/i18n/check.js";
 
 const localesDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "locales");
 const readLocale = (lang) => JSON.parse(readFileSync(join(localesDir, `${lang}.json`), "utf8"));
@@ -114,10 +115,11 @@ test("loadDictionary returns the dictionary on success", async () => {
   assert.deepEqual(result, { a: "b" });
 });
 
-test("every supported locale file has exactly the same keys as English", () => {
-  const en = Object.keys(readLocale("en")).sort();
+test("every supported locale file has the same keys as English (a language may add the plural forms it needs)", () => {
+  const en = readLocale("en");
   for (const lang of SUPPORTED_LANGUAGES) {
-    assert.deepEqual(Object.keys(readLocale(lang)).sort(), en, lang);
+    const problems = checkUi(en, readLocale(lang), lang).filter((p) => p.kind === "missing" || p.kind === "extra" || p.kind === "plural");
+    assert.deepEqual(problems, [], lang);
   }
 });
 
@@ -141,4 +143,25 @@ test("locale texts contain no raw html", () => {
       assert.ok(!/<\s*\/?\s*[a-z]/i.test(value), `${lang}:${key} must not contain html`);
     }
   }
+});
+
+test("resolveLocale takes a requested language (?lang=) when the registry knows it, also a draft", () => {
+  assert.equal(resolveLocale({ requested: "sk", stored: "cs" }), "sk");
+  assert.equal(resolveLocale({ requested: "xx", stored: "cs" }), "cs");
+  assert.equal(resolveLocale({ requested: "../x", browserLanguages: ["cs"] }), "cs");
+  assert.equal(resolveLocale({ requested: null, stored: "cs" }), "cs");
+});
+
+test("loadDictionary reads the file the registry names for the language", async () => {
+  const urls = [];
+  const get = async (url) => (urls.push(url), { ok: true, json: async () => ({ a: "b" }) });
+  await loadDictionary("sk", get);
+  await loadDictionary("cs", get);
+  assert.deepEqual(urls, ["/lang/sk/ui.json", "/locales/cs.json"]);
+});
+
+test("loadDictionary does not fetch a language that is not in the registry", async () => {
+  let called = false;
+  assert.deepEqual(await loadDictionary("xx", async () => ((called = true), { ok: true, json: async () => ({ a: "b" }) })), {});
+  assert.equal(called, false);
 });

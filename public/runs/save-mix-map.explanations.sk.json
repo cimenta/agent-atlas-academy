@@ -1,0 +1,7 @@
+{
+  "3": "Splitter, na Anthropic, rozreže úlohu na šesť malých úloh, jednu pre každý predmet.",
+  "17": "Prvý worker, na bezplatnom modeli Groq, napíše jednu vetu rady pre matematiku.",
+  "27": "Šiesty worker skončí. Aplikácia rozloží volania pre bezplatný účet, takže šesť odpovedí príde za asi 11 sekúnd.",
+  "36": "Reducer, opäť na Anthropic, spojí šesť viet do jedného zoznamu pod nadpisom.",
+  "37": "Beh končí po 8 krokoch s asi 2 200 vstupnými a 1 000 výstupnými tokenmi a platená je iba prvá a posledná časť."
+}

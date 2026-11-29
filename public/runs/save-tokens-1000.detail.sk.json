@@ -1,0 +1,6 @@
+{
+  "about": "Ten istý pisateľ príručky a redaktor, ale každý agent smie v jednej odpovedi napísať iba 1000 tokenov.",
+  "how": "Nízky limit jednej odpovede odreže text, keď sa dosiahne, a beh pridá upozornenie.",
+  "learns": "Nízky limit udrží výstup krátky, a teda lacnejší, ale text môže skončiť v polovici: limit musí zodpovedať úlohe.",
+  "watch": "Upozornenie po každej odpovedi, ktoré hovorí, že odpoveď bola odrezaná, a náhly koniec textu."
+}

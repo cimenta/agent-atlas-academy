@@ -1,0 +1,6 @@
+{
+  "3": "Pisateľ príručky dosiahne limit 1000 tokenov a beh upozorní, že odpoveď bola odrezaná.",
+  "4": "Odrezaná príručka je odpoveď; zvyšok textu sa stratí.",
+  "8": "Redaktor je odrezaný rovnakým limitom, takže hotová príručka je kratšia a neúplná.",
+  "10": "Beh končí ako dokončený, a predsa je príručka neúplná: dokončený beh nie je vždy celá odpoveď."
+}

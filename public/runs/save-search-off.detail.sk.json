@@ -1,0 +1,6 @@
+{
+  "about": "Výskumník a pisateľ odpovedajú, ktorá budova je na svete najvyššia, bez vyhľadávania na webe. Obaja bežia na Anthropic Rýchly.",
+  "how": "Reťaz dvoch agentov; vyhľadávanie je vypnuté, takže výskumník odpovedá z toho, čo model vie.",
+  "learns": "Bez vyhľadávania je beh lacný a rýchly, ale odpoveď nemá za sebou zdroje.",
+  "watch": "Vstup behu: asi 600 tokenov. Porovnajte s dvojčaťom, ktoré smie hľadať."
+}

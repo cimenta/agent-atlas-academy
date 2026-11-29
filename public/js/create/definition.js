@@ -7,6 +7,7 @@ import { PATTERNS } from "../engine/patterns.js";
 import { isSlot } from "../key-slots.js";
 import { createEditor } from "./editor-model.js";
 import { ABOUT_FIELDS, ABOUT_LIMITS } from "../run-schema.js";
+import { LANGUAGES } from "../languages.js";
 import { GOALS } from "../library-path.js";
 
 export const DEFINITION_FORMAT = "agent-atlas-run-definition";
@@ -67,7 +68,7 @@ export function cleanLibraryMeta(meta) {
   }
   if (isObject(meta.teaches)) {
     const teaches = {};
-    for (const lang of ["en", "cs"]) if (typeof meta.teaches[lang] === "string" && meta.teaches[lang].trim() !== "") teaches[lang] = meta.teaches[lang].trim().slice(0, 200);
+    for (const lang of Object.keys(LANGUAGES)) if (typeof meta.teaches[lang] === "string" && meta.teaches[lang].trim() !== "") teaches[lang] = meta.teaches[lang].trim().slice(0, 200);
     if (Object.keys(teaches).length > 0) out.teaches = teaches;
   }
   return Object.keys(out).length > 0 ? out : null;

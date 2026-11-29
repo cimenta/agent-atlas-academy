@@ -1,0 +1,6 @@
+{
+  "about": "Piati agenti na modeli Cloudflare Silný napíšu po jednej kapitole príručky školského šachového krúžku, jeden po druhom. Každý je požiadaný o asi 1 500 slov a smie napísať až 2 500 tokenov.",
+  "how": "Reťaz agentov na pomalom modeli. Cloudflare ukončí každé volanie, ktoré trvá viac než 120 sekúnd.",
+  "learns": "Dlhá odpoveď na pomalom modeli môže trvať dlhšie, než poskytovateľ počká. Prvý agent potreboval na svojich 2 500 tokenov 119,9 sekundy a druhé volanie bolo po 120 sekundách ukončené: beh zlyhal s vypršaním času a traja agenti neboli nikdy dosiahnutí.",
+  "watch": "Prvú kapitolu odrezanú limitom tokenov, ktorá trvala takmer 120 sekúnd, chybu pomenúvajúcu Cloudflare a 120 sekúnd a troch agentov označených ako nedosiahnutí."
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Dvaja agenti plánujú školský výlet do Prahy. Výskumník používa päť nástrojov (hodiny, Wikipédiu, počasie, vyhľadávanie v cenníku, poznámky) a pisateľ dva (kalkulačku a počítadlo slov). Jeden beh, všetkých sedem nástrojov. Anthropic (platený).",
+  "how": "Každý agent dostane iba nástroje, ktoré potrebuje. Výskumník zhromaždí fakty piatimi volaniami nástrojov a odovzdá ich ďalej; pisateľ vypočíta celkovú cenu kalkulačkou, skontroluje dĺžku počítadlom a napíše konečný text.",
+  "learns": "Model vyberie správny nástroj pre každú časť úlohy: hodiny, vyhľadanie, hľadanie v dokumentoch, kalkulačku a počítadlo, v jednom behu.",
+  "watch": "Ktorý nástroj odpovedá na ktorú časť úlohy, ako z hodín vyplýva nasledujúci piatok a z kalkulačky celková cena."
+}

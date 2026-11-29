@@ -1,0 +1,6 @@
+{
+  "about": "Supervisor pošle výskumníka, pisateľa, kritika a pokladníka, aby pripravili jednostranový plán predaja koláčov, ale celý beh smie trvať iba 3 kroky.",
+  "how": "Každé volanie agenta je krok. Samotný supervisor míňa kroky na rozhodovanie, takže pomocníkom sa minú.",
+  "learns": "Príliš nízky limit zastaví prácu v polovici: beh skončí ako zastavený limitom, bez plánu, a upozornenie povie, ktorý limit bol dosiahnutý.",
+  "watch": "Upozornenie ku koncu, ktoré pomenúva limit krokov, pisateľa, ktorý začal, ale nikdy neskončil, a prázdnu konečnú odpoveď."
+}

@@ -1,0 +1,7 @@
+{
+  "3": "Prvý diskutujúci odpovie áno, ako jediný agent.",
+  "7": "Diskutujúci, ktorý musí argumentovať proti, hovorí, že nemôže úprimne tvrdiť, že Canberra nie je hlavné mesto.",
+  "15": "V kole 2 stále nenájde argument: táto otázka nemá druhú stranu.",
+  "19": "Sudca vyhlási diskutujúceho za silnejšieho, hoci sa obaja zhodujú.",
+  "20": "Beh končí po 5 krokoch s asi 3 900 vstupnými a 2 200 výstupnými tokenmi: tá istá odpoveď za asi 40-násobok tokenov."
+}

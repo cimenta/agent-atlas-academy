@@ -26,4 +26,4 @@ Přehrávání ukazuje, kdo souhlasil: voliči, kteří souhlasí, mají šipku 
 
 Běh skončí jedním ze tří způsobů: sčítač **rozhodne** (jeho odpověď je výsledek, s většinou nebo bez ní), **limit** zastaví běh dřív, než sčítač rozhodne (výsledek není), nebo běh **selže**.
 
-Oproti [paralelní práci](#/learn/parallel-fan-out-fan-in) dělá každý volič celou práci a nikdo jen část. Oproti [debatě](#/learn/debate) se voliči navzájem nečtou. Oproti [smyčce s hodnotitelem](#/learn/evaluator-loop) hlasování odpovědi jen porovnává a nezlepšuje. Oproti [směrovači](#/learn/router) pracují všichni agenti, ne jeden.
+Oproti [paralelní práci](#/learn/parallel-fan-out-fan-in) dělá každý volič celou práci a nikdo jen část. Oproti [debatě](#/learn/debate) se voliči navzájem nečtou. Oproti [smyčce s evaluatorem](#/learn/evaluator-loop) hlasování odpovědi jen porovnává a nezlepšuje. Oproti [routeru](#/learn/router) pracují všichni agenti, ne jeden.

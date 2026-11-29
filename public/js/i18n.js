@@ -1,9 +1,12 @@
-export const SUPPORTED_LANGUAGES = ["en", "cs"];
+import { LANGUAGES, isKnownLanguage, listedLanguages } from "./languages.js";
+
+// The languages the site offers (the registry says which are complete); a draft is only reachable with ?lang=<code>.
+export const SUPPORTED_LANGUAGES = listedLanguages();
 
 const STORAGE_KEY = "aa.lang";
-const LANGUAGE_CODE = /^[a-z]{2,3}$/;
 
-export function resolveLocale({ stored, browserLanguages, supported = SUPPORTED_LANGUAGES } = {}) {
+export function resolveLocale({ requested, stored, browserLanguages, supported = SUPPORTED_LANGUAGES } = {}) {
+  if (isKnownLanguage(requested)) return requested;
   if (typeof stored === "string" && supported.includes(stored)) return stored;
   if (Array.isArray(browserLanguages)) {
     for (const entry of browserLanguages) {
@@ -54,9 +57,9 @@ export function createLanguageStore(storage) {
 }
 
 export async function loadDictionary(lang, fetchFn) {
-  if (typeof lang !== "string" || !LANGUAGE_CODE.test(lang)) return {};
+  if (!isKnownLanguage(lang)) return {};
   try {
-    const response = await fetchFn(`/locales/${lang}.json`);
+    const response = await fetchFn(`/${LANGUAGES[lang].ui}`);
     if (!response.ok) return {};
     const data = await response.json();
     return data && typeof data === "object" && !Array.isArray(data) ? data : {};

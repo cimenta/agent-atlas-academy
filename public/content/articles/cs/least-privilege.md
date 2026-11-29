@@ -1,12 +1,12 @@
 ---
-title: Nejmenší oprávnění
+title: Least privilege
 section: security
 order: 26
 summary: Dejte každému agentovi jen nástroje a informace, které potřebuje.
 related: [tools, tool-permissions-and-sandboxing, prompt-injection]
 ---
 
-**Nejmenší oprávnění** znamená, že agent dostane nejmenší sadu schopností a nejméně informací, které mu ještě umožní odvést práci.
+**Least privilege** znamená, že agent dostane nejmenší sadu schopností a nejméně informací, které mu ještě umožní odvést práci.
 
 Příklady:
 

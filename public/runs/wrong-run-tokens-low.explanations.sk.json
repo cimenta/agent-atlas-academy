@@ -1,0 +1,6 @@
+{
+  "7": "Prvá odpoveď je tu: asi 780 tokenov, štvrtina limitu.",
+  "11": "Tri odpovede sú tu: asi 2 400 tokenov, blízko limitu.",
+  "13": "Limit 3 000 tokenov na beh sa dosiahne pri započítaní štvrtej odpovede.",
+  "14": "Beh končí ako zastavený limitom: reducer sa nikdy nespustil, takže nič nespája časti. Limit chráni rozpočet, ale takto nízky limit robí beh zbytočným."
+}

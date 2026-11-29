@@ -1,0 +1,9 @@
+{
+  "0": "Každý beh začína úlohou. Tu môže každý agent bežať na inom poskytovateľovi.",
+  "1": "Router sa spustí. Jeho poskytovateľ je Groq.",
+  "3": "Router vyberie jedného špecialistu a uvedie dôvod.",
+  "4": "Handoff spustí iba vybraného špecialistu, na poskytovateľovi jeho vlastného slotu (tu Gemini).",
+  "5": "Špecialista sa spustí a vidí úlohu. Všimnite si jeho farbu: je to iný poskytovateľ než Router.",
+  "7": "Odpoveď špecialistu.",
+  "8": "Beh končí. Štatistiky ukazujú tokeny rozdelené podľa poskytovateľa."
+}

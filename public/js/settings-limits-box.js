@@ -1,6 +1,8 @@
 // Settings, Keys: what a free account of a provider allows, and which models the provider is used with.
 // Pure drawing from the registry; the numbers are data of the provider, never written here.
 import { h } from "./dom.js";
+import { LANGUAGES } from "./languages.js";
+import { tPlural } from "./plural.js";
 import { modelsOfSlot } from "./engine/providers.js";
 import { slotIsFree, slotLabelKey } from "./key-slots.js";
 
@@ -37,7 +39,7 @@ export function modelRows(provider, slot = null) {
 
 // slot: the key slot whose ids are shown. A free slot with ids of its own shows whether the model takes a forced reply format; a paid slot
 // with ids of its own shows the prices. overrides: { tier: id } the student chose for gone models; onReset(tier) takes one back.
-export function modelsBox({ doc, t, provider, slot = null, overrides = {}, onReset = null, locale = "en-US" }) {
+export function modelsBox({ doc, t, provider, slot = null, overrides = {}, onReset = null, locale = "en-US", lang = "en" }) {
   const rows = modelRows(provider, slot);
   const own = provider.models.some((m) => typeof m.freeId === "string") || provider.models.some((m) => typeof m.neuronsInPerM === "number");
   const neuronRates = provider.models.some((m) => typeof m.neuronsInPerM === "number");
@@ -48,9 +50,8 @@ export function modelsBox({ doc, t, provider, slot = null, overrides = {}, onRes
   const pool = provider.freeLimits?.neuronsPerDay;
   const typical = (r) => (30000 * r.neuronsInPerM + 10000 * r.neuronsOutPerM) / 1e6;
   const money = (n) => n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const pair = locale.startsWith("cs") ? "; " : ", ";
-  // Czech has three forms: 1 běh, 2 to 4 běhy, 5 and more běhů.
-  const runsText = (n) => t(n === 1 ? "settings.runsCountOne" : n >= 2 && n <= 4 && locale.startsWith("cs") ? "settings.runsCountFew" : "settings.runsCount", { n: String(n) });
+  const pair = Object.values(LANGUAGES).find((info) => info.intl === locale)?.listSeparator ?? ", ";
+  const runsText = (n) => tPlural(t, "settings.runsCount", n, lang, { n: String(n) });
   const head = [h(doc, "th", {}, t("settings.modelsChoice")), h(doc, "th", {}, t("settings.modelsModel")), ...(showForced ? [h(doc, "th", {}, t("settings.modelsForced"))] : []), ...(showNeurons ? [h(doc, "th", {}, t("settings.modelsNeurons")), h(doc, "th", {}, t("settings.modelsTypical"))] : []), ...(showPrices ? [h(doc, "th", {}, t("settings.modelsPrices"))] : [])];
   const table = h(doc, "table", {}, h(doc, "tr", {}, ...head));
   for (const row of rows) {

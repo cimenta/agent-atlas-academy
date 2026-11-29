@@ -16,8 +16,8 @@ import { createBackupService, createFolderStore } from "./data-backup.js";
 import { createVerdictStore } from "./compare-verdict.js";
 import { renderPlay } from "./play-pages.js";
 import { renderLab } from "./harness-lab.js";
+import { buildLanguageMenu } from "./language-menu.js";
 import {
-  SUPPORTED_LANGUAGES,
   createLanguageStore,
   createTranslator,
   loadDictionary,
@@ -85,6 +85,7 @@ const taglineKey = Math.random() < 0.5 ? "site.tagline" : "site.tagline.2";
 if (new URLSearchParams(globalThis.location?.search ?? "").has("ui")) doc.body.setAttribute("data-show-ui", "");
 
 let lang = resolveLocale({
+  requested: new URLSearchParams(globalThis.location?.search ?? "").get("lang"),
   stored: store.get(),
   browserLanguages: navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language],
 });
@@ -132,11 +133,8 @@ function renderChrome(route) {
   menuToggle.textContent = "\u2630";
   menuToggle.setAttribute("aria-label", t("menu.toggle"));
 
-  // One button: it shows the language in use and a click moves to the next one.
-  const nextLang = SUPPORTED_LANGUAGES[(SUPPORTED_LANGUAGES.indexOf(lang) + 1) % SUPPORTED_LANGUAGES.length];
-  const langButton = h(doc, "button", { type: "button", lang, "data-ui": "lang-button", title: `${t("lang.label")}: ${t(`lang.${nextLang}`)}`, "aria-label": `${t("lang.label")}: ${t(`lang.${lang}`)}. ${t(`lang.${nextLang}`)}` }, lang.toUpperCase());
-  langButton.addEventListener("click", () => switchLanguage(nextLang));
-  switcher.replaceChildren(langButton);
+  // A menu: the button shows the language in use and its flag, the list holds every listed language.
+  switcher.replaceChildren(buildLanguageMenu(doc, { lang, t, onSelect: switchLanguage }));
 
   // Simple or full view of the screens; the choice is kept in the settings and the page is drawn again.
   viewSwitcher.setAttribute("aria-label", t("view.label"));

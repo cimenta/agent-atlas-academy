@@ -1,0 +1,11 @@
+{
+  "0": "Každý beh začína úlohou: zoznam na balenie na víkendový výlet, v troch krokoch.",
+  "3": "Planner napíše celý plán raz: tri kroky, prvý je predpoveď počasia.",
+  "4": "Plán ide executorovi, ktorý plní kroky jeden po druhom.",
+  "7": "V kroku 1 sa executor pýta na počasie v Brne. Model ho nemôže vedieť.",
+  "8": "Meteorologická služba odpovedala: teplota, dážď a vietor na nasledujúce dni.",
+  "10": "Výsledok kroku 1: predpoveď v tabuľke.",
+  "14": "Krok 2 vypíše, čo zbaliť pre toto počasie. Nástroj nie je treba znova, výsledok kroku 1 sa odovzdá ďalej.",
+  "18": "Krok 3 zloží konečný krátky zoznam na balenie.",
+  "19": "Beh končí. Výsledkom je text posledného kroku."
+}

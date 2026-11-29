@@ -1,7 +1,7 @@
 {
   "0": "Každý běh začíná zadáním. Otázka sedí dějepisu i přírodním vědám, volba tedy není jasná.",
-  "3": "Směrovač zvolí učitele dějepisu a uvede důvod.",
-  "4": "Předání spustí jen vybraného specialistu; ostatní se nezavolají.",
+  "3": "Router zvolí učitele dějepisu a uvede důvod.",
+  "4": "Handoff spustí jen vybraného specialistu; ostatní se nezavolají.",
   "7": "Učitel se zeptá Wikipedie na knihtisk.",
   "8": "Aplikace dostala shrnutí stránky a posílá ho zpět modelu.",
   "10": "Druhé volání: učitel hledá dalekohled.",

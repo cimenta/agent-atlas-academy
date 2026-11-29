@@ -8,7 +8,7 @@ const en = JSON.parse(read("../public/locales/en.json"));
 const cs = JSON.parse(read("../public/locales/cs.json"));
 const page = read("../public/js/settings-page.js");
 
-const KEYS = ["settings.checkModels", "settings.checkModelsHint", "settings.checkAll", "settings.checkAllHint", "settings.checkRunning", "settings.checkTitle", "settings.checkAvailable", "settings.checkMissing", "settings.checkOthers", "settings.checkAllOk", "settings.checkAllMissing", "settings.checkSkipped", "settings.checkNoKey", "settings.checkWarnMissing", "settings.checkError.rejected", "settings.checkError.unreachable", "settings.checkError.rate_limit", "settings.checkError.bad_key", "settings.checkError.bad_provider"];
+const KEYS = ["settings.checkModels", "settings.checkModelsHint", "settings.checkAll", "settings.checkAllHint", "settings.checkRunning", "settings.checkTitle", "settings.checkAvailable", "settings.checkMissing", "settings.checkOthers.other", "settings.checkAllOk", "settings.checkAllMissing", "settings.checkSkipped", "settings.checkNoKey", "settings.checkWarnMissing", "settings.checkError.rejected", "settings.checkError.unreachable", "settings.checkError.rate_limit", "settings.checkError.bad_key", "settings.checkError.bad_provider"];
 
 test("the buttons and their places exist on the Settings page", () => {
   for (const ui of ["check-models-", "check-result-", "check-all-models", "check-all-result"]) assert.ok(page.includes(`"${ui}`) || page.includes(`\`${ui}`) || page.includes(ui), `missing ${ui}`);

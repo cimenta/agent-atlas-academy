@@ -1,0 +1,7 @@
+{
+  "5": "Jeden planner urobí úplný plán s 14. júnom a vlastnými stánkami a rozpočtami.",
+  "7": "Ďalší vyberie 16. máj: ostatné plány nevidel.",
+  "9": "Tretí tiež vyberie 14. jún, z vlastných dôvodov.",
+  "15": "Reducer musí vybrať: poznamená, že dvaja agenti zvolili jún a jeden máj, a spojí stánky, ktoré sa objavili v dvoch plánoch. Dátum nikto skutočne nerozhodol.",
+  "16": "Beh končí ako dokončený, ale plán bol zošitý, nie postavený krok za krokom."
+}

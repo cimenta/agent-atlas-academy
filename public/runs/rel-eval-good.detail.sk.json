@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá úloha, ale kritériá sú tri merateľné: najviac 50 slov, uvádza deň a miesto, končí výzvou prísť.",
+  "how": "Evaluator skontroluje návrh voči každej podmienke a povie presne, čo zmeniť.",
+  "learns": "Merateľné kritériá umožnia evaluatorovi nájsť skutočnú chybu a povedať, čo zmeniť.",
+  "watch": "Spätnú väzbu evaluatora v kole 1 (príliš dlhé, žiadna výzva prísť) a kratší druhý návrh."
+}

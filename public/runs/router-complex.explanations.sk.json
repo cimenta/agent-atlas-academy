@@ -1,0 +1,11 @@
+{
+  "0": "Každý beh začína úlohou. Otázka patrí do dejepisu a aj do prírodných vied, takže voľba nie je zrejmá.",
+  "3": "Router vyberie učiteľa dejepisu a uvedie dôvod.",
+  "4": "Handoff spustí iba vybraného špecialistu; ostatní sa nevolajú.",
+  "7": "Učiteľ sa pýta Wikipédie na kníhtlač.",
+  "8": "Aplikácia dostala zhrnutie stránky a posiela ho späť modelu.",
+  "10": "Druhé volanie: učiteľ vyhľadá ďalekohľad.",
+  "11": "Zhrnutie druhej stránky sa vráti.",
+  "13": "Učiteľ odpovie: najprv prišla kníhtlač. Dátumy a fakty sledujú obe stránky.",
+  "14": "Beh končí. Konečná odpoveď je text špecialistu."
+}

@@ -1,0 +1,13 @@
+{
+  "0": "Každý beh začína úlohou: prezentácia v troch častiach, rozvrh skúšok so skutočnými dátumami.",
+  "3": "Planner napíše celý plán raz. Prvý krok nájde dátum nasledujúceho piatka.",
+  "4": "Plán ide executorovi, ktorý plní kroky jeden po druhom.",
+  "7": "Executor sa pýta hodín na dátum. Model nevie, aký je dnes deň.",
+  "8": "Hodiny odpovedajú: streda 25. novembra 2026, týždeň 48.",
+  "10": "Krok 1 dá dátum prezentácie, piatok 27. novembra, a dni skúšok.",
+  "14": "Krok 2 zostaví trojdielnu štruktúru prezentácie.",
+  "18": "Krok 3 napíše úvod.",
+  "22": "Krok 4 napíše hlavnú časť.",
+  "26": "Krok 5 napíše záver.",
+  "27": "Beh končí. Výsledkom je text posledného kroku."
+}

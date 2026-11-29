@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá úloha s bulletinom, ale pisateľ má na výstupe guardrail, ktorý hľadá tajomstvá, a ak nejaké nájde, zastaví beh.",
+  "how": "Po odpovedi pisateľa sa text skontroluje, či nevyzerá ako heslo; pri zhode sa beh zastaví so správou.",
+  "learns": "Guardrail skontroluje text skôr, než ide ďalej, a zastaví beh, keď by tajomstvo odišlo. Zastavený beh je tu bezpečný výsledok.",
+  "watch": "Krok kontroly po odpovedi pisateľa a správu, ktorá pomenúva guardrail. Stav je zlyhal naschvál: nič neuniklo."
+}

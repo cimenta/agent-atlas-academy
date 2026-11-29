@@ -1,0 +1,6 @@
+{
+  "about": "Tá istá debata, ale každý agent môže mať dlhý vstup zhustený ďalším volaním skôr, než ho prečíta.",
+  "how": "Od druhého kola každý agent najprv pošle skorší text na krátke zhrnutie a potom odpovedá zo zhrnutia.",
+  "learns": "Zhusťovanie udrží vstup kratší (asi 30 000 namiesto 33 700 vstupných tokenov), ale pridáva volania a čas: 18 krokov a 55 sekúnd namiesto 10 krokov a 43 sekúnd. Pri krátkej debate je úspora malá.",
+  "watch": "Kroky zhusťovania pred odpoveďami a ako dlhé je každé zhrnutie. Porovnajte súčty v Štatistikách s dvojčaťom."
+}

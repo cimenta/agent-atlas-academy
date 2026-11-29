@@ -1,0 +1,6 @@
+{
+  "about": "Výskumník zhromaždí fakty o tom, prečo je obloha modrá, a pisateľ z nich urobí tri vety pre desaťročné dieťa. Obaja agenti bežia na Cloudflare.",
+  "how": "Výskumník dostane úlohu; pisateľ dostane úlohu a text výskumníka.",
+  "learns": "Ako reťaz posúva prácu: každý agent dostane text agenta pred sebou.",
+  "watch": "Čo pisateľ dostal od výskumníka a čo zmenil."
+}

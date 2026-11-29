@@ -1,4 +1,5 @@
 // A rough upper-bound cost for a run, shown before the visitor presses Run.
+import { LANGUAGES } from "../languages.js";
 import { MODELS, SEARCH_PRICE_USD, PRICES_AS_OF, pricesFor, nodeModel } from "./catalog.js";
 import { isSlot, slotProvider } from "../key-slots.js";
 import { resolveModel } from "./providers.js";
@@ -107,8 +108,8 @@ export function emptyCriteria(design) {
 // The sum is an upper bound the owner's real 429 test will tune.
 // How many characters make one token. English is about 4; Czech is about 2.6 (a real Groq run: 2,700 to 3,000 characters were 1,000 to 1,100 tokens),
 // so the same text costs more tokens in Czech. Another language counts as English.
-export const CHARS_PER_TOKEN = { en: 4, cs: 2.6 };
-export const charsPerToken = (language) => CHARS_PER_TOKEN[language] ?? CHARS_PER_TOKEN.en;
+export const CHARS_PER_TOKEN = Object.fromEntries(Object.entries(LANGUAGES).map(([code, info]) => [code, info.charsPerToken]));
+export const charsPerToken = (language) => (Object.hasOwn(CHARS_PER_TOKEN, language) ? CHARS_PER_TOKEN[language] : CHARS_PER_TOKEN.en);
 
 export function callsOf(design, limits, { outputTokens = 4000, handoffChars = 0, taskChars = 1000, language = "en" } = {}) {
   const nodes = design.nodes ?? [];

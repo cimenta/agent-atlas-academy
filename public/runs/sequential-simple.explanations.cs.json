@@ -2,7 +2,7 @@
   "0": "Každý běh začíná zadáním. Tady je to jedna krátká otázka pro desetiletého.",
   "1": "Začíná první agent: výzkumník.",
   "3": "Poznámky výzkumníka. Nejsou to konečná odpověď, jsou to vstup dalšího agenta.",
-  "4": "Předání pošle text výzkumníka dalšímu agentovi. Právě to dělá z běhu řetěz.",
+  "4": "Handoff pošle text výzkumníka dalšímu agentovi. Právě to dělá z běhu řetěz.",
   "5": "Pisatel začíná a vidí zadání a text výzkumníka.",
   "7": "Pisatel přepíše fakta do krátkého vysvětlení. Porovnejte ho s textem výzkumníka.",
   "8": "Běh končí. Konečná odpověď je text posledního agenta."

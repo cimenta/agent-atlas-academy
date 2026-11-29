@@ -38,7 +38,7 @@ Pokyny patří jednomu agentovi a říkají, jaká je jeho práce v tomto návrh
 
 - **Settings, záložka Skilly** je místo, kde je vytváříte a spravujete. Knihovna je řadí podle druhu a má filtr. Druhá část, **Výchozí skilly agentů**, určuje, s jakými skilly začíná nový agent každého typu, například Kritik s rolí Kritik.
 - **Create, agent, záložka Skilly** je místo, kde je vybíráte pro jednoho agenta. Záložka řekne, zda agent má výchozí skilly, nebo jiné, ukáže text, který model opravdu dostane, a odhadne, kolik tokenů přidá. **Zpět na výchozí** vrátí vaše změny u tohoto agenta.
-- Skilly se nabízejí jen agentům, jejichž odpověď je volný text. Agent, jehož odpověď program čte jako rozhodnutí (Supervizor, Router), styl nepotřebuje.
+- Skilly se nabízejí jen agentům, jejichž odpověď je volný text. Agent, jehož odpověď program čte jako rozhodnutí (Supervisor, Router), styl nepotřebuje.
 - **Kopie cestuje s agentem.** Při spuštění agent nese celý text svých skillů. Záznam, přehrávání nebo definice, kterou někomu pošlete, proto nezávisí na vaší knihovně. V přehrávání otevřete agenta a jeho záložku **Settings**, uvidíte jeho skilly a jejich text.
 - Nový běh čte vaši knihovnu znovu, takže upravený skill se od té chvíle používá. Starý běh si nechá, co měl.
 
@@ -54,8 +54,8 @@ Text skillu je součástí promptu, takže se posílá s každým voláním agen
 
 **Zkuste to**
 
-1. V Create vyberte řetěz, přidejte **Plánovače** a **Pisatele** a napište zadání, třeba „Napiš dopis dodavateli, jehož dodávka má dva týdny zpoždění. Potřebujeme nový termín a slevu.“
-2. Plánovači dejte postup **Plánovač kroků** a Pisateli styl **Business psaní**. Spusťte.
+1. V Create vyberte řetěz, přidejte **Plannera** a **Pisatele** a napište zadání, třeba „Napiš dopis dodavateli, jehož dodávka má dva týdny zpoždění. Potřebujeme nový termín a slevu.“
+2. Plannery dejte postup **Planner kroků** a Pisateli styl **Business psaní**. Spusťte.
 3. Spusťte stejné zadání znovu bez skillů. Oba běhy otevřete v **Compare** a přečtěte si oba dopisy vedle sebe.
 
 Všimněte si, co se změnilo: struktura plánu, tón dopisu, závěr. Potom změňte kulturu Business psaní a spusťte ještě jednou. To je nejrychlejší způsob, jak poznat, co skill opravdu přidává a co ne.

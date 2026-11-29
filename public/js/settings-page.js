@@ -1,4 +1,7 @@
 // The settings page: API key handling, the harness (limits and fixed rules) and local data.
+import { intlLocale } from "./languages.js";
+import { languageMenuOptions } from "./language-menu.js";
+import { tPlural } from "./plural.js";
 import { renderSkillsSettings } from "./skills-settings.js";
 import { h } from "./dom.js";
 import { helpIcon } from "./help-popup.js";
@@ -75,7 +78,7 @@ export function renderSettings(ctx) {
       box.append(h(doc, "div", { class: `check-row${row.available ? "" : " check-gone-row"}` }, h(doc, "span", { class: "check-tier" }, (row.tiers ?? [row.tier]).map((k) => t(`settings.tier.${k}`)).join(" / ")), h(doc, "code", {}, row.id), h(doc, "span", { class: row.available ? "check-ok" : "check-gone" }, t(row.available ? "settings.checkAvailable" : "settings.checkMissing"))));
     }
     if (shown.state === "missing") box.append(h(doc, "p", { class: "notice check-warn", role: "status" }, t("settings.checkWarnMissing")));
-    box.append(h(doc, "p", { class: "hint" }, t(shown.others === 1 ? "settings.checkOthersOne" : "settings.checkOthers", { n: shown.others })));
+    box.append(h(doc, "p", { class: "hint" }, tPlural(t, "settings.checkOthers", shown.others, ctx.lang)));
     return [box];
   };
   // Tabs inside the panel of a free key. pages: [[name, label key, [nodes]]]. The chosen tab is kept while the page is open.
@@ -202,12 +205,12 @@ export function renderSettings(ctx) {
     // A provider with free limits explains them next to the key, and which models it is used with.
     const limits = slotFreeLimits(id);
     const limitBoxes = [];
-    const locale = ctx.lang === "cs" ? "cs-CZ" : "en-US";
+    const locale = intlLocale(ctx.lang);
     if (limits) limitBoxes.push(limitsBox({ doc, t, limits, num: (n) => n.toLocaleString(locale), providerName: spec.label, dataKey: spec.text.limitsData }));
     else if (spec.freeLimits) limitBoxes.push(h(doc, "p", { class: "hint", "data-ui": "free-limits-paid" }, t(spec.text.paidNote ?? "settings.freeLimitsPaid")));
     // The models of this slot; a model the student chose for a gone free model is shown with a way back.
     const modelsHost = h(doc, "div", { class: "models-host" });
-    const drawModels = () => modelsHost.replaceChildren(modelsBox({ doc, t, provider: spec, slot: id, locale, overrides: ctx.settings.get().modelOverrides?.[id] ?? {}, onReset: (key) => { ctx.settings.setModelOverride(id, key, null); drawModels(); } }));
+    const drawModels = () => modelsHost.replaceChildren(modelsBox({ doc, t, provider: spec, slot: id, locale, lang: ctx.lang, overrides: ctx.settings.get().modelOverrides?.[id] ?? {}, onReset: (key) => { ctx.settings.setModelOverride(id, key, null); drawModels(); } }));
     if (spec.freeLimits) drawModels();
     if (spec.freeLimits && !slotIsFree(id)) limitBoxes.push(modelsHost);
     // OpenRouter: the free requests left today, the time of the last update and a button to ask again. Asked when the key is loaded and nothing is known yet.
@@ -430,7 +433,7 @@ export function renderSettings(ctx) {
 
   // Harness: the limits and waits the visitor can set (one tab), and the rules that stay fixed (the other tab).
   const harnessNow = settings.get();
-  const harnessFormat = (n) => n.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US");
+  const harnessFormat = (n) => n.toLocaleString(intlLocale(ctx.lang));
   const harnessSpecs = [
     { id: "steps", min: 1, max: LIMIT_MAX.maxSteps, step: 1, value: harnessNow.limits.maxSteps, def: LIMIT_DEFAULTS.maxSteps, show: (n) => String(n) },
     { id: "tokens", min: 5000, max: LIMIT_MAX.maxTokens, step: 5000, value: harnessNow.limits.maxTokens, def: LIMIT_DEFAULTS.maxTokens, show: harnessFormat },
@@ -440,7 +443,7 @@ export function renderSettings(ctx) {
     { id: "retries", min: RETRIES.min, max: RETRIES.max, step: RETRIES.step, value: harnessNow.retries, def: RETRIES.default, show: (n) => String(n) },
     { id: "retryDelay", min: RETRY_DELAY_SEC.min, max: RETRY_DELAY_SEC.max, step: RETRY_DELAY_SEC.step, value: harnessNow.retryDelaySec, def: RETRY_DELAY_SEC.default, show: (n) => t("settings.timeoutSeconds", { seconds: harnessFormat(n) }) },
   ];
-  const money = (n) => `$${n.toLocaleString(ctx.lang === "cs" ? "cs-CZ" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const money = (n) => `$${n.toLocaleString(intlLocale(ctx.lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   harnessSpecs.push({ id: "cost", min: 0, max: COST_CAP_USD.max, step: COST_CAP_USD.step, value: harnessNow.limits.maxCostUsd ?? 0, def: 0, show: (n) => (n > 0 ? money(n) : t("harness.costOff")) });
   harnessSpecs.push({ id: "repeat", min: 1, max: REPEAT_STOP.max, step: 1, value: harnessNow.repeatStop || 1, def: REPEAT_STOP.default, show: (n) => (n < REPEAT_STOP.min ? t("harness.costOff") : t("harness.repeatTimes", { n })) });
   harnessSpecs.push({ id: "handoff", min: 0, max: HANDOFF_CHARS.max, step: HANDOFF_CHARS.step, value: harnessNow.handoffChars, def: HANDOFF_CHARS.default, show: (n) => (n > 0 ? harnessFormat(n) : t("harness.costOff")) });
@@ -691,8 +694,8 @@ export function renderSettings(ctx) {
   });
 
   // Which layout the Create page has: the guided steps or the workspace.
-  // On a phone the EN / CS buttons are not in the header, so the language is chosen here (the section is hidden on wider screens).
-  const languageSelect = h(doc, "select", { id: "set-language", "data-ui": "settings-language" }, ...["en", "cs"].map((code) => h(doc, "option", { value: code }, t(`lang.${code}`))));
+  // On a phone the language menu is not in the header, so the language is chosen here (the section is hidden on wider screens).
+  const languageSelect = h(doc, "select", { id: "set-language", "data-ui": "settings-language" }, ...languageMenuOptions(ctx.lang).map((code) => h(doc, "option", { value: code }, t(`lang.${code}`))));
   languageSelect.value = ctx.lang;
   languageSelect.addEventListener("change", () => ctx.setLanguage?.(languageSelect.value));
   const createLayoutSelect = h(doc, "select", { id: "set-create-layout", "data-ui": "create-layout" }, h(doc, "option", { value: "steps" }, t("settings.createSteps")), h(doc, "option", { value: "workspace" }, t("settings.createWorkspace")));

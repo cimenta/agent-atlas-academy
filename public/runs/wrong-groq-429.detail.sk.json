@@ -1,0 +1,6 @@
+{
+  "about": "Ôsmi agenti na bezplatnom účte Groq odpovedajú jeden po druhom, či by mesto malo zakázať autá v centre. Každý číta odpoveď pred sebou a píše vlastnú dlhú odpoveď.",
+  "how": "Reťaz ôsmich agentov. Všetky volania idú jednému bezplatnému modelu, ktorý dovoľuje iba 8 000 tokenov za minútu, a beh potrebuje spolu asi 13 000 tokenov.",
+  "learns": "Bezplatný plán má limit za minútu. Keď ho beh prekročí, poskytovateľ odpovie 429 (príliš veľa požiadaviek) a povie, ako dlho čakať. Aplikácia počká 5 a potom 11 sekúnd a skúsi znova, takže beh stále skončí, len pomalšie.",
+  "watch": "Dve upozornenia, ktoré pomenúvajú Groq a čakanie (5 s pred siedmym agentom, 11 s pred ôsmym), a upozornenia, že niektoré odpovede boli odrezané limitom 1000 tokenov."
+}

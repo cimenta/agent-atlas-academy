@@ -1,0 +1,6 @@
+{
+  "about": "Planner napíše plán troch krokov a executor ich robí jeden po druhom. V prvom kroku sa executor pýta na skutočnú predpoveď počasia pre Brno. Obaja bežia na Groq, bezplatná úroveň. Predpoveď je z dňa nahrávky.",
+  "how": "Planner odpovie raz so zoznamom krokov. Executor dostane každý krok s doterajšími výsledkami. V kroku 1 zavolá nástroj počasia (miesto Brno); aplikácia sa opýta meteorologickej služby a pošle predpoveď späť.",
+  "learns": "Plán urobený najprv dá behu tvar. Executor môže zavolať nástroj: tu predpoveď počasia, fakt, ktorý žiadny model nemôže vedieť.",
+  "watch": "Kroky plánu, riadok počasia v prvom kroku a ako ďalšie kroky a zoznam na balenie používajú predpoveď."
+}

@@ -1,0 +1,10 @@
+{
+  "3": "Plán Plannera. Je to vstup Výskumníka.",
+  "4": "Handoff posúva plán ďalej.",
+  "7": "Výskumník naplní plán faktami.",
+  "8": "Handoff posúva výskum Pisateľovi.",
+  "11": "Pisateľ premení plán a fakty na rozvrh s rizikami.",
+  "12": "Handoff posúva návrh Kritikovi.",
+  "15": "Kritik návrh posúdi a zlepší. Toto je konečný text.",
+  "16": "Beh končí. Konečná odpoveď je text posledného agenta."
+}

@@ -1,0 +1,13 @@
+{
+  "0": "Každý beh začína úlohou a kritériami: dĺžka sa kontroluje počítaním.",
+  "3": "Prvý návrh pisateľa.",
+  "7": "Evaluator dĺžku neháda: pošle návrh počítadlu slov.",
+  "8": "Aplikácia spočítala: 72 slov, 3 vety.",
+  "10": "Verdikt je prepracovať, so spätnou väzbou o tom, čo chýba.",
+  "13": "Poskytovateľ bol na chvíľu zaneprázdnený a aplikácia to skúsila znova. Behu to neuškodilo.",
+  "15": "Pisateľ zmení návrh podľa spätnej väzby.",
+  "19": "Evaluator druhý návrh znova spočíta.",
+  "20": "Druhý návrh: 63 slov, 4 vety.",
+  "22": "Verdikt je prijať. Slučka končí.",
+  "24": "Beh končí. Výsledkom je prijatý návrh."
+}

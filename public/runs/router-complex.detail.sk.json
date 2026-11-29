@@ -1,0 +1,6 @@
+{
+  "about": "Router pošle otázku z dejepisu učiteľovi dejepisu, ktorý pred odpoveďou vyhľadá dve veci na Wikipédii (kníhtlač a ďalekohľad). Obaja bežia na Groq, bezplatná úroveň.",
+  "how": "Router odpovedá v JSON: vybraný špecialista a dôvod. Učiteľ dejepisu sa dvakrát pýta Wikipédie; každé volanie vráti názov, zhrnutie a adresu stránky a model odpovie z nich.",
+  "learns": "Router sa môže pomýliť, keď otázka patrí dvom špecialistom. Špecialista na dejepis môže zavolať nástroj: tu vyhľadávanie na Wikipédii, takže jeho fakty nepochádzajú len z pamäte.",
+  "watch": "Či router vyberie učiteľa dejepisu, dva riadky Wikipédie (čo sa hľadalo, čo sa vrátilo) a ako odpoveď sleduje stránky."
+}

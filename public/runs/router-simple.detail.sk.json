@@ -1,0 +1,6 @@
+{
+  "about": "Router prečíta matematickú otázku a pošle ju učiteľovi matematiky, ktorý sa kalkulačky opýta na 3/4 namiesto toho, aby to vypočítal sám. Obaja bežia na Groq, bezplatná úroveň.",
+  "how": "Router odpovedá v JSON: vybraný špecialista a dôvod. Spustí sa iba tento špecialista. Špecialista môže požiadať o kalkulačku; aplikácia ju spustí a pošle výsledok späť.",
+  "learns": "Router vyberie jednu cestu a ostatné sa nikdy nespustia. Vybraný špecialista môže zavolať nástroj: tu kalkulačku, takže príklad nepočíta sám.",
+  "watch": "Ktorý špecialista je vybraný, riadok kalkulačky v krokoch (výraz a výsledok 0,75) a ako ho odpoveď používa."
+}

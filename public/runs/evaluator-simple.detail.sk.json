@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ napíše poznámku o tom, čo je správca hesiel. Evaluator spočíta slová nástrojom, požiada o prepracovanie a prijme druhý návrh. Obaja agenti bežia na Gemini, bezplatná úroveň.",
+  "how": "Evaluator odpovedá verdiktom (prijať alebo prepracovať) a spätnou väzbou. Skôr než posúdi, zavolá počítadlo slov (znaky, slová, vety). Prepracovanie pošle návrh späť pisateľovi, najviac dve kolá.",
+  "learns": "Slučka s jasnou kontrolou zlepší odpoveď, pokiaľ to kritériá hovoria. Evaluator počíta slová nástrojom, pretože model počíta zle.",
+  "watch": "Riadok počítadla pred každým verdiktom, spätnú väzbu prvého kola a čo pisateľ zmenil v druhom návrhu."
+}

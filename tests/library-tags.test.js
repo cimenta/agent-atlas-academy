@@ -62,6 +62,9 @@ test("the list of the library keeps the tags of a run", () => {
   assert.equal("tags" in built.gallery[1], false);
 });
 
+// Terms that stay in English on purpose (app/i18n/terms.cs.json).
+const KEPT_IN_ENGLISH = new Set(["handoff", "supervisor", "router", "evaluator"]);
+
 test("every tag of the library index is in a group and has a word in English and in Czech", () => {
   const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
   const index = read("../public/runs/index.json");
@@ -73,7 +76,7 @@ test("every tag of the library index is in a group and has a word in English and
     for (const tag of run.tags) {
       assert.ok(grouped.has(tag), `${tag} is in a group`);
       assert.ok(`tag.${tag}` in en && `tag.${tag}` in cs, `${tag} has both words`);
-      assert.notEqual(en[`tag.${tag}`], cs[`tag.${tag}`], `${tag} is translated`);
+      if (!KEPT_IN_ENGLISH.has(tag)) assert.notEqual(en[`tag.${tag}`], cs[`tag.${tag}`], `${tag} is translated`);
     }
   }
 });

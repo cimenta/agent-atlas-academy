@@ -1,0 +1,6 @@
+{
+  "about": "Dvaja výskumníci pracujú súčasne na jednej úlohe: ktoré z dvoch miest navštíviť cez víkend. Jeden má Wikipédiu, druhý počasie a reducer napíše odpoveď. Groq (bezplatný).",
+  "how": "Obaja výskumníci dostanú tú istú úlohu, takže každému je povedaná jeho časť: prvý dáva fakty a počasie nechá na pokoji, druhý dáva počasie a fakty nechá na pokoji. Každý zavolá svoj nástroj raz pre každé mesto. Reducer obe odpovede spojí mesto po meste.",
+  "learns": "Paralelní workeri všetci dostanú tú istú úlohu, takže rôzne nástroje prácu nerozdelia: každému workerovi treba pomenovať jeho časť a reducer musí vedieť, či spájať, alebo porovnávať.",
+  "watch": "Ktorý nástroj každý výskumník volá, že obaja začnú spolu, a že reducer spojí fakty a predpoveď bez oddielu o nezhodách. V prvej nahrávke bez tohto riadku si ho vymyslel."
+}

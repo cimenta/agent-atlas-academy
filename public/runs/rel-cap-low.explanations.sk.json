@@ -1,0 +1,6 @@
+{
+  "5": "Všetci piati agenti sa spustia naraz, každý na modeli Silný a každý požiadaný o asi 400 slov.",
+  "14": "Posledný worker skončí. Odhadovaná cena piatich odpovedí je teraz nad stropom 0,10 USD.",
+  "15": "Beh sa zastaví: upozornenie pomenuje strop ceny a hovorí, že to, čo sa urobilo doteraz, je uložené.",
+  "16": "Beh končí ako zastavený limitom, bez konečnej odpovede. Porovnajte s dvojčaťom, ktoré má vyšší strop."
+}

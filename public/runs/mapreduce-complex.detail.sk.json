@@ -1,0 +1,6 @@
+{
+  "about": "Osem predmetov má dostať po jednej vete študijnej rady. Splitter urobil iba dve časti po štyri predmety, dvaja workeri odpovedali a reducer ich spojil. Všetko beží na Cloudflare, bezplatná úroveň.",
+  "how": "Splitter rozhoduje, koľko je častí, takže počet workerov je výsledok, nie nastavenie.",
+  "learns": "Pri map-reduce splitter určuje tvar práce: dve časti po štyri predmety bežia vedľa seba, nie osem častí.",
+  "watch": "Koľko častí splitter zvolil a čo to znamenalo pre rýchlosť."
+}

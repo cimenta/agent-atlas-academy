@@ -1,0 +1,6 @@
+{
+  "about": "Supervisor rozdelí plán školského predaja koláčov medzi workerov. Výskumník uloží svoj hlavný bod do zdieľaného zápisníka nástrojom poznámok, poznámku pisateľa pridá aplikácia a supervisor skončí. Všetko beží na Anthropic (platený).",
+  "how": "Supervisor odpovedá akciou: zavolať workera s pokynom, alebo skončiť. Worker s nástrojom poznámok zapíše poznámku jeho zavolaním; poznámka ide do zápisníka behu a neskorší agenti ju vidia. Pisateľ bez nástroja nechá poznámku v značke.",
+  "learns": "Supervisor vidí všetko, čo je užitočné a drahé. Workeri môžu nechávať poznámky v zdieľanom zápisníku nástrojom, takže neskorší workeri vedia, čo skorší našli.",
+  "watch": "Riadok poznámky výskumníka (nástroj) a poznámku pisateľa (značka), čo s nimi supervisor robí, a že kritik a pokladník sa nikdy nevolajú."
+}

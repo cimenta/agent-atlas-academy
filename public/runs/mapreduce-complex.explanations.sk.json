@@ -1,0 +1,8 @@
+{
+  "3": "Splitter urobil dve časti po štyri predmety, nie osem častí.",
+  "4": "Každá časť ide svojmu workerovi.",
+  "9": "Worker 1 odpovedá na štyri predmety v jednom volaní.",
+  "12": "Výsledky idú Reduceru.",
+  "16": "Reducer spojí dve odpovede do jedného zoznamu ôsmich viet.",
+  "17": "Beh končí."
+}

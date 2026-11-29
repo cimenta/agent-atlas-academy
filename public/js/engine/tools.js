@@ -1,4 +1,5 @@
 import { PROVIDERS } from "./providers.js";
+import { LANGUAGES } from "../languages.js";
 import { nodeProvider } from "./catalog.js";
 import { ToolError, calculate, clockText, countText, OWN_TOOL_KEYS } from "./own-tools.js";
 import { wikipediaText, weatherText } from "./web-tools.js";
@@ -45,7 +46,7 @@ export const TOOLS = {
     kind: "own",
     extraFee: false,
     description: "Looks a subject up on Wikipedia and returns the title, a summary of about 1200 characters and the address of the page. Use it for facts about people, places, events and things instead of answering from memory.",
-    schema: { type: "object", properties: { query: { type: "string", description: "What to look up, for example Alan Turing." }, language: { type: "string", enum: ["en", "cs"], description: "The Wikipedia language: en (default) or cs." } }, required: ["query"] },
+    schema: { type: "object", properties: { query: { type: "string", description: "What to look up, for example Alan Turing." }, language: { type: "string", enum: Object.keys(LANGUAGES), description: `The Wikipedia language: ${Object.keys(LANGUAGES).join(", ")} (en is the default).` } }, required: ["query"] },
     run: (args, context) => wikipediaText(args ?? {}, { fetchImpl: context?.fetch, timeoutMs: context?.timeoutMs }),
   },
   weather: {

@@ -1,0 +1,6 @@
+{
+  "3": "Prvý agent dosiahne limit 2 500 tokenov po 119,9 sekundy, takže aj úspešné volanie je takmer na hranici toho, čo Cloudflare dovoľuje.",
+  "6": "Druhý agent začne písať ďalšiu kapitolu, ale model je pomalý a vyťažený.",
+  "7": "Cloudflare neodpovedal do 120 sekúnd: volanie skončí vypršaním času. Správa hovorí, aby ste stlačili Zopakovať alebo vybrali iný model.",
+  "8": "Beh končí ako zlyhal po asi 4 minútach. Čo bolo napísané, je uložené a poslední traja agenti neboli nikdy dosiahnutí."
+}
