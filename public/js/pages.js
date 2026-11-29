@@ -12,7 +12,7 @@ import { loadProgress } from "./library-progress.js";
 import { statsTable } from "./library-stats.js";
 
 const RUN_ID = /^[a-z0-9-]+$/;
-const LOOP_WAIT_MS = 5000;
+const LOOP_WAIT_MS = 4000;
 
 const markdown = (ctx, text) => renderBlocks(parseMarkdown(text), ctx.doc);
 const show = (ctx, ...nodes) => ctx.main.replaceChildren(...nodes);
@@ -134,11 +134,14 @@ export async function renderLanding(ctx) {
     if (ctx.autoStart && handle.player) {
       let timer;
       let stopped = false;
-      host.addEventListener?.("click", () => {
+      host.addEventListener?.("click", (event) => {
+        // Changing between the list and the timeline only changes how the steps are drawn: the demo goes on repeating.
+        // (Capture phase: the switch draws itself again in its own click, and a button that left the page cannot be matched afterwards.)
+        if (event.target?.closest?.('[data-ui="steps-view-switch"]')) return;
         stopped = true;
         clearTimeout(timer);
         timer = undefined;
-      });
+      }, true);
       const unsubscribe = handle.player.subscribe(() => {
         if (stopped || !handle.player.finished || timer) return;
         timer = setTimeout(() => {
