@@ -2631,7 +2631,7 @@
   "player.tabNotebookN": "Zápisník ({n})",
   "notebook.none": "Zatiaľ žiadne poznámky. Agent ju napíše, keď má niečo, čo by mali ostatní vedieť.",
   "guide.chooser.explain": "Vysvetliť otázku {n}",
-  "guide.chooser.explainHint": "Kliknutím na ? otvoríte článok",
+  "guide.chooser.explainHint": "Kliknutím sem otvoríte článok",
   "guide.chooser.q1.tip": "Odpovedzte áno, keď druhá časť úlohy musí čakať na výsledok z prvej časti.",
   "guide.chooser.q2.tip": "Odpovedzte áno, keď by sa rôzne úlohy mali dostať k rôznym workerom, napríklad otázka pre bezpečnostného experta alebo pre kuchára.",
   "guide.chooser.q3.tip": "Odpovedzte áno, keď by zlá alebo nedbalá odpoveď niekoho niečo stála, takže sa kontrola za svoje ďalšie volania oplatí.",

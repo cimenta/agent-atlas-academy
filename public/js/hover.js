@@ -62,7 +62,10 @@ export function hoverInfoOf(el) {
 }
 
 // Wires the card to the whole document: pointer, keyboard focus, Escape, scrolling and clicks close it.
-export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
+// The app does not pass a clock (only the tests do): without this default the 300 ms grace of a card with a link threw an error and the card never closed.
+const realClock = { setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms), clearTimeout: (id) => globalThis.clearTimeout(id) };
+
+export function installHover({ doc, clock = realClock, delayMs, isAllowed = () => true }) {
   const card = createHoverCard({ doc, clock, delayMs });
   let active = null;
   let leaveTimer = null; // a card with a link closes a moment after the pointer left, so the pointer can travel from the element to the link
@@ -79,12 +82,19 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     return true;
   };
   let clicked = null; // the element whose click closed its card
-  const isAction = (el) => !!el?.matches?.('button, a[href], [role="button"], summary');
+  // A ? that is not clickable itself names the page for its card in data-hover-href: only the link in the card opens it.
+  const isAction = (el) => !!el?.matches?.('button, a[href], [role="button"], summary') || !!el?.getAttribute?.("data-hover-href");
+  const goTo = (href) => {
+    const win = doc.defaultView;
+    if (href.startsWith("#") && win?.location) win.location.hash = href.slice(1);
+    else if (win?.location) win.location.href = href;
+  };
   const cancelLeave = () => {
     if (leaveTimer !== null) clock.clearTimeout(leaveTimer);
     leaveTimer = null;
   };
   const closeSoon = () => {
+    if (card.sticky() && leaveTimer !== null) return; // the grace that is already running is not extended by every mouseover on the way out
     cancelLeave();
     if (card.sticky()) leaveTimer = clock.setTimeout(() => { leaveTimer = null; close(); }, LEAVE_MS);
     else close();
@@ -103,10 +113,13 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     adoptTitle(el);
     if (!hoverInfoOf(el) || !isAllowed(type)) return;
     active = el;
+    cancelLeave();
     // A hint on a link or a button becomes a link in the card, so the card can be clicked as well as the element.
     card.show(() => {
       const info = hoverInfoOf(el);
-      return info && info.hint && isAction(el) ? { ...info, href: el.getAttribute("href") ?? undefined, onActivate: () => { close(); el.click(); } } : info;
+      if (!(info && info.hint && isAction(el))) return info;
+      const target = el.getAttribute("data-hover-href");
+      return { ...info, href: target ?? el.getAttribute("href") ?? undefined, onActivate: () => { close(); if (target) goTo(target); else el.click(); } };
     }, el);
   };
   const onOver = (e) => {
@@ -115,13 +128,16 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
       return;
     }
     const el = find(e.target);
-    if (!el) {
-      if (active) closeSoon();
+    if (el && el === active) {
+      cancelLeave();
       return;
     }
-    cancelLeave();
+    // The pointer is somewhere other than the active element and its card: the card goes (after the grace, when it has a link). A card that
+    // opens for the new element takes over; an element with nothing to show (or a kind of card that is off) does not keep the old one.
+    if (active) closeSoon();
+    if (!el) return;
     // Firefox sends a mouseover after a click when the page was drawn again under the standing pointer: that is not a new visit.
-    if (!active && !movedFromClick(e)) return;
+    if (!movedFromClick(e)) return;
     open(el);
   };
   // The card of a clicked template button stays shut until the pointer really moves away from it. A mouseover that the browser sends after the page was
@@ -134,6 +150,8 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
       const el = find(e.target);
       if (el) open(el);
     }
+    // A safety net for browsers that miss a mouseout: a pointer that is neither on the element nor on its card starts the close.
+    if (active && !active.contains?.(e.target) && !card.contains(e.target)) closeSoon();
   });
   doc.addEventListener("mouseover", onOver);
   doc.addEventListener("mouseout", (e) => {

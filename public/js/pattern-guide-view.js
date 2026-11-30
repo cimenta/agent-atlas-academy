@@ -24,7 +24,7 @@ function chooser(doc, t) {
       });
       return h(doc, "label", {}, radio, ` ${t(value === "y" ? "guide.chooser.yes" : "guide.chooser.no")}`);
     };
-    const why = h(doc, "a", { class: "help-icon", href: `#/learn/${QUESTION_ARTICLE[q]}`, "data-ui": `guide-${q}-help`, "aria-label": t("guide.chooser.explain", { n: q.slice(1) }), "data-hover-title": t(`guide.chooser.${q}`), "data-hover-text": t(`guide.chooser.${q}.tip`), "data-hover-hint": t("guide.chooser.explainHint") }, "?");
+    const why = h(doc, "span", { class: "help-icon", tabindex: "0", "data-hover-type": "actions", "data-hover-href": `#/learn/${QUESTION_ARTICLE[q]}`, "data-ui": `guide-${q}-help`, "aria-label": t("guide.chooser.explain", { n: q.slice(1) }), "data-hover-title": t(`guide.chooser.${q}`), "data-hover-text": t(`guide.chooser.${q}.tip`), "data-hover-hint": t("guide.chooser.explainHint") }, "?");
     return h(doc, "fieldset", {}, h(doc, "legend", {}, t(`guide.chooser.${q}`), " ", why), choice("y"), choice("n"));
   };
   return h(doc, "details", { class: "guide-chooser", "data-ui": "guide-chooser" }, h(doc, "summary", {}, h(doc, "b", {}, t("guide.chooser.title"))), ...QUESTIONS.map(question), result);

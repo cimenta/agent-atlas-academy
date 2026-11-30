@@ -2630,7 +2630,7 @@
   "player.tabNotebookN": "Notebook ({n})",
   "notebook.none": "No notes yet. An agent writes one when it has something the others should know.",
   "guide.chooser.explain": "Explain question {n}",
-  "guide.chooser.explainHint": "Click the ? to read the article",
+  "guide.chooser.explainHint": "Click here to read the article",
   "guide.chooser.q1.tip": "Answer yes when the second part of the task has to wait for a result from the first part.",
   "guide.chooser.q2.tip": "Answer yes when different tasks should go to different workers, for example a question for a security expert or for a cook.",
   "guide.chooser.q3.tip": "Answer yes when a wrong or careless answer would cost someone, so a check is worth its extra calls.",

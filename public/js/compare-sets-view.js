@@ -67,9 +67,9 @@ export function drawSets({ doc, t, sets, current, rows, missing = [], simple = f
   );
 }
 
-// The round ? next to the title: on hover a short note on how to read the comparison, a click opens the article (it replaces the link under the table).
+// The round ? next to the title is not clickable: on hover a card tells how to read the comparison, and the link in the card opens the article (it replaces the link under the table).
 export function aboutButton({ doc, t, current }) {
-  return h(doc, "a", { class: "help-icon set-about-button", "data-ui": "set-about", href: `#/learn/${current.article}`, "aria-label": t("compare.set.aboutOpen"), "data-hover-title": t("compare.set.aboutTitle"), "data-hover-text": t(`compare.set.${current.id}.about`), "data-hover-hint": t("compare.set.aboutHint") }, "?");
+  return h(doc, "span", { class: "help-icon set-about-button", "data-ui": "set-about", tabindex: "0", "data-hover-type": "actions", "data-hover-href": `#/learn/${current.article}`, "aria-label": t("compare.set.aboutOpen"), "data-hover-title": t("compare.set.aboutTitle"), "data-hover-text": t(`compare.set.${current.id}.about`), "data-hover-hint": t("compare.set.aboutHint") }, "?");
 }
 
 // The two tabs of the set page: Table and Player. tab is "table" or "player".

@@ -140,10 +140,12 @@ test("without a player there are no tabs", () => {
   assert.equal(ui(draw(), "set-tabs").length, 0);
 });
 
-test("the ? is a link to the article with the hover note on how to read the comparison", () => {
-  const link = aboutButton({ doc, t, current: sets[0] });
-  assert.equal(link.attrs.href, "#/learn/compare-note-three-patterns");
-  assert.equal(link.attrs["data-hover-title"], "compare.set.aboutTitle");
-  assert.equal(link.attrs["data-hover-text"], "compare.set.note.about");
-  assert.equal(link.attrs["data-hover-hint"], "compare.set.aboutHint");
+test("the ? is not clickable: no link, the hover card carries the article link and the note on how to read the comparison", () => {
+  const icon = aboutButton({ doc, t, current: sets[0] });
+  assert.equal(icon.tag, "span");
+  assert.equal(icon.attrs.href, undefined);
+  assert.equal(icon.attrs["data-hover-href"], "#/learn/compare-note-three-patterns");
+  assert.equal(icon.attrs["data-hover-title"], "compare.set.aboutTitle");
+  assert.equal(icon.attrs["data-hover-text"], "compare.set.note.about");
+  assert.equal(icon.attrs["data-hover-hint"], "compare.set.aboutHint");
 });

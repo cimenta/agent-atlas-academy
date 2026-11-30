@@ -197,3 +197,71 @@ test("a mouseover with the pointer standing still after a click (the button was 
   flush();
   assert.ok(!body.children.some((c) => c.tag === "div"));
 });
+
+test("moving slowly out over elements with nothing to show still closes a card with a link, once, after the grace", () => {
+  const { body, fire, flush } = setup();
+  const link = new Node2("a", { href: "#/x", "data-hover-title": "About", "data-hover-hint": "Read" });
+  const plain = new Node2("span");
+  const dead = new Node2("th", { title: "" });
+  body.append(link, plain, dead);
+  fire("mouseover", { target: link });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  fire("mouseout", { target: link, relatedTarget: plain });
+  fire("mouseover", { target: plain });
+  fire("pointermove", { target: plain });
+  fire("mouseover", { target: dead });
+  fire("pointermove", { target: dead });
+  flush();
+  assert.ok(!body.children.includes(card));
+});
+
+test("an element that has nothing to show does not keep the open card of the element before it", () => {
+  const { body, fire, flush } = setup();
+  const link = new Node2("a", { href: "#/x", "data-hover-title": "About", "data-hover-hint": "Read" });
+  const empty = new Node2("section", { "data-hover-title": "", "data-hover-text": "" });
+  body.append(link, empty);
+  fire("mouseover", { target: link });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  fire("mouseover", { target: empty });
+  flush();
+  assert.ok(!body.children.includes(card));
+});
+
+test("installHover works without a clock argument, as main.js calls it: the card of a link closes after the grace", async () => {
+  const body = new Node2("body");
+  const handlers = {};
+  const doc = { body, defaultView: { innerWidth: 800 }, createElement: (tag) => new Node2(tag), createTextNode: (text) => ({ text }), addEventListener: (type, fn) => { (handlers[type] ??= []).push(fn); }, querySelector: () => null };
+  installHover({ doc, delayMs: 0 });
+  const fire = (type, ev) => (handlers[type] ?? []).forEach((fn) => fn(ev));
+  const link = new Node2("a", { href: "#/x", "data-hover-title": "About", "data-hover-hint": "Read" });
+  body.append(link);
+  fire("mouseover", { target: link });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(body.children.some((c) => c.tag === "div"));
+  fire("mouseout", { target: link, relatedTarget: body });
+  await new Promise((r) => setTimeout(r, 400));
+  assert.ok(!body.children.some((c) => c.tag === "div"));
+});
+
+test("a ? that is not clickable (data-hover-href) shows a card whose link opens the page; the ? itself has no link", () => {
+  const body = new Node2("body");
+  const handlers = {};
+  const location = { hash: "" };
+  const doc = { body, defaultView: { innerWidth: 800, location }, createElement: (tag) => new Node2(tag), createTextNode: (text) => ({ text }), addEventListener: (type, fn) => { (handlers[type] ??= []).push(fn); }, querySelector: () => null };
+  const timers = [];
+  installHover({ doc, delayMs: 0, clock: { setTimeout: (fn) => { timers.push(fn); return timers.length; }, clearTimeout: (id) => { timers[id - 1] = null; } } });
+  const fire = (type, ev) => (handlers[type] ?? []).forEach((fn) => fn(ev));
+  const icon = new Node2("span", { "data-hover-title": "About", "data-hover-text": "Text", "data-hover-hint": "Click here", "data-hover-href": "#/learn/x" });
+  body.append(icon);
+  fire("mouseover", { target: icon });
+  for (const fn of timers.splice(0)) fn?.();
+  const card = body.children.find((c) => c.tag === "div");
+  const link = card.find((n) => n.getAttribute?.("data-ui") === "hover-link")[0];
+  assert.equal(link.getAttribute("href"), "#/learn/x");
+  assert.equal(icon.getAttribute("href"), null);
+  link.listeners.click[0]({ preventDefault() {} });
+  assert.equal(location.hash, "/learn/x");
+  assert.equal(icon.clicks, 0);
+});
