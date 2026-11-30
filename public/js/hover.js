@@ -2,6 +2,8 @@
 // and a plain title="..." attribute is adopted the first time the pointer or the keyboard reaches it, so every tooltip looks the same.
 import { createHoverCard } from "./replay/hover-card.js";
 
+const LEAVE_MS = 300;
+
 // "Share: sends the run to the library" becomes a title and a text; a short text with no colon is only a title, a long one only a text.
 export function splitTitle(text) {
   const value = String(text ?? "").trim();
@@ -63,10 +65,22 @@ export function hoverInfoOf(el) {
 export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   const card = createHoverCard({ doc, clock, delayMs });
   let active = null;
+  let leaveTimer = null; // a card with a link closes a moment after the pointer left, so the pointer can travel from the element to the link
   let muted = null; // data-ui of an element whose card a click closed: it stays shut until the pointer has been elsewhere (the button may be drawn again under the pointer)
   const keyOf = (el) => el?.getAttribute?.("data-ui") ?? null;
   const find = (target) => target?.closest?.("[data-hover-title], [data-hover-text], [title]") ?? null;
+  const isAction = (el) => !!el?.matches?.('button, a[href], [role="button"], summary');
+  const cancelLeave = () => {
+    if (leaveTimer !== null) clock.clearTimeout(leaveTimer);
+    leaveTimer = null;
+  };
+  const closeSoon = () => {
+    cancelLeave();
+    if (card.sticky()) leaveTimer = clock.setTimeout(() => { leaveTimer = null; close(); }, LEAVE_MS);
+    else close();
+  };
   const close = () => {
+    cancelLeave();
     active = null;
     card.hide();
   };
@@ -77,14 +91,23 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     adoptTitle(el);
     if (!hoverInfoOf(el) || !isAllowed(type)) return;
     active = el;
-    card.show(() => hoverInfoOf(el), el);
+    // A hint on a link or a button becomes a link in the card, so the card can be clicked as well as the element.
+    card.show(() => {
+      const info = hoverInfoOf(el);
+      return info && info.hint && isAction(el) ? { ...info, href: el.getAttribute("href") ?? undefined, onActivate: () => { close(); el.click(); } } : info;
+    }, el);
   };
   const onOver = (e) => {
-    const el = find(e.target);
-    if (!el) {
-      if (active) close();
+    if (card.contains(e.target)) {
+      cancelLeave();
       return;
     }
+    const el = find(e.target);
+    if (!el) {
+      if (active) closeSoon();
+      return;
+    }
+    cancelLeave();
     open(el);
   };
   // The card of a clicked template button stays shut until the pointer really moves away from it. A mouseover that the browser sends after the page was
@@ -94,7 +117,7 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   });
   doc.addEventListener("mouseover", onOver);
   doc.addEventListener("mouseout", (e) => {
-    if (active && !active.contains?.(e.relatedTarget)) close();
+    if (active && !active.contains?.(e.relatedTarget) && !card.contains(e.relatedTarget)) closeSoon();
   });
   doc.addEventListener("focusin", (e) => {
     const el = find(e.target);
@@ -107,7 +130,7 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   // A press on the element the card describes keeps the card (it is re-read after the click, because the button may have changed, e.g. Play to Pause);
   // a press anywhere else closes it. A card of an element that the click took away from the page closes.
   doc.addEventListener("pointerdown", (e) => {
-    if (active && active.contains?.(e.target)) return;
+    if (card.contains(e.target) || (active && active.contains?.(e.target))) return;
     close();
   });
   // An element with data-hover-close-on-click (the template buttons) takes its card away with the click. This runs before the click handler of the
@@ -123,9 +146,9 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     },
     true,
   );
-  doc.addEventListener("click", () => {
+  doc.addEventListener("click", (e) => {
     const el = active;
-    if (!el) return;
+    if (!el || card.contains(e.target)) return;
     // A button that is drawn again by its click (the corner buttons of the diagram) is found again by its data-ui or data-focus-key.
     const key = ["data-ui", "data-focus-key"].map((n) => [n, el.getAttribute?.(n)]).find(([, v]) => v);
     setTimeout(() => {

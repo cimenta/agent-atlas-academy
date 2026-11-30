@@ -38,3 +38,81 @@ test("hoverInfoOf reads the data-hover attributes, ignores a broken row list and
   assert.deepEqual(hoverInfoOf(el({ "data-hover-title": "X", "data-hover-rows": "{nope" })).rows, undefined);
   assert.equal(hoverInfoOf(el({})), null);
 });
+
+// A card that has a link behind it stays open while the pointer travels to the link, and the link clicks the element.
+import { installHover } from "../public/js/hover.js";
+
+class Node2 {
+  constructor(tag, attrs = {}) { this.tag = tag; this.a = { ...attrs }; this.children = []; this.parent = null; this.listeners = {}; this.classList = { add() {}, remove() {} }; this.clicks = 0; }
+  getAttribute(k) { return k in this.a ? this.a[k] : null; }
+  setAttribute(k, v) { this.a[k] = String(v); }
+  removeAttribute(k) { delete this.a[k]; }
+  addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); }
+  append(...nodes) { for (const n of nodes) { if (n && typeof n === "object") { n.parent = this; this.children.push(n); } } }
+  replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; }
+  contains(n) { for (let x = n; x; x = x.parent) if (x === this) return true; return false; }
+  closest(sel) { for (let x = this; x; x = x.parent) if (x.matches?.(sel)) return x; return null; }
+  matches(sel) { return sel.split(",").some((s) => { const m = s.trim().match(/^\[(.+?)\]$/); return m ? this.getAttribute(m[1].replace(/"/g, "")) !== null : s.trim() === this.tag + "[href]" ? this.getAttribute("href") !== null : s.trim() === this.tag; }); }
+  find(pred, out = []) { for (const c of this.children) { if (pred(c)) out.push(c); c.find?.(pred, out); } return out; }
+  click() { this.clicks++; }
+  getBoundingClientRect() { return { left: 10, top: 100, width: 20, height: 20, bottom: 120 }; }
+  get isConnected() { return true; }
+  get style() { return {}; }
+}
+function setup() {
+  const body = new Node2("body");
+  const handlers = {};
+  const doc = { body, defaultView: { innerWidth: 800 }, createElement: (tag) => new Node2(tag), createTextNode: (text) => ({ text }), addEventListener: (type, fn) => { (handlers[type] ??= []).push(fn); }, querySelector: () => null };
+  const timers = [];
+  const clock = { setTimeout: (fn) => { timers.push(fn); return timers.length; }, clearTimeout: (id) => { timers[id - 1] = null; } };
+  installHover({ doc, clock, delayMs: 0 });
+  const fire = (type, ev) => (handlers[type] ?? []).forEach((fn) => fn(ev));
+  const flush = () => { for (let i = 0; i < timers.length; i++) { const fn = timers[i]; timers[i] = null; fn?.(); } };
+  return { body, fire, flush };
+}
+
+test("a card with a link stays while the pointer moves from the link element into the card, and closes after it leaves", () => {
+  const { body, fire, flush } = setup();
+  const link = new Node2("a", { href: "#/learn/x", "data-hover-title": "About", "data-hover-text": "Text", "data-hover-hint": "Click to read" });
+  body.append(link);
+  fire("mouseover", { target: link });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  assert.ok(card);
+  fire("mouseout", { target: link, relatedTarget: body });
+  fire("mouseover", { target: card });
+  flush();
+  assert.ok(body.children.includes(card), "the card is still there");
+  fire("mouseout", { target: card, relatedTarget: body });
+  flush();
+  assert.ok(!body.children.includes(card), "the card closes after the pointer left it");
+});
+
+test("clicking the link in the card clicks the element and closes the card", () => {
+  const { body, fire, flush } = setup();
+  const link = new Node2("a", { href: "#/learn/x", "data-hover-title": "About", "data-hover-hint": "Click to read" });
+  body.append(link);
+  fire("mouseover", { target: link });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  const inCard = card.find((n) => n.getAttribute?.("data-ui") === "hover-link")[0];
+  assert.equal(inCard.getAttribute("href"), "#/learn/x");
+  fire("pointerdown", { target: inCard });
+  assert.ok(body.children.includes(card), "a press on the link does not close the card");
+  inCard.listeners.click[0]({ preventDefault() {} });
+  assert.equal(link.clicks, 1);
+  assert.ok(!body.children.includes(card));
+});
+
+test("a card without a link (no hint, or the element is not a button or link) closes at once", () => {
+  const { body, fire, flush } = setup();
+  const plain = new Node2("span", { "data-hover-title": "Info", "data-hover-hint": "Just a hint" });
+  body.append(plain);
+  fire("mouseover", { target: plain });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  assert.equal(card.find((n) => n.getAttribute?.("data-ui") === "hover-link").length, 0);
+  fire("mouseout", { target: plain, relatedTarget: body });
+  assert.ok(!body.children.includes(card));
+});
