@@ -14,6 +14,9 @@ export function stepOf(item, goalId) {
   return Number.isInteger(step) && step > 0 ? step : 0;
 }
 
+// What the Simple view allows of the Library: the goal Patterns of teamwork or Compare (or no goal), the beginner level and no tag cloud. The rest is greyed.
+export const simpleChoice = ({ goal, right }) => ({ goal: goal === "" || goal === "patterns" || goal === "compare" ? goal : "patterns", level: 1, right: right === "tags" ? "path" : right, tags: [] });
+
 export const kindOf = (item) => (item?.kind === "pair" || item?.kind === "trio" || item?.kind === "bad" ? item.kind : "");
 
 const tagsOf = (item) => (Array.isArray(item?.tags) ? item.tags.filter((x) => typeof x === "string") : []);

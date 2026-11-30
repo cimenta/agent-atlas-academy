@@ -1,4 +1,4 @@
-// The Play section: sub-tabs Re-play, Create and Result.
+// The Play section: tabs Library, Re-play, Create, Result and Compare.
 import { h } from "./dom.js";
 import { mountReplay } from "./replay/view.js";
 import { withRetryChoice } from "./replay/retry-choice.js";
@@ -30,7 +30,7 @@ export async function renderPlay(ctx, route = { params: { view: "replay" } }) {
     case "run":
       return renderReplayTab(inner, id);
     case "compare":
-      return renderCompare(inner, route.params?.ids ?? route.ids ?? [], (runId) => loadAnyRun(inner, runId));
+      return renderCompare(inner, route.params?.ids ?? route.ids ?? [], (runId) => loadAnyRun(inner, runId), route.params?.set);
     case "replay":
       return renderNoRun(inner);
     default:

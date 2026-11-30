@@ -22,19 +22,59 @@ const items = [
 ];
 const base = (over = {}) => ({ doc, t, items, goal: "patterns", tags: [], done: new Set(), tagLabel: (x) => x, teachesOf: (i) => `teaches ${i.id}`, filterBar: new El("div"), onGoal() {}, onToggleDone() {}, onOpen() {}, ...over });
 
-test("the steps are in sections by level, the empty level is left out, and every step shows its title", () => {
+test("the levels are tabs, the empty level has none, and only the steps of the chosen level are listed", () => {
   const root = drawPath(base());
-  const heads = ui(root, "path-level");
-  assert.equal(heads.length, 2);
-  assert.match(heads[0].text, /path\.level\.1/);
-  assert.match(heads[1].text, /path\.level\.2/);
-  assert.equal(ui(root, "path-step").length, 4);
+  const tabs = ui(root, "path-level-tab");
+  assert.equal(tabs.length, 2);
+  assert.match(tabs[0].text, /path\.level\.1/);
+  assert.match(tabs[1].text, /path\.level\.2/);
+  assert.equal(tabs[0].attrs["aria-selected"], "true");
+  assert.equal(tabs[1].attrs["aria-selected"], "false");
+  assert.deepEqual(ui(root, "path-step").map((s) => s.attrs["data-run"]), ["a", "b"]);
   assert.match(ui(root, "path-step")[0].text, /Alpha/);
+  assert.deepEqual(ui(drawPath(base({ level: 2 })), "path-step").map((s) => s.attrs["data-run"]), ["c", "d"]);
+});
+
+test("a level without runs falls back to the first level that has runs", () => {
+  assert.deepEqual(ui(drawPath(base({ level: 3 })), "path-step").map((s) => s.attrs["data-run"]), ["a", "b"]);
+});
+
+test("a tab calls onLevel with its level", () => {
+  const log = [];
+  const root = drawPath(base({ onLevel: (l) => log.push(l) }));
+  ui(root, "path-level-tab")[1].listeners.click[0]();
+  assert.deepEqual(log, [2]);
+});
+
+test("simple: the tabs of the harder levels are locked and do nothing, and level 1 is shown even when level 2 was chosen", () => {
+  const log = [];
+  const root = drawPath(base({ simple: true, level: 2, onLevel: (l) => log.push(l) }));
+  const tabs = ui(root, "path-level-tab");
+  assert.equal("data-lock" in tabs[0].attrs, false);
+  assert.equal("data-lock" in tabs[1].attrs, true);
+  assert.equal((tabs[1].listeners.click ?? []).length, 0);
+  assert.deepEqual(ui(root, "path-step").map((s) => s.attrs["data-run"]), ["a", "b"]);
+  assert.deepEqual(log, []);
+});
+
+test("simple: the goals other than the patterns are locked and do not call onGoal", () => {
+  const log = [];
+  const goals = ui(drawPath(base({ simple: true, onGoal: (g) => log.push(g) })), "path-goal");
+  assert.equal("data-lock" in goals[0].attrs, false);
+  for (const g of goals.slice(1, 4)) {
+    assert.equal("data-lock" in g.attrs, true, g.attrs["data-goal"]);
+    assert.equal((g.listeners.click ?? []).length, 0);
+  }
+  assert.equal(goals[4].attrs["data-goal"], "compare");
+  assert.equal("data-lock" in goals[4].attrs, false);
+  goals[0].listeners.click[0]();
+  assert.deepEqual(log, ["patterns"]);
 });
 
 test("tags keep only the steps that carry them, and a goal left empty says so", () => {
   const some = drawPath(base({ tags: ["cost"] }));
-  assert.deepEqual(ui(some, "path-step").map((s) => s.attrs["data-run"]), ["b", "c"]);
+  assert.deepEqual(ui(some, "path-step").map((s) => s.attrs["data-run"]), ["b"]);
+  assert.deepEqual(ui(drawPath(base({ tags: ["cost"], level: 2 })), "path-step").map((s) => s.attrs["data-run"]), ["c"]);
   const none = drawPath(base({ tags: ["nothing"] }));
   assert.equal(ui(none, "path-step").length, 0);
   assert.equal(ui(none, "path-empty").length, 1);
@@ -78,9 +118,9 @@ test("the buttons call back with the goal and the run", () => {
   assert.deepEqual(log, [["done", "patterns", "a", true], ["open", "b"], ["goal", "save"]]);
 });
 
-test("the four goals are buttons with the chosen one pressed and a progress bar", () => {
+test("the five goals are buttons with the chosen one pressed and a progress bar", () => {
   const goals = ui(drawPath(base({ done: new Set(["patterns:a"]) })), "path-goal");
-  assert.equal(goals.length, 4);
+  assert.equal(goals.length, 5);
   assert.equal(goals[0].attrs["aria-pressed"], "true");
   assert.equal(goals[1].attrs["aria-pressed"], "false");
   assert.match(goals[0].find((e) => e.tag === "i")[0].attrs.style, /width:25%/);
@@ -117,10 +157,10 @@ test("the filter bar shows the chosen tags, removes one, clears all, and switche
 
 test("with no goal chosen only the goals and the hint show: no steps, no legend, no empty notice, no limit checkbox", () => {
   const root = drawPath(base({ goal: "" }));
-  assert.equal(ui(root, "path-goal").length, 4);
+  assert.equal(ui(root, "path-goal").length, 5);
   assert.ok(ui(root, "path-goal").every((b) => b.attrs["aria-pressed"] === "false"));
   assert.equal(ui(root, "path-step").length, 0);
-  assert.equal(ui(root, "path-level").length, 0);
+  assert.equal(ui(root, "path-level-tab").length, 0);
   assert.equal(ui(root, "path-legend").length, 0);
   assert.equal(ui(root, "path-empty").length, 0);
   assert.match(root.text, /path\.hint/);
@@ -150,4 +190,22 @@ test("the heading above the goals and the sentence with the count are gone; the 
   assert.equal(ui(root, "path-hint").length, 0);
   assert.doesNotMatch(root.text, /path\.summary/);
   assert.equal(ui(drawPath(base({ goal: "" })), "path-hint").length, 1);
+});
+
+const sets = [{ id: "note", article: "a", simple: true, runs: [] }, { id: "trip", article: "b", simple: false, runs: [] }];
+
+test("the goal Compare is the fifth goal, and choosing it shows the compare path instead of the runs", () => {
+  const root = drawPath(base({ goal: "compare", sets }));
+  assert.equal(ui(root, "path-goal").length, 5);
+  assert.equal(ui(root, "path-goal")[4].attrs["aria-pressed"], "true");
+  assert.equal(ui(root, "compare-path").length, 1);
+  assert.equal(ui(root, "path-level-tab").length, 0);
+  assert.equal(ui(root, "path-step").length, 0);
+  assert.equal(ui(drawPath(base({ sets })), "compare-path").length, 0);
+});
+
+test("the goal Compare has the same card class as the other goals and no limit-to-goal checkbox", () => {
+  const root = drawPath(base({ goal: "compare", sets }));
+  assert.equal(ui(root, "path-goal")[4].attrs.class, "path-goal");
+  assert.equal(ui(drawFilterBar({ doc, t, tags: [], goal: "compare", onlyGoal: false, tagLabel: (x) => x, onRemove() {}, onClear() {}, onOnlyGoal() {} }), "only-goal-row").length, 0);
 });

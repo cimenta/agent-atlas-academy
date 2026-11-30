@@ -1138,12 +1138,12 @@ export function renderCreate(ctx) {
       const tryNumbers = resume && finalModel.cost !== null
         ? { tryCost: Math.max(0, finalModel.cost - (buildResultModel(resume).cost ?? 0)), durationMs: Math.max(0, (events.at(-1)?.t ?? 0) - (offset - 1000)) }
         : {};
-      const notice = outcomeNotice({ doc, t, outcome: done?.outcome, events, cost: finalModel.cost, free: finalModel.free, ...tryNumbers });
+      const notice = outcomeNotice({ doc, t, outcome: done?.outcome, events, cost: finalModel.cost, free: finalModel.free, simple: isSimple(), ...tryNumbers });
       notice.id = "run-outcome";
       if (result.ok) refreshResultTab(ctx);
       // A paused run shows its own panel with the choices, so it gets no tooltip on top of it.
       if (ctx.settings.get().tooltips && done?.outcome !== "waiting_approval") {
-        const tipNotice = outcomeNotice({ doc, t, outcome: done?.outcome, events, cost: finalModel.cost, free: finalModel.free, ...tryNumbers });
+        const tipNotice = outcomeNotice({ doc, t, outcome: done?.outcome, events, cost: finalModel.cost, free: finalModel.free, simple: isSimple(), ...tryNumbers });
         const tipContent = result.ok ? h(doc, "div", {}, tipNotice, h(doc, "p", { class: "center-tip-link" }, h(doc, "a", { href: `#/play/result/${id}`, "data-ui": "tip-see-result" }, t("create.seeResult")))) : tipNotice;
         // A run that did not finish well keeps its tooltip on the screen until the visitor closes it.
         const tip = showCenterTip({ doc, content: tipContent, sticky: done?.outcome !== "finished", closeLabel: t("about.close"), moveLabel: t("about.move") });
@@ -1171,7 +1171,7 @@ export function renderCreate(ctx) {
             finalRecordNow = record();
             await ctx.runStore.save(finalRecordNow);
             refreshResultTab(ctx);
-            outcomeSlot.replaceChildren(outcomeNotice({ doc, t, outcome: "stopped_user", events, cost: finalModel.cost, free: finalModel.free }));
+            outcomeSlot.replaceChildren(outcomeNotice({ doc, t, outcome: "stopped_user", events, cost: finalModel.cost, free: finalModel.free, simple: isSimple() }));
           },
         });
         outcomeSlot.append(panel);

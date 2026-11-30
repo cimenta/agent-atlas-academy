@@ -1,0 +1,69 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "en": {
+      "title": "Compare note: a router picks one expert",
+      "author": "Agent Atlas Academy",
+      "description": "A router reads the task and sends it to one of two experts, who answers once.\n\n**What it teaches**\n\nThat a router saves calls by not asking everyone.\n\n**What to watch**\n\nWhich expert the router chose, and how few calls it needed.\n\nRead more: [the article](#/learn/router)"
+    },
+    "cs": {
+      "title": "Porovnání poznámky: router vybere jednoho experta",
+      "author": "Agent Atlas Academy",
+      "description": "Router přečte úkol a pošle ho jednomu ze dvou expertů, který odpoví jednou.\n\n**Čemu se naučíte**\n\nŽe router šetří volání tím, že se nezeptá všech.\n\n**Na co se dívat**\n\nKterého experta router vybral a jak málo volání stačilo.\n\nVíce si přečtěte: [článek](#/learn/router)"
+    }
+  },
+  "library": {
+    "level": 1,
+    "tags": [
+      "basics",
+      "explaining",
+      "tool-choice"
+    ],
+    "teaches": {
+      "en": "That a router saves calls by not asking everyone.",
+      "cs": "Že router šetří volání tím, že se nezeptá všech."
+    }
+  },
+  "design": {
+    "pattern": "router",
+    "nodes": [
+      {
+        "id": "router",
+        "agent": "router",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "security",
+        "agent": "free",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false,
+        "name": "Security expert",
+        "instructions": "You are a security expert. Answer in plain words, with one everyday example."
+      },
+      {
+        "id": "plain",
+        "agent": "free",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false,
+        "name": "Plain-language writer",
+        "instructions": "You are a plain-language writer. Answer for a ten-year-old, with one everyday example."
+      }
+    ],
+    "edges": [
+      {
+        "from": "router",
+        "to": "security"
+      },
+      {
+        "from": "router",
+        "to": "plain"
+      }
+    ]
+  }
+}

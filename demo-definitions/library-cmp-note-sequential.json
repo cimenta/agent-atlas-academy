@@ -1,0 +1,65 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "en": {
+      "title": "Compare note: a chain of three",
+      "author": "Agent Atlas Academy",
+      "description": "A researcher, a writer and a critic work one after another on the same short note.\n\n**What it teaches**\n\nHow a chain gets a result from three steps, and that nobody sends the note back for a rewrite.\n\n**What to watch**\n\nThe number of model calls and the tokens next to the other two runs of this set.\n\nRead more: [the article](#/learn/sequential-chain)"
+    },
+    "cs": {
+      "title": "Porovnání poznámky: řetěz o třech",
+      "author": "Agent Atlas Academy",
+      "description": "Výzkumník, pisatel a kritik pracují jeden po druhém na stejné krátké poznámce.\n\n**Čemu se naučíte**\n\nJak řetěz dojde k výsledku ze tří kroků a že poznámku nikdo nevrací k přepsání.\n\n**Na co se dívat**\n\nPočet volání modelu a tokenů vedle dalších dvou běhů této sady.\n\nVíce si přečtěte: [článek](#/learn/sequential-chain)"
+    }
+  },
+  "library": {
+    "level": 1,
+    "tags": [
+      "basics",
+      "explaining",
+      "prompt-chaining"
+    ],
+    "teaches": {
+      "en": "How a chain gets a result from three steps, and that nobody sends the note back for a rewrite.",
+      "cs": "Jak řetěz dojde k výsledku ze tří kroků a že poznámku nikdo nevrací k přepsání."
+    }
+  },
+  "design": {
+    "pattern": "sequential",
+    "nodes": [
+      {
+        "id": "researcher",
+        "agent": "researcher",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "critic",
+        "agent": "critic",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "researcher",
+        "to": "writer"
+      },
+      {
+        "from": "writer",
+        "to": "critic"
+      }
+    ]
+  }
+}

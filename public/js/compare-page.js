@@ -5,6 +5,9 @@ import { compareTable } from "./compare-view.js";
 import { createVerdictStore } from "./compare-verdict.js";
 import { compareSide } from "./compare-side.js";
 import { helpIcon } from "./help-popup.js";
+import { drawSets } from "./compare-sets-view.js";
+import { loadSets, setRows, missingRuns } from "./compare-sets.js";
+import { isSimple } from "./simple-lock.js";
 
 // The browser storage, or null when the browser blocks it (reading the getter can throw).
 export function safeStorage(win = globalThis) {
@@ -32,7 +35,37 @@ export async function loadCompareRuns(ids, loader) {
   return { runs, missing };
 }
 
-export async function renderCompare(ctx, ids, loader) {
+// The Compare tab with no runs chosen: the sets (one task, several patterns), read from recorded runs.
+export async function renderSets(ctx, setId, loader) {
+  const { doc, t } = ctx;
+  setTitle(ctx, t("compare.heading"));
+  const host = h(doc, "div", { class: "compare-page", "data-ui": "compare-sets-page" }, h(doc, "h1", {}, t("compare.heading")));
+  ctx.main.replaceChildren(host);
+  const sets = await loadSets(ctx);
+  if (ctx.isStale()) return;
+  if (sets.length === 0) {
+    host.append(h(doc, "p", { class: "notice", role: "alert" }, t("error.loadFailed")));
+    return;
+  }
+  const simple = isSimple(ctx.settings);
+  const allowed = sets.filter((s) => !simple || s.simple);
+  let current = allowed.find((s) => s.id === setId) ?? allowed[0] ?? sets[0];
+  const body = h(doc, "div", { "data-ui": "compare-sets-body" });
+  host.append(body);
+  const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
+  const cache = new Map();
+  const show = async () => {
+    const set = current;
+    if (!cache.has(set.id)) cache.set(set.id, (await loadCompareRuns(set.runs.map((r) => r.id), loader)).runs);
+    if (ctx.isStale() || set !== current) return;
+    const runs = cache.get(set.id);
+    body.replaceChildren(drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; show(); } }));
+  };
+  await show();
+}
+
+export async function renderCompare(ctx, ids, loader, setId) {
+  if (ids.length === 0) return renderSets(ctx, setId, loader);
   const { doc, t } = ctx;
   setTitle(ctx, t("compare.title"));
   const title = h(doc, "div", { class: "compare-head" }, h(doc, "h1", {}, t("compare.title"), helpIcon({ doc, t, id: "compare-runs", name: t("compare.title") })));

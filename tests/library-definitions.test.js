@@ -9,13 +9,13 @@ import { isSlot, slotProvider, slotIsFree } from "../public/js/key-slots.js";
 
 // Wave 1 of the Library revamp: ten patterns, a simple and a complex run of each, on the path "patterns" (the goal Patterns of teamwork).
 // The level table (the owner confirms it before anything is recorded), id: level / step on the path:
-//   level 1 (6): sequential-simple 1, parallel-simple 2, supervisor-simple 3, debate-simple 4, router-simple 5, evaluator-simple 6
-//   level 2 (8): sequential-complex 7, parallel-complex 8, evaluator-complex 9, router-complex 10, handoff-simple 11, voting-simple 12, mapreduce-simple 13, planexec-simple 14
-//   level 3 (6): supervisor-complex 15, debate-complex 16, handoff-complex 17, voting-complex 18, mapreduce-complex 19, planexec-complex 20
+//   level 1 (7): single-one 1 (the one-agent start, not a pattern), sequential-simple 2, parallel-simple 3, supervisor-simple 4, debate-simple 5, router-simple 6, evaluator-simple 7
+//   level 2 (8): sequential-complex 8, parallel-complex 9, evaluator-complex 10, router-complex 11, handoff-simple 12, voting-simple 13, mapreduce-simple 14, planexec-simple 15
+//   level 3 (6): supervisor-complex 16, debate-complex 17, handoff-complex 18, voting-complex 19, mapreduce-complex 20, planexec-complex 21
 export const WAVE1 = {
-  "sequential-simple": [1, 1], "parallel-simple": [1, 2], "supervisor-simple": [1, 3], "debate-simple": [1, 4], "router-simple": [1, 5], "evaluator-simple": [1, 6],
-  "sequential-complex": [2, 7], "parallel-complex": [2, 8], "evaluator-complex": [2, 9], "router-complex": [2, 10], "handoff-simple": [2, 11], "voting-simple": [2, 12], "mapreduce-simple": [2, 13], "planexec-simple": [2, 14],
-  "supervisor-complex": [3, 15], "debate-complex": [3, 16], "handoff-complex": [3, 17], "voting-complex": [3, 18], "mapreduce-complex": [3, 19], "planexec-complex": [3, 20],
+  "sequential-simple": [1, 2], "parallel-simple": [1, 3], "supervisor-simple": [1, 4], "debate-simple": [1, 5], "router-simple": [1, 6], "evaluator-simple": [1, 7],
+  "sequential-complex": [2, 8], "parallel-complex": [2, 9], "evaluator-complex": [2, 10], "router-complex": [2, 11], "handoff-simple": [2, 12], "voting-simple": [2, 13], "mapreduce-simple": [2, 14], "planexec-simple": [2, 15],
+  "supervisor-complex": [3, 16], "debate-complex": [3, 17], "handoff-complex": [3, 18], "voting-complex": [3, 19], "mapreduce-complex": [3, 20], "planexec-complex": [3, 21],
 };
 // The provider of every pattern (the owner approved the even spread of the five providers; Anthropic is one of them, not the default).
 // Free tiers carry the runs that cost nothing to record; Anthropic keeps the two patterns whose decisions are the most demanding.
@@ -24,13 +24,14 @@ export const SLOT_OF = {
   evaluator: "google-free", handoff: "anthropic", voting: "openrouter-free", mapreduce: "cloudflare-free", planexec: "groq-free",
 };
 const PATTERN_OF = (id) => id.replace(/-(simple|complex)$/, "");
+const CMP_RUNS = JSON.parse(readFileSync(new URL("../public/compare-sets.json", import.meta.url), "utf8")).sets.flatMap((set) => set.runs.map((r) => r.id));
 const dir = new URL("../demo-definitions/", import.meta.url);
 const read = (id) => readFileSync(new URL(`library-${id}.json`, dir), "utf8");
 const articles = new Set(JSON.parse(readFileSync(new URL("../public/content/articles/en/index.json", import.meta.url), "utf8")).map((a) => a.slug));
 
 test("there is one definition for every run of the level table, and no other library definition", () => {
   const files = readdirSync(dir).filter((f) => f.startsWith("library-")).map((f) => f.replace(/^library-/, "").replace(/\.json$/, "")).sort();
-  assert.deepEqual(files, [...Object.keys(WAVE1), "tools-together", "parallel-tools-split"].sort(), "the 20 runs of wave 1, the run that uses many tools and the run of parallel workers with different tools");
+  assert.deepEqual(files, [...Object.keys(WAVE1), "single-one", ...CMP_RUNS, "tools-together", "parallel-tools-split"].sort(), "the 20 runs of wave 1, the one-agent run, the seven runs of the comparison sets, the run that uses many tools and the run of parallel workers with different tools");
 });
 
 test("the run of parallel workers with different tools names the part of each worker, tells the combiner to join, and uses only free Groq", () => {
@@ -92,10 +93,10 @@ test("the run with many tools gives every tool of the app to its two agents, has
   assert.ok(data.task.length <= 1000);
 });
 
-test("the levels are 6, 8 and 6 runs, and the steps are 1 to 20 once each", () => {
+test("the levels are 6, 8 and 6 runs, and with the one-agent run the steps are 1 to 21 once each", () => {
   const levels = [1, 2, 3].map((l) => Object.values(WAVE1).filter(([level]) => level === l).length);
   assert.deepEqual(levels, [6, 8, 6]);
-  assert.deepEqual(Object.values(WAVE1).map(([, step]) => step).sort((a, b) => a - b), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.deepEqual([1, ...Object.values(WAVE1).map(([, step]) => step)].sort((a, b) => a - b), Array.from({ length: 21 }, (_, i) => i + 1));
 });
 
 for (const id of Object.keys(WAVE1)) {
@@ -206,4 +207,22 @@ test("the five providers are used evenly by wave 1: two patterns each, with Anth
   for (const slot of Object.values(SLOT_OF)) per[slotProvider(slot)] = (per[slotProvider(slot)] ?? 0) + 1;
   assert.deepEqual(per, { cloudflare: 2, openrouter: 2, anthropic: 2, google: 2, groq: 2 });
   assert.equal(Object.values(SLOT_OF).filter((s) => !slotIsFree(s)).length, 2, "only the Anthropic patterns are paid");
+});
+
+test("the one-agent run starts the path: one agent, no edges, the task of the two-agent run, level 1, step 1", () => {
+  const loaded = loadDefinition(read("single-one"));
+  assert.equal(loaded.ok, true, JSON.stringify(loaded));
+  const data = JSON.parse(read("single-one"));
+  assert.equal(validateDesign(data.design).ok, true);
+  assert.equal(data.design.nodes.length, 1);
+  assert.deepEqual(data.design.edges, []);
+  assert.equal(data.task, JSON.parse(read("sequential-simple")).task, "the same task as the two-agent run, so the two compare");
+  assert.equal(data.design.nodes[0].slot, JSON.parse(read("sequential-simple")).design.nodes[0].slot, "the same provider as the two-agent run");
+  assert.equal(loaded.library.level, 1);
+  assert.deepEqual(loaded.library.paths, { patterns: 1 });
+  const tags = new Set(Object.values(TAG_GROUPS).flat());
+  assert.ok(loaded.library.tags.length >= 3 && loaded.library.tags.every((t) => tags.has(t)));
+  assert.ok(loaded.library.teaches.en && loaded.library.teaches.cs && loaded.library.teaches.en !== loaded.library.teaches.cs);
+  assert.notEqual(data.about.en.title, data.about.cs.title);
+  assert.doesNotMatch(JSON.stringify(data.about), /learner/i);
 });

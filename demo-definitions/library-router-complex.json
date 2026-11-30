@@ -17,7 +17,7 @@
   "library": {
     "level": 2,
     "paths": {
-      "patterns": 10
+      "patterns": 11
     },
     "tags": [
       "tool-choice",

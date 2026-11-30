@@ -1,0 +1,25 @@
+{
+  "sets": [
+    {
+      "id": "note",
+      "article": "compare-note-three-patterns",
+      "simple": true,
+      "runs": [
+        { "id": "cmp-note-sequential", "pattern": "sequential" },
+        { "id": "cmp-note-router", "pattern": "router" },
+        { "id": "cmp-note-evaluator", "pattern": "evaluator" }
+      ]
+    },
+    {
+      "id": "trip",
+      "article": "compare-trip-four-patterns",
+      "simple": false,
+      "runs": [
+        { "id": "cmp-trip-sequential", "pattern": "sequential" },
+        { "id": "cmp-trip-supervisor", "pattern": "supervisor" },
+        { "id": "cmp-trip-planexec", "pattern": "planexec" },
+        { "id": "cmp-trip-evaluator", "pattern": "evaluator" }
+      ]
+    }
+  ]
+}

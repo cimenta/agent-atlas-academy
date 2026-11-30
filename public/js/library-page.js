@@ -21,9 +21,11 @@ import { createAboutPanel } from "./replay/about.js";
 import { MAX_COMPARE } from "./compare-model.js";
 import { clearPageActions, setPageActions } from "./shortcuts.js";
 import { groupOfTag, tagCounts, filterByTags, cloudRows, tagWeight } from "./library-tags.js";
-import { stepOf, groupPairs } from "./library-path.js";
+import { stepOf, groupPairs, simpleChoice } from "./library-path.js";
+import { isSimple, lockAttrs } from "./simple-lock.js";
 import { loadProgress, setDone, isDone, withoutDone } from "./library-progress.js";
 import { drawPath, drawFilterBar } from "./library-path-view.js";
+import { loadSets } from "./compare-sets.js";
 import { createLibraryHelp, helpWanted } from "./library-help.js";
 
 export { importFiles };
@@ -95,6 +97,7 @@ export async function removeLocalRuns(ctx, ids) {
 
 export async function renderLibraryTab(ctx, requestedId) {
   const { doc, t } = ctx;
+  const simple = isSimple(ctx.settings);
   setTitle(ctx, "");
   const pane = h(doc, "aside", { class: "library-pane", "data-ui": "library-pane", "aria-label": t("play.library") });
   const detailHost = h(doc, "div", { class: "library-detail-host", "data-ui": "library-detail-host", tabindex: "-1" });
@@ -107,6 +110,8 @@ export async function renderLibraryTab(ctx, requestedId) {
   } catch {
     gallery = [];
   }
+  // The comparison sets of the path Compare: one task, more patterns.
+  const compareSetList = await loadSets(ctx);
   const listLocal = async () => {
     try {
       return await ctx.runStore.list();
@@ -390,8 +395,8 @@ export async function renderLibraryTab(ctx, requestedId) {
       (detailHost.querySelector("button") ?? detailHost).focus();
       return true;
     },
-    toggleTags: withNoteCleared(() => showTags()),
-    importFile: () => fileInput.click(),
+    toggleTags: withNoteCleared(() => { if (!simple) showTags(); }),
+    importFile: () => { if (!simple) fileInput.click(); },
     loadLast: () => {
       const id = rememberedRun();
       if (id) doc.defaultView.location.hash = `#/play/run/${id}`;
@@ -479,7 +484,7 @@ export async function renderLibraryTab(ctx, requestedId) {
   const drawCloud = (body) => {
     const items = buildReplayList(gallery, []).gallery;
     // With the switch on, the cloud counts only the runs of the chosen goal.
-    const pool = lib.onlyGoal && lib.goal ? items.filter((item) => stepOf(item, lib.goal)) : items;
+    const pool = lib.onlyGoal && lib.goal && lib.goal !== "compare" ? items.filter((item) => stepOf(item, lib.goal)) : items;
     const all = tagCounts(pool);
     const left = filterByTags(pool, lib.tags);
     const shown = tagCounts(left);
@@ -526,6 +531,13 @@ export async function renderLibraryTab(ctx, requestedId) {
         items: buildReplayList(gallery, []).gallery,
         goal: lib.goal,
         tags: lib.tags,
+        level: lib.level,
+        onLevel: (level) => {
+          lib.level = level;
+          drawRight();
+        },
+        simple,
+        sets: compareSetList,
         done: progressNow(),
         tagLabel,
         teachesOf,
@@ -627,6 +639,8 @@ export async function renderLibraryTab(ctx, requestedId) {
     body.replaceChildren(view);
   }
 
+  // The Simple view keeps what a beginner needs (one goal, level 1, no tag cloud, no import or export); the rest is greyed.
+  if (simple) Object.assign(lib, simpleChoice(lib));
   const help = createLibraryHelp(ctx, () => gallery);
   ctx.onLeave(() => help.close());
   let focusRightTab = false;
@@ -638,12 +652,16 @@ export async function renderLibraryTab(ctx, requestedId) {
       "div",
       { class: "tabs right-tabs", role: "tablist", "aria-label": t("path.tabs"), "data-ui": "right-tabs" },
       ...RIGHT_TABS.map((name) => {
-        const button = h(doc, "button", { type: "button", class: "tab", role: "tab", "data-ui": `right-tab-${name}`, "aria-selected": String(lib.right === name), tabindex: lib.right === name ? "0" : "-1" }, t(label[name]));
-        button.addEventListener("click", () => {
-          lib.right = name;
-          focusRightTab = true;
-          drawRight();
-        });
+        // The tag cloud is a Full-view part: greyed in the Simple view, with no action of its own.
+        const locked = simple && name === "tags";
+        const button = h(doc, "button", { type: "button", role: "tab", "data-ui": `right-tab-${name}`, "aria-selected": String(lib.right === name), ...(locked ? {} : { tabindex: lib.right === name ? "0" : "-1" }), ...lockAttrs(t, locked, "tab") }, t(label[name]));
+        if (!locked) {
+          button.addEventListener("click", () => {
+            lib.right = name;
+            focusRightTab = true;
+            drawRight();
+          });
+        }
         return button;
       }),
     );
@@ -651,8 +669,9 @@ export async function renderLibraryTab(ctx, requestedId) {
     list.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      const at = RIGHT_TABS.indexOf(lib.right);
-      lib.right = RIGHT_TABS[(at + (event.key === "ArrowRight" ? 1 : RIGHT_TABS.length - 1)) % RIGHT_TABS.length];
+      const tabs = simple ? RIGHT_TABS.filter((name) => name !== "tags") : RIGHT_TABS;
+      const at = tabs.indexOf(lib.right);
+      lib.right = tabs[(at + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
       focusRightTab = true;
       drawRight();
     });
@@ -691,7 +710,7 @@ export async function renderLibraryTab(ctx, requestedId) {
     if (ctx.isStale()) return;
     const built = buildReplayList(gallery, local);
     // With the switch on the right, the library list holds only the runs of the chosen goal.
-    const ofGoal = lib.onlyGoal && lib.goal ? built.gallery.filter((item) => stepOf(item, lib.goal)) : built.gallery;
+    const ofGoal = lib.onlyGoal && lib.goal && lib.goal !== "compare" ? built.gallery.filter((item) => stepOf(item, lib.goal)) : built.gallery;
     // With "Not done only" a run marked done on the path (in any goal) is left out.
     const undone = lib.onlyUndone ? withoutDone(ofGoal, progressNow()) : ofGoal;
     const shown = filterLibrary(filterByTags(undone, lib.tags), lib.query, texts ?? {});
@@ -735,7 +754,7 @@ export async function renderLibraryTab(ctx, requestedId) {
       return button;
     };
     const bar = compareBar(active === "mine" ? built.mine.map((r) => r.id) : []);
-    const paneTabs = h(doc, "div", { class: "tabs", role: "tablist", "data-ui": "pane-tabs" }, tabButton("mine", "play.mine", built.mine.length), tabButton("library", "play.library", built.gallery.length), h(doc, "span", { class: "tab-tools" }, bar.menu), fileInput);
+    const paneTabs = h(doc, "div", { class: "tabs", role: "tablist", "data-ui": "pane-tabs" }, tabButton("mine", "play.mine", built.mine.length), tabButton("library", "play.library", built.gallery.length), h(doc, "span", lockAttrs(t, simple, "tab-tools"), bar.menu), fileInput);
     pane.replaceChildren(
       paneTabs,
       importNote,

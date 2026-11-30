@@ -17,7 +17,7 @@
   "library": {
     "level": 2,
     "paths": {
-      "patterns": 7
+      "patterns": 8
     },
     "tags": [
       "prompt-chaining",

@@ -162,3 +162,12 @@ test("a library run keeps its study time in the list, so the goal cards can add 
   assert.equal(gallery[0].studyMinutes, 12);
   assert.equal("studyMinutes" in gallery[1], false);
 });
+
+test("the full view plays the run marked homeFull, and falls back to the run marked home", () => {
+  const runs = [{ id: "a" }, { id: "b", home: true }, { id: "c", homeFull: true }];
+  assert.equal(pickHomeRun(runs).id, "b");
+  assert.equal(pickHomeRun(runs, { simple: true }).id, "b");
+  assert.equal(pickHomeRun(runs, { simple: false }).id, "c");
+  assert.equal(pickHomeRun([{ id: "a" }, { id: "b", home: true }], { simple: false }).id, "b");
+  assert.equal(pickHomeRun([], { simple: false }), undefined);
+});

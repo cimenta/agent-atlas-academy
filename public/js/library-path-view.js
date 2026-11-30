@@ -3,6 +3,8 @@
 import { h } from "./dom.js";
 import { GOALS, LEVELS, goalLevels, nextStep, stepOf, levelOf, kindOf } from "./library-path.js";
 import { formatClock } from "./library-stats.js";
+import { lockAttrs } from "./simple-lock.js";
+import { compareSteps, drawComparePath } from "./library-compare-path.js";
 
 // The two small icons of the goal card: a list (how many examples) and a cap (the study time that is left), and a tick for a finished goal.
 const CARD_ICONS = {
@@ -43,13 +45,14 @@ export function drawFilterBar({ doc, t, tags, goal, onlyGoal, tagLabel, onRemove
   only.addEventListener("change", (event) => onOnlyGoal(Boolean(event?.target?.checked ?? only.checked)));
   // The checkbox row is always there; the blue frame with the chosen tags only while a tag is chosen.
   // With no goal chosen there is nothing to limit to, so the checkbox is left out.
-  const row = goal ? h(doc, "label", { class: "only-goal", "data-ui": "only-goal-row" }, only, t("path.onlyGoal", { goal: t(`path.goal.${goal}`) })) : "";
+  const row = goal && goal !== "compare" ? h(doc, "label", { class: "only-goal", "data-ui": "only-goal-row" }, only, t("path.onlyGoal", { goal: t(`path.goal.${goal}`) })) : "";
   const frame = tags.length > 0 ? h(doc, "div", { class: "fbar", "data-ui": "filter-chips" }, h(doc, "span", {}, t("path.filterTags")), ...chips, clear) : "";
   return h(doc, "div", { class: "fbox", "data-ui": "filter-bar" }, ...(row ? [row] : []), ...(frame ? [frame] : []));
 }
 
 // items: the runs of the library (index entries). done: Set of "<goal>:<runId>". teachesOf(item): the one line of what the run teaches.
-export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf, filterBar, onGoal, onToggleDone, onOpen }) {
+// level: the tab of the levels that is chosen (onLevel is called with another one). simple: the Simple view greys the harder levels and the goals other than the patterns.
+export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf, filterBar, onGoal, onToggleDone, onOpen, level = 1, onLevel = () => {}, simple = false, sets = [] }) {
   const levels = goalLevels(items, goal, tags);
   const all = goalLevels(items, goal);
   const total = LEVELS.reduce((n, l) => n + all[l].length, 0);
@@ -61,7 +64,14 @@ export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf,
     doc,
     "div",
     { class: "path-goals", role: "group", "aria-label": t("path.title") },
-    ...GOALS.map((g) => {
+    ...[...GOALS, "compare"].map((g) => {
+      if (g === "compare") {
+        // Its steps are comparison sets and an article, not runs: the card shows how many steps there are.
+        const n = compareSteps(sets).length;
+        const card = h(doc, "button", { type: "button", class: "path-goal", "data-ui": "path-goal", "data-goal": g, "aria-pressed": String(g === goal) }, h(doc, "b", {}, t("path.goal.compare")), h(doc, "span", {}, t("path.goalSub.compare")), h(doc, "div", { class: "pmeta" }, h(doc, "span", { class: "pchip" }, t("path.compare.count", { n }))));
+        card.addEventListener("click", () => onGoal(g));
+        return card;
+      }
       const count = totalIn(g);
       const doneCount = doneIn(g);
       const finished = count > 0 && doneCount >= count;
@@ -72,21 +82,24 @@ export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf,
         chip("count", finished ? t("path.card.allDone") : doneCount > 0 ? t("path.card.someDone", { done: doneCount, total: count }) : String(count), { "data-hover-title": t("path.card.countTitle"), "data-hover-text": doneCount > 0 ? t("path.card.countSome", { done: doneCount, total: count }) : t("path.card.countNone", { total: count }), "data-hover-hint": t("path.card.countHint") }, finished ? " done" : ""),
         ...(!finished && left > 0 ? [chip("time", formatClock(left), { "data-hover-title": t("path.card.timeTitle"), "data-hover-badge": formatClock(left), "data-hover-text": t("path.card.timeText"), "data-hover-hint": t("path.card.timeHint") })] : []),
       ) : "";
+      const locked = simple && g !== "patterns";
       const button = h(
         doc,
         "button",
-        { type: "button", class: "path-goal", "data-ui": "path-goal", "data-goal": g, "aria-pressed": String(g === goal) },
+        { type: "button", "data-ui": "path-goal", "data-goal": g, "aria-pressed": String(g === goal), ...lockAttrs(t, locked, "path-goal") },
         h(doc, "b", {}, t(`path.goal.${g}`)),
         h(doc, "span", {}, t(`path.goalSub.${g}`)),
         meta,
         h(doc, "div", { class: "pbar" }, h(doc, "i", { style: `width:${count > 0 ? Math.round((doneIn(g) / count) * 100) : 0}%` })),
       );
-      button.addEventListener("click", () => onGoal(g));
+      if (!locked) button.addEventListener("click", () => onGoal(g));
       return button;
     }),
   );
 
   const legend = h(doc, "div", { class: "legend", "data-ui": "path-legend", "aria-label": t("path.legend") }, ...LEVELS.map((l) => h(doc, "span", {}, levelDots(doc, t, l), t(`path.level.${l}`))), h(doc, "span", {}, stepIcon(doc, t, 1, false, goal), t("path.step", { n: "" }).trim()));
+
+  if (goal === "compare") return h(doc, "div", { class: "path", "data-ui": "path" }, goals, drawComparePath({ doc, t, sets, simple }));
 
   const anyDone = done.size > 0;
   const next = nextStep(items, goal, done, tags);
@@ -104,10 +117,26 @@ export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf,
   } else if (total === 0) parts.push(h(doc, "p", { class: "notice", "data-ui": "path-empty" }, t("path.empty")));
   else if (shown === 0) parts.push(h(doc, "p", { class: "notice", "data-ui": "path-empty" }, t("path.emptyFilter")));
 
-  for (const level of LEVELS) {
-    const list = levels[level];
-    if (list.length === 0) continue;
-    parts.push(h(doc, "div", { class: "path-level", "data-ui": "path-level" }, levelDots(doc, t, level), h(doc, "h3", {}, t(`path.level.${level}`)), h(doc, "small", {}, t("path.progress", { done: list.filter((r) => done.has(`${goal}:${r.id}`)).length, total: list.length }))));
+  // The levels are tabs; only the steps of the chosen level are listed. A level with no runs is not offered, and the Simple view stays on level 1.
+  const withRuns = LEVELS.filter((l) => levels[l].length > 0);
+  const shownLevel = simple ? 1 : withRuns.includes(level) ? level : withRuns[0] ?? level;
+  if (withRuns.length > 0) {
+    parts.push(
+      h(
+        doc,
+        "div",
+        { class: "tabs path-level-tabs", role: "tablist", "aria-label": t("path.levels"), "data-ui": "path-level-tabs" },
+        ...withRuns.map((l) => {
+          const locked = simple && l !== 1;
+          const tab = h(doc, "button", { type: "button", role: "tab", "aria-selected": String(l === shownLevel), "data-ui": "path-level-tab", "data-level": l, ...lockAttrs(t, locked, "tab") }, t(`path.level.${l}`), h(doc, "small", {}, t("path.progress", { done: levels[l].filter((r) => done.has(`${goal}:${r.id}`)).length, total: levels[l].length })));
+          if (!locked) tab.addEventListener("click", () => onLevel(l));
+          return tab;
+        }),
+      ),
+    );
+  }
+  const list = levels[shownLevel];
+  if (list.length > 0) {
     parts.push(
       h(
         doc,

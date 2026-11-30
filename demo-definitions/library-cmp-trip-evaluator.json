@@ -1,0 +1,56 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.",
+  "about": {
+    "en": {
+      "title": "Compare trip: a writer and an evaluator",
+      "author": "Agent Atlas Academy",
+      "description": "A writer drafts the whole plan and an evaluator checks it against the criteria; the writer rewrites it when it fails.\n\n**What it teaches**\n\nThe cleanest result at the highest cost: checking pays when the parts must agree.\n\n**What to watch**\n\nWhat the evaluator found wrong and what changed in the rewrite.\n\nRead more: [the article](#/learn/evaluator-loop)"
+    },
+    "cs": {
+      "title": "Porovnání výletu: pisatel a evaluator",
+      "author": "Agent Atlas Academy",
+      "description": "Pisatel napíše celý plán a evaluator ho zkontroluje podle kritérií; když neprojde, pisatel ho přepíše.\n\n**Čemu se naučíte**\n\nNejčistší výsledek za nejvyšší cenu: kontrola se vyplatí, když části musí souhlasit.\n\n**Na co se dívat**\n\nCo evaluator označil za špatné a co se v přepisu změnilo.\n\nVíce si přečtěte: [článek](#/learn/evaluator-loop)"
+    }
+  },
+  "library": {
+    "level": 2,
+    "tags": [
+      "planning",
+      "risk-analysis",
+      "decision-making"
+    ],
+    "teaches": {
+      "en": "The cleanest result at the highest cost: checking pays when the parts must agree.",
+      "cs": "Nejčistší výsledek za nejvyšší cenu: kontrola se vyplatí, když části musí souhlasit."
+    }
+  },
+  "design": {
+    "pattern": "evaluator",
+    "nodes": [
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "evaluator",
+        "agent": "evaluator",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "writer",
+        "to": "evaluator"
+      }
+    ],
+    "rounds": 2,
+    "criteria": "The plan has a budget with numbers, a timetable with times, and a risk list with one action for each risk. The budget agrees with the timetable."
+  }
+}

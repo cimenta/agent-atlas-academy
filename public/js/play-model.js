@@ -10,9 +10,11 @@ import { nodeIdOf } from "./engine/spawn.js";
 import { designWithCreated } from "./engine/created.js";
 
 // The library run the home page plays: the one marked "home": true in runs/index.json, else the first.
-export function pickHomeRun(runs) {
+// The run the home page plays: the one marked home; the Full view prefers the one marked homeFull (a more complex scenario).
+export function pickHomeRun(runs, { simple = true } = {}) {
   const list = Array.isArray(runs) ? runs : [];
-  return list.find((r) => r?.home === true) ?? list[0];
+  const full = simple ? undefined : list.find((r) => r?.homeFull === true);
+  return full ?? list.find((r) => r?.home === true) ?? list[0];
 }
 
 export function buildReplayList(gallery, local) {

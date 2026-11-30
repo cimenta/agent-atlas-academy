@@ -8,7 +8,7 @@ const en = JSON.parse(read("../public/locales/en.json"));
 const cs = JSON.parse(read("../public/locales/cs.json"));
 
 test("Play has four tabs in this order: Library, Re-play, Create, Result", () => {
-  assert.deepEqual(PLAY_TABS.map((t) => t.view), ["library", "replay", "create", "result"]);
+  assert.deepEqual(PLAY_TABS.map((t) => t.view), ["library", "replay", "create", "result", "compare"]);
   for (const tab of PLAY_TABS) assert.equal(typeof en[tab.key], "string", tab.key);
 });
 

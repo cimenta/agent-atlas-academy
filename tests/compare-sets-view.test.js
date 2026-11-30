@@ -1,0 +1,91 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { drawSets } from "../public/js/compare-sets-view.js";
+
+class El {
+  constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.listeners = {}; }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  find(pred, out = []) { for (const c of this.children) if (c instanceof El) { if (pred(c)) out.push(c); c.find(pred, out); } return out; }
+  get text() { return this.children.map((c) => c.text).join(" "); }
+}
+const doc = { createElement: (tag) => new El(tag), createTextNode: (text) => ({ text }) };
+const t = (k, p) => (p ? `${k}|${Object.values(p).join(",")}` : k);
+const sets = [
+  { id: "note", article: "compare-note-three-patterns", simple: true, runs: [{ id: "a", pattern: "sequential" }, { id: "b", pattern: "router" }] },
+  { id: "trip", article: "compare-trip-four-patterns", simple: false, runs: [{ id: "c", pattern: "supervisor" }] },
+];
+const rec = (id, pattern, over = {}) => ({ id, pattern, recorded: true, agents: 3, calls: 4, tokens: 1200, timeMs: 9000, cost: 0.004, free: false, ...over });
+const missing = (id, pattern) => ({ id, pattern, recorded: false, agents: null, calls: null, tokens: null, timeMs: null, cost: null, free: false });
+const ui = (root, name) => root.find((e) => e.attrs["data-ui"] === name);
+const draw = (over = {}) => drawSets({ doc, t, sets, current: sets[0], rows: [rec("a", "sequential"), rec("b", "router")], missing: [], simple: false, onSet() {}, ...over });
+const lock = (e) => "data-lock" in e.attrs;
+
+test("a pill for each set; none locked in Full", () => {
+  const pills = ui(draw(), "set-pill");
+  assert.deepEqual(pills.map((p) => p.attrs["data-set"]), ["note", "trip"]);
+  assert.ok(pills.every((p) => !lock(p)));
+});
+
+test("a pill calls onSet; in Simple the Full set is locked and has no listener", () => {
+  const seen = [];
+  const full = ui(draw({ onSet: (id) => seen.push(id) }), "set-pill");
+  full[1].listeners.click[0]({});
+  assert.deepEqual(seen, ["trip"]);
+  const simple = ui(draw({ simple: true }), "set-pill");
+  assert.equal(lock(simple[1]), true);
+  assert.equal(simple[1].listeners.click, undefined);
+  assert.equal(lock(simple[0]), false);
+});
+
+test("the table has a row for each run, and the Tokens and Cost cells are locked in Simple only", () => {
+  const rows = ui(draw({ simple: true }), "set-row");
+  assert.equal(rows.length, 2);
+  for (const row of rows) {
+    const cells = row.find((e) => e.tag === "td");
+    assert.deepEqual(cells.map(lock), [false, false, false, true, false, true]);
+  }
+  assert.equal(draw().find(lock).length, 0);
+});
+
+test("runs that are not recorded show the note and a row without numbers", () => {
+  const root = draw({ rows: [missing("a", "sequential"), missing("b", "router")], missing: ["a", "b"] });
+  assert.match(ui(root, "set-missing")[0].text, /compare\.notRecorded/);
+  for (const row of ui(root, "set-row")) assert.match(row.text, /compare\.notRecordedRow/);
+});
+
+test("with one run recorded only that row has numbers", () => {
+  const root = draw({ rows: [rec("a", "sequential"), missing("b", "router")], missing: ["b"] });
+  const [first, second] = ui(root, "set-row");
+  assert.match(first.text, /1,?200|1200/);
+  assert.doesNotMatch(second.text, /1,?200|1200/);
+  assert.match(second.text, /compare\.notRecordedRow/);
+});
+
+test("an unknown cost or time shows a dash", () => {
+  const root = draw({ rows: [rec("a", "sequential", { cost: null, timeMs: null }), rec("b", "router")] });
+  assert.match(ui(root, "set-row")[0].text, /—/);
+});
+
+test("a pick button shows the answer for its pattern", () => {
+  const root = draw();
+  const buttons = ui(root, "set-pick");
+  assert.deepEqual(buttons.map((b) => b.attrs["data-pattern"]), ["sequential", "router"]);
+  buttons[1].listeners.click[0]({});
+  assert.match(ui(root, "set-pick-out")[0].text, /compare\.set\.note\.pick\.router/);
+});
+
+test("the article link and the line about own runs", () => {
+  assert.equal(ui(draw(), "set-article")[0].attrs.href, "#/learn/compare-note-three-patterns");
+  const own = ui(draw(), "set-own")[0];
+  assert.equal(own.find((e) => e.attrs.href === "#/play").length, 1);
+  const lockedOwn = ui(draw({ simple: true }), "set-own")[0];
+  assert.equal(lock(lockedOwn), true);
+  assert.equal(lockedOwn.find((e) => e.tag === "a").length, 0);
+});
+
+test("the question shows when a run is recorded", () => {
+  assert.equal(ui(draw(), "set-question").length, 1);
+});

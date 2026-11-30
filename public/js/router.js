@@ -13,6 +13,9 @@ export function parseRoute(hash) {
   // Comparing runs: #/play/compare?runs=<id>,<id>,... (two to four runs, the first is the base)
   const compare = /^#\/play\/compare(?:\?(.*))?$/.exec(hash);
   if (compare) return { name: "play", params: { view: "compare", ids: compareIds(compare[1]) } };
+  // The Compare tab on one set: #/play/compare/<set id>
+  const compareSet = /^#\/play\/compare\/([^/?]+)$/.exec(hash);
+  if (compareSet) return { name: "play", params: { view: "compare", ids: [], ...(SLUG.test(compareSet[1]) ? { set: compareSet[1] } : {}) } };
   const match = /^#\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?$/.exec(hash);
   if (!match) return NOT_FOUND;
   const [, first, second, third] = match;
@@ -28,6 +31,8 @@ export function parseRoute(hash) {
     return NOT_FOUND;
   }
   if (first === "learn" && second === "lab") return { name: "lab", params: {} };
+  // The pattern guide of Learn (the filter Which pattern?): #/learn/which-pattern
+  if (first === "learn" && second === "which-pattern") return { name: "learn", params: { section: "pattern" } };
   if (first === "help" && SLUG.test(second)) return { name: "help", params: { topic: second } };
   if (first === "learn" && SLUG.test(second)) return { name: "article", params: { slug: second } };
   if (first === "page" && LEGAL_PAGES.has(second)) return { name: "page", params: { name: second } };

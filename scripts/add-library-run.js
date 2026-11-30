@@ -100,6 +100,7 @@ export function addRun({ run, options, readIndex, writeFile }) {
     language: run.language,
     timeScale: Number.isFinite(timeScale) && timeScale > 0 ? timeScale : DEFAULT_TIME_SCALE,
     ...(home ?? old?.home ? { home: true } : {}),
+    ...(old?.homeFull ? { homeFull: true } : {}),
     provider: run.recordedWith.provider,
     outcome: run.outcome ?? run.events?.findLast?.((e) => e.type === "done")?.outcome ?? "finished",
     ...(Array.isArray(old?.detail) ? { detail: old.detail } : {}),

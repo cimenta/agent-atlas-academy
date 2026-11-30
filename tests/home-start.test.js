@@ -67,3 +67,54 @@ test("the button and the link call onStart", () => {
   ui(root, "start-more")[0].listeners.click[0]({ preventDefault() {} });
   assert.equal(calls, 2);
 });
+
+const teaches = (item) => (item.id === "b" ? "Look at the second one" : item.id === "a" ? "Look at the first one" : "");
+
+test("simple: nothing done says the first path has the runs, with what to watch first", () => {
+  const root = card({ simple: true, teachesOf: teaches });
+  assert.match(root.text, /home\.start\.simpleEmpty/);
+  assert.equal(ui(root, "start-watch").length, 1);
+  assert.match(ui(root, "start-watch")[0].text, /home\.start\.watch/);
+  assert.match(ui(root, "start-watch")[0].text, /Look at the first one/);
+});
+
+test("simple: one done shows how many are done, the next title and what to watch in it", () => {
+  const root = card({ simple: true, done: new Set(["patterns:a"]), teachesOf: teaches });
+  assert.match(root.text, /home\.start\.simpleNext/);
+  assert.match(root.text, /Beta/);
+  assert.match(ui(root, "start-watch")[0].text, /Look at the second one/);
+});
+
+test("simple: all done says so, and there is no line about what to watch", () => {
+  const root = card({ simple: true, done: new Set(["patterns:a", "patterns:b"]), teachesOf: teaches });
+  assert.match(root.text, /home\.start\.simpleDone/);
+  assert.equal(ui(root, "start-watch").length, 0);
+});
+
+test("simple: a run without a teaches line has no what-to-watch element", () => {
+  const root = card({ simple: true, items: [{ id: "z", title: "Zed", level: 1, paths: { patterns: 1 } }], teachesOf: teaches });
+  assert.equal(ui(root, "start-watch").length, 0);
+});
+
+test("simple: the More goals link is locked and does not start the path", () => {
+  let calls = 0;
+  const root = card({ simple: true, t: (k) => k, onStart: () => { calls += 1; } });
+  const more = ui(root, "start-more")[0];
+  assert.equal("data-lock" in more.attrs, true);
+  assert.match(more.attrs.class, /lock/);
+  assert.equal((more.listeners.click ?? []).length, 0);
+  assert.equal(calls, 0);
+});
+
+test("full: the More goals link is not locked", () => {
+  const more = ui(card(), "start-more")[0];
+  assert.equal("data-lock" in more.attrs, false);
+});
+
+test("simple: the first path is the beginner level only, so it is done when level 1 is done and harder runs do not count", () => {
+  const withHarder = [...items, { id: "c", title: "Gamma", level: 2, paths: { patterns: 3 } }];
+  const done = new Set(["patterns:a", "patterns:b"]);
+  assert.match(card({ simple: true, items: withHarder, done }).text, /home\.start\.simpleDone/);
+  assert.match(card({ simple: true, items: withHarder }).text, /home\.start\.simpleEmpty\|2/);
+  assert.match(card({ items: withHarder, done }).text, /Gamma/);
+});

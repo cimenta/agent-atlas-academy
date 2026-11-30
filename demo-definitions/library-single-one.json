@@ -1,0 +1,45 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Explain in three sentences, for a ten-year-old, why the sky is blue.",
+  "about": {
+    "en": {
+      "title": "One agent: the simplest team there is",
+      "author": "Agent Atlas Academy",
+      "description": "A single agent gets the task and answers it with one call to the model.\n\n**What it teaches**\n\nWhat an agent is, before any pattern: one worker, one task, one answer.\n\n**What to watch**\n\nThe one call, how many tokens it used, and how the answer compares with the two-agent run on the same task.\n\nRead more: [Sequential chain](#/learn/sequential-chain)"
+    },
+    "cs": {
+      "title": "Jeden agent: nejjednodušší tým",
+      "author": "Agent Atlas Academy",
+      "description": "Jediný agent dostane úkol a odpoví na něj jedním voláním modelu.\n\n**Čemu se naučíte**\n\nCo je agent, ještě před jakýmkoli vzorem: jeden pracovník, jeden úkol, jedna odpověď.\n\n**Na co se dívat**\n\nNa to jedno volání, kolik použilo tokenů a jak se odpověď liší od běhu se dvěma agenty na stejném úkolu.\n\nVíce si přečtěte: [Sekvenční řetěz](#/learn/sequential-chain)"
+    }
+  },
+  "library": {
+    "level": 1,
+    "paths": {
+      "patterns": 1
+    },
+    "tags": [
+      "basics",
+      "explaining",
+      "cost"
+    ],
+    "teaches": {
+      "en": "What an agent is, before any pattern: one worker, one task, one answer.",
+      "cs": "Co je agent, ještě před jakýmkoli vzorem: jeden pracovník, jeden úkol, jedna odpověď."
+    }
+  },
+  "design": {
+    "pattern": "sequential",
+    "nodes": [
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "slot": "cloudflare-free",
+        "search": false
+      }
+    ],
+    "edges": []
+  }
+}

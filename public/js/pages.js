@@ -10,6 +10,9 @@ import { createMiniReplay } from "./mini-replay.js";
 import { LEVELS, goalLevels, nextStep } from "./library-path.js";
 import { loadProgress } from "./library-progress.js";
 import { statsTable } from "./library-stats.js";
+import { isSimple, lockAttrs } from "./simple-lock.js";
+import { drawGuide } from "./pattern-guide-view.js";
+import { GUIDE_PATTERNS } from "./pattern-guide.js";
 
 const RUN_ID = /^[a-z0-9-]+$/;
 const LOOP_WAIT_MS = 4000;
@@ -51,18 +54,26 @@ export function renderNotFound(ctx) {
 
 // The card of the home page that sends a student to the recommended path: Start, Continue with the next step, or a word that the goal is done.
 // Null when the library has no run on the goal Patterns of teamwork. done: Set of "<goal>:<runId>".
-export function startCard({ doc, t, items, done, onStart }) {
+// simple: the text of the Simple view (the first path, how many are done, and a line about what to watch in the next run, from teachesOf).
+export function startCard({ doc, t, items, done, onStart, simple = false, teachesOf = () => "" }) {
   const steps = goalLevels(items, "patterns");
-  const all = LEVELS.flatMap((level) => steps[level]);
+  // The Simple view offers the beginner level only, so its first path is level 1.
+  const all = (simple ? [1] : LEVELS).flatMap((level) => steps[level]);
   if (all.length === 0) return null;
   const finished = all.filter((item) => done.has(`patterns:${item.id}`)).length;
-  const next = nextStep(items, "patterns", done);
-  const text = !next ? t("home.start.done") : finished === 0 ? t("home.start.empty") : t("home.start.next", { done: finished, total: all.length, title: next.title });
+  const next = simple ? all.find((item) => !done.has(`patterns:${item.id}`)) ?? null : nextStep(items, "patterns", done);
+  const total = all.length;
+  const text = simple
+    ? !next ? t("home.start.simpleDone") : finished === 0 ? t("home.start.simpleEmpty", { total }) : t("home.start.simpleNext", { done: finished, total, title: next.title })
+    : !next ? t("home.start.done") : finished === 0 ? t("home.start.empty") : t("home.start.next", { done: finished, total, title: next.title });
+  const watchText = simple && next ? teachesOf(next) : "";
+  const watch = watchText ? h(doc, "span", { class: "start-watch", "data-ui": "start-watch" }, t("home.start.watch", { text: watchText })) : null;
   const go = h(doc, "span", { class: "start-go", "data-ui": "start-go" }, t(finished > 0 && next ? "home.start.continue" : "home.start.button"));
-  const more = h(doc, "a", { href: "#/play", "data-ui": "start-more" }, t("home.start.more"));
-  const root = h(doc, "section", { class: "home-start", "data-ui": "home-start", role: "button", tabindex: "0", "aria-label": `${t("home.start.title")}: ${text}` }, h(doc, "div", { class: "home-start-text" }, h(doc, "b", {}, t("home.start.title")), h(doc, "span", {}, text)), h(doc, "div", { class: "home-start-actions" }, go, more));
+  // In the Simple view the other goals are a Full-view part: greyed and explained on hover, with no action of its own.
+  const more = h(doc, "a", { href: "#/play", "data-ui": "start-more", ...lockAttrs(t, simple) }, t("home.start.more"));
+  const root = h(doc, "section", { class: "home-start", "data-ui": "home-start", role: "button", tabindex: "0", "aria-label": `${t("home.start.title")}: ${text}` }, h(doc, "div", { class: "home-start-text" }, h(doc, "b", {}, t("home.start.title")), h(doc, "span", {}, text), ...(watch ? [watch] : [])), h(doc, "div", { class: "home-start-actions" }, go, more));
   // The whole card is one big button; the inner controls stop the click so onStart runs once.
-  for (const control of [go, more]) {
+  for (const control of simple ? [go] : [go, more]) {
     control.addEventListener("click", (event) => {
       event?.preventDefault?.();
       event?.stopPropagation?.();
@@ -83,6 +94,30 @@ export async function renderLanding(ctx) {
   const { doc, t } = ctx;
   setTitle(ctx, "");
   const host = h(doc, "div", { class: "replay-host", "data-ui": "home-player" });
+  const simple = isSimple(ctx.settings);
+  const go = (hash) => {
+    doc.defaultView.location.hash = hash;
+  };
+  // The recommended path of the Library, on its first goal.
+  const openPath = async () => {
+    const { lib } = await import("./play-shared.js");
+    lib.goal = "patterns";
+    lib.right = "path";
+    go("#/play");
+  };
+  // Simple view: the three boxes are buttons in the order a beginner needs them (Start here is the main one). Full view: as before.
+  const simpleBoxes = [
+    ["start", "about-watch about-main", openPath],
+    ["pattern", "about-compare", () => go("#/learn/which-pattern")],
+    ["try", "about-try", () => go("#/play/create")],
+  ].map(([key, cls, action]) => {
+    const box = h(doc, "button", { type: "button", class: `about-box ${cls}`, "data-ui": `home-box-${key}` }, h(doc, "b", {}, t(`home.box.${key}.title`)), h(doc, "span", { class: "about-text" }, t(`home.box.${key}.text`)));
+    box.addEventListener("click", () => action());
+    return box;
+  });
+  const fullBoxes = [["watch", "▶"], ["compare", "⇄"], ["try", "⚗"]].map(([key, icon]) =>
+    h(doc, "div", { class: `about-box about-${key}` }, h(doc, "span", { class: "about-icon", "aria-hidden": "true" }, icon), h(doc, "b", {}, t(`landing.${key}.title`)), h(doc, "span", { class: "about-text" }, t(`landing.${key}.text`))),
+  );
   const about = h(
     doc,
     "section",
@@ -91,9 +126,7 @@ export async function renderLanding(ctx) {
       doc,
       "div",
       { class: "about-cols", "data-ui": "home-about-boxes" },
-      ...[["watch", "▶"], ["compare", "⇄"], ["try", "⚗"]].map(([key, icon]) =>
-        h(doc, "div", { class: `about-box about-${key}` }, h(doc, "span", { class: "about-icon", "aria-hidden": "true" }, icon), h(doc, "b", {}, t(`landing.${key}.title`)), h(doc, "span", { class: "about-text" }, t(`landing.${key}.text`))),
-      ),
+      ...(simple ? simpleBoxes : fullBoxes),
     ),
   );
   // On a phone a small decorative replay sits above the headline (hidden on wide screens).
@@ -114,20 +147,17 @@ export async function renderLanding(ctx) {
       t,
       items: index.runs,
       done,
-      onStart: async () => {
-        const { lib } = await import("./play-shared.js");
-        lib.goal = "patterns";
-        lib.right = "path";
-        doc.defaultView.location.hash = "#/play";
-      },
+      onStart: openPath,
+      simple,
+      teachesOf: (item) => item?.teaches?.[ctx.lang] ?? item?.teaches?.en ?? "",
     });
     if (start && !ctx.isStale()) startHost.replaceChildren(start);
-    const first = pickHomeRun(index.runs);
+    const first = pickHomeRun(index.runs, { simple });
     if (!first || !RUN_ID.test(first.id)) throw new Error("no run");
     const run = await getJson(ctx, `/runs/${first.id}.json`);
     const explanations = await loadExplanations(ctx, first.id);
     if (ctx.isStale()) return;
-    const handle = mountReplay(host, { run, explanations, t, doc, autoStart: ctx.autoStart, timeScale: first.timeScale, layout: ctx.settings?.get().playerLayout, providerColors: ctx.settings?.get().providerColors, simple: ctx.settings?.get().viewMode === "simple", onFullView: () => ctx.setViewMode?.("full") });
+    const handle = mountReplay(host, { run, explanations, t, doc, autoStart: ctx.autoStart, timeScale: first.timeScale, layout: ctx.settings?.get().playerLayout, providerColors: ctx.settings?.get().providerColors, simple, onFullView: () => ctx.setViewMode?.("full") });
     ctx.onLeave(handle.destroy);
     // The demo plays again by itself, a few seconds after it has finished.
     // Any click in the player (pause, restart, step, a box) means the visitor takes over: no more repeats.
@@ -169,7 +199,11 @@ export async function renderLearn(ctx) {
     return;
   }
   const sections = SECTION_ORDER.filter((section) => items.some((item) => item.section === section));
-  const state = { query: "", section: "all" };
+  const simple = isSimple(ctx.settings);
+  // Which pattern? opens from its own address, and is where the Simple view starts; the other sections beyond the basics are greyed in Simple.
+  const state = { query: "", section: ctx.section === "pattern" || simple ? "pattern" : "all", problem: "all" };
+  const OPEN_IN_SIMPLE = ["basics", "orchestration"];
+  let guideRuns = null;
   let texts = null;
   let loading = false;
 
@@ -205,23 +239,44 @@ export async function renderLearn(ctx) {
     if (!ctx.isStale() && state.query.trim()) draw();
   }
 
+  // The example runs of the guide come from the library index, loaded once; the guide is drawn again when they are there.
+  async function loadGuideRuns() {
+    if (guideRuns) return;
+    guideRuns = [];
+    try {
+      guideRuns = (await getJson(ctx, "/runs/index.json")).runs ?? [];
+    } catch {
+      return; // the guide then shows its examples as not recorded
+    }
+    if (!ctx.isStale() && !state.query.trim() && state.section === "pattern") draw();
+  }
+
   function draw() {
     const query = state.query.trim();
     side.replaceChildren(
-      ...["all", ...sections].map((section) => {
-        const count = section === "all" ? items.length : items.filter((item) => item.section === section).length;
-        const label = section === "all" ? t("learn.all") : t(`learn.section.${section}`);
+      ...["all", "pattern", ...sections].map((section) => {
+        const count = section === "all" ? items.length : section === "pattern" ? GUIDE_PATTERNS.length : items.filter((item) => item.section === section).length;
+        const label = section === "all" ? t("learn.all") : section === "pattern" ? t("guide.filter") : t(`learn.section.${section}`);
         const on = !query && state.section === section;
-        const button = h(doc, "button", { type: "button", class: `learn-section${on ? " on" : ""}`, "data-section": section, "aria-pressed": String(on) }, label, h(doc, "span", { class: "count" }, String(count)));
-        button.addEventListener("click", () => {
-          state.section = section;
-          search.value = "";
-          state.query = "";
-          draw();
-        });
+        const locked = simple && section !== "all" && section !== "pattern" && !OPEN_IN_SIMPLE.includes(section);
+        const base = `learn-section${section === "pattern" ? " special" : ""}${on ? " on" : ""}`;
+        const button = h(doc, "button", { type: "button", ...lockAttrs(t, locked, base), "data-section": section, "aria-pressed": String(on) }, label, h(doc, "span", { class: "count" }, String(count)));
+        if (!locked) {
+          button.addEventListener("click", () => {
+            state.section = section;
+            search.value = "";
+            state.query = "";
+            draw();
+          });
+        }
         return button;
       }),
     );
+    if (!query && state.section === "pattern") {
+      main.replaceChildren(drawGuide({ doc, t, runs: guideRuns ?? [], simple, problem: state.problem, onProblem: (problem) => { state.problem = problem; draw(); } }));
+      loadGuideRuns();
+      return;
+    }
     let list;
     let note = "";
     if (query) {

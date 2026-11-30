@@ -1,0 +1,87 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.",
+  "about": {
+    "en": {
+      "title": "Compare trip: a supervisor and four workers",
+      "author": "Agent Atlas Academy",
+      "description": "A supervisor decides which worker goes next and reads every result before choosing the following step.\n\n**What it teaches**\n\nWhy a supervisor makes the parts fit, and why it makes the most calls.\n\n**What to watch**\n\nHow often the supervisor was called.\n\nRead more: [the article](#/learn/supervisor-and-workers)"
+    },
+    "cs": {
+      "title": "Porovnání výletu: supervisor a čtyři workeři",
+      "author": "Agent Atlas Academy",
+      "description": "Supervisor rozhoduje, který worker půjde dál, a čte každý výsledek, než vybere další krok.\n\n**Čemu se naučíte**\n\nProč supervisor sladí části a proč dělá nejvíc volání.\n\n**Na co se dívat**\n\nKolikrát byl supervisor volán.\n\nVíce si přečtěte: [článek](#/learn/supervisor-and-workers)"
+    }
+  },
+  "library": {
+    "level": 2,
+    "tags": [
+      "planning",
+      "supervisor",
+      "risk-analysis"
+    ],
+    "teaches": {
+      "en": "Why a supervisor makes the parts fit, and why it makes the most calls.",
+      "cs": "Proč supervisor sladí části a proč dělá nejvíc volání."
+    }
+  },
+  "design": {
+    "pattern": "supervisor",
+    "nodes": [
+      {
+        "id": "supervisor",
+        "agent": "supervisor",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "planner",
+        "agent": "planner",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "researcher",
+        "agent": "researcher",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "critic",
+        "agent": "critic",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "supervisor",
+        "to": "planner"
+      },
+      {
+        "from": "supervisor",
+        "to": "researcher"
+      },
+      {
+        "from": "supervisor",
+        "to": "writer"
+      },
+      {
+        "from": "supervisor",
+        "to": "critic"
+      }
+    ]
+  }
+}

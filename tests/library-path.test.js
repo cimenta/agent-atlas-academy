@@ -107,3 +107,16 @@ test("three runs that name each other in with are one trio, a run that is filter
   assert.deepEqual(groupPairs([a, b, c]).map((e) => e.trio?.length), [3]);
   assert.deepEqual(groupTrios([a, b, { id: "c", kind: "trio", with: ["a", "z"] }]).map((e) => e.trio), [undefined, undefined, undefined], "a run that does not name the others back breaks the trio");
 });
+
+import { simpleChoice } from "../public/js/library-path.js";
+
+test("the Simple view keeps the goal Patterns of teamwork (or none), level 1 and no tag cloud", () => {
+  assert.deepEqual(simpleChoice({ goal: "save", level: 3, right: "tags", tags: ["x"] }), { goal: "patterns", level: 1, right: "path", tags: [] });
+  assert.deepEqual(simpleChoice({ goal: "", level: 2, right: "detail", tags: [] }), { goal: "", level: 1, right: "detail", tags: [] });
+  assert.deepEqual(simpleChoice({ goal: "patterns", level: 1, right: "path" }), { goal: "patterns", level: 1, right: "path", tags: [] });
+});
+
+test("the Simple view also allows the goal Compare", () => {
+  assert.equal(simpleChoice({ goal: "compare", level: 2, right: "path", tags: [] }).goal, "compare");
+  assert.equal(simpleChoice({ goal: "wrong", level: 2, right: "path", tags: [] }).goal, "patterns");
+});

@@ -251,7 +251,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     } catch {
       cost = null;
     }
-    outcomeBar = outcomeNotice({ doc, t, outcome: doneEvent.outcome, events, cost });
+    outcomeBar = outcomeNotice({ doc, t, outcome: doneEvent.outcome, events, cost, simple });
   }
 
   // The word before the title ("Replay:") is its own span, so it can blink blue while the run plays.

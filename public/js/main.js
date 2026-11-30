@@ -34,6 +34,7 @@ import {
 } from "./pages.js";
 import { renderHelp } from "./help-page.js";
 import { installHover } from "./hover.js";
+import { installLockGuard } from "./simple-lock.js";
 import { playbackPolicy, setPlaybackPolicy } from "./replay/player.js";
 
 const doc = document;
@@ -94,6 +95,9 @@ const taglineKey = Math.random() < 0.5 ? "site.tagline" : "site.tagline.2";
 // Opening the site with ?ui in the address shows the data-ui name of every labelled element.
 if (new URLSearchParams(globalThis.location?.search ?? "").has("ui")) doc.body.setAttribute("data-show-ui", "");
 
+// A part that only the Full view offers is greyed in the Simple view; this guard stops clicks and Enter or Space on it.
+installLockGuard(doc);
+
 let lang = resolveLocale({
   requested: new URLSearchParams(globalThis.location?.search ?? "").get("lang"),
   stored: store.get(),
@@ -122,6 +126,7 @@ function menuRouteFor(route) {
 
 function renderChrome(route) {
   const active = menuRouteFor(route);
+  doc.body.setAttribute("data-view", settings.get().viewMode === "full" ? "full" : "simple");
   menu.setAttribute("aria-label", t("menu.label"));
   menu.replaceChildren(
     ...MENU.map((item) =>
@@ -209,6 +214,7 @@ async function renderRoute(isNavigation) {
     runStore,
     backup,
     tab: route.params?.tab,
+    section: route.params?.section,
     slot: route.params?.slot,
     autoStart: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) && settings.get().playback.mode !== "manual",
     isStale: () => mine !== token,

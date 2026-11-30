@@ -1,11 +1,12 @@
 // The notice that says how a run ended: icon, message, time and cost.
 import { h } from "./dom.js";
 import { designLabel } from "./replay/inspect-model.js";
+import { lockAttrs } from "./simple-lock.js";
 import { describeOutcome, formatDuration, formatUsd, runOutcomeMessageKey } from "./create/create-model.js";
 
 // tryCost: for a run carried on after a failure, what this try alone cost (cost is then the whole run), so a retry of one
 // free agent does not read as if it cost what the earlier agents did.
-export function outcomeNotice({ doc, t, outcome, events, cost, durationMs, free = false, tryCost = null }) {
+export function outcomeNotice({ doc, t, outcome, events, cost, durationMs, free = false, tryCost = null, simple = false }) {
   const info = describeOutcome({ outcome, events, cost });
   const took = typeof durationMs === "number" ? durationMs : info.durationMs;
   const meta = [];
@@ -26,7 +27,8 @@ export function outcomeNotice({ doc, t, outcome, events, cost, durationMs, free 
   const limitEvent = Array.isArray(events) ? events.findLast?.((e) => e?.type === "warning" && typeof e.providerMessage === "string" && e.limit) : undefined;
   if (limitEvent) {
     if (limitEvent.shared === true) notice.append(h(doc, "span", { class: "outcome-extra", "data-ui": "outcome-shared" }, t("run.outcome.sharedLimit")));
-    notice.append(h(doc, "span", { class: "outcome-extra outcome-provider", "data-ui": "outcome-provider" }, t("run.outcome.providerSays", { text: limitEvent.providerMessage })));
+    // What the provider answered word for word is the technical detail: greyed in Simple, the plain sentence above stays.
+    notice.append(h(doc, "span", { ...lockAttrs(t, simple, "outcome-extra outcome-provider"), "data-ui": "outcome-provider" }, t("run.outcome.providerSays", { text: limitEvent.providerMessage })));
   }
   if (meta.length) notice.append(h(doc, "span", { class: "outcome-meta", title: info.cost !== null ? t("run.outcome.costHint") : undefined }, meta.join(" · ")));
   return notice;

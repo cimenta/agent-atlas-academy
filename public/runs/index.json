@@ -21,7 +21,7 @@
       ],
       "level": 1,
       "paths": {
-        "patterns": 1
+        "patterns": 2
       },
       "teaches": {
         "en": "How a chain passes work along: each agent gets the text of the one before it.",
@@ -51,7 +51,7 @@
       ],
       "level": 1,
       "paths": {
-        "patterns": 3
+        "patterns": 4
       },
       "teaches": {
         "en": "With a supervisor every result returns to the boss, who decides what happens next.",
@@ -83,7 +83,7 @@
       ],
       "level": 2,
       "paths": {
-        "patterns": 10
+        "patterns": 11
       },
       "teaches": {
         "en": "A router can choose wrongly when a question fits two specialists. The history specialist can call a tool: here a Wikipedia lookup, so its facts do not come from memory alone.",
@@ -141,7 +141,7 @@
       ],
       "level": 1,
       "paths": {
-        "patterns": 4
+        "patterns": 5
       },
       "teaches": {
         "en": "Agents that disagree on purpose bring out arguments a single answer would miss.",
@@ -173,7 +173,7 @@
       ],
       "level": 1,
       "paths": {
-        "patterns": 5
+        "patterns": 6
       },
       "teaches": {
         "en": "A router chooses one path and the others never start. The chosen specialist can call a tool: here a calculator, so it does not work the sum out itself.",
@@ -205,7 +205,7 @@
       ],
       "level": 1,
       "paths": {
-        "patterns": 6
+        "patterns": 7
       },
       "teaches": {
         "en": "A loop with a clear check makes the answer better, as far as the criteria say. The evaluator counts words with a tool, because a model counts badly.",
@@ -235,7 +235,7 @@
       ],
       "level": 2,
       "paths": {
-        "patterns": 7
+        "patterns": 8
       },
       "teaches": {
         "en": "A longer chain adds quality at each step, but also time and cost, and an early mistake travels down the line.",
@@ -265,7 +265,7 @@
       ],
       "level": 2,
       "paths": {
-        "patterns": 13
+        "patterns": 14
       },
       "teaches": {
         "en": "One worker design runs many times on different parts, so the work grows with the task, not with the number of agents.",
@@ -297,7 +297,7 @@
       ],
       "level": 2,
       "paths": {
-        "patterns": 14
+        "patterns": 15
       },
       "teaches": {
         "en": "A plan made first gives the run a shape. The executor can call a tool: here the weather forecast, a fact no model can know.",
@@ -329,7 +329,7 @@
       ],
       "level": 3,
       "paths": {
-        "patterns": 20
+        "patterns": 21
       },
       "teaches": {
         "en": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
@@ -359,7 +359,7 @@
       ],
       "level": 3,
       "paths": {
-        "patterns": 19
+        "patterns": 20
       },
       "teaches": {
         "en": "Map-reduce scales with the number of parts: the steps, the tokens and the cost, while the design stays the same.",
@@ -391,7 +391,7 @@
       ],
       "level": 2,
       "paths": {
-        "patterns": 11
+        "patterns": 12
       },
       "teaches": {
         "en": "In a handoff control moves forward and the note is all the next agent knows. The expert reads the help sheet only through a search tool, never whole.",
@@ -421,7 +421,7 @@
       ],
       "level": 3,
       "paths": {
-        "patterns": 17
+        "patterns": 18
       },
       "teaches": {
         "en": "A poor note starves the next agent, and a path with many handoffs can lose the second problem.",
@@ -437,6 +437,7 @@
       "pattern": "supervisor",
       "language": "en",
       "timeScale": 3,
+      "homeFull": true,
       "provider": "anthropic",
       "outcome": "finished",
       "detail": [
@@ -453,7 +454,7 @@
       ],
       "level": 3,
       "paths": {
-        "patterns": 15
+        "patterns": 16
       },
       "teaches": {
         "en": "A supervisor sees everything, which is useful and expensive. The workers can leave notes in a shared notebook with a tool, so later workers know what earlier ones found.",

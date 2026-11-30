@@ -1,0 +1,56 @@
+{
+  "format": "agent-atlas-run-definition",
+  "version": 1,
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "en": {
+      "title": "Compare note: a writer and an evaluator",
+      "author": "Agent Atlas Academy",
+      "description": "A writer drafts the note and an evaluator checks it against the criteria; the writer rewrites it when it fails.\n\n**What it teaches**\n\nWhat checking costs: more calls for a result that meets the criteria.\n\n**What to watch**\n\nHow many rounds it took and what the check changed.\n\nRead more: [the article](#/learn/evaluator-loop)"
+    },
+    "cs": {
+      "title": "Porovnání poznámky: pisatel a evaluator",
+      "author": "Agent Atlas Academy",
+      "description": "Pisatel napíše poznámku a evaluator ji zkontroluje podle kritérií; když neprojde, pisatel ji přepíše.\n\n**Čemu se naučíte**\n\nCo stojí kontrola: víc volání za výsledek, který splňuje kritéria.\n\n**Na co se dívat**\n\nKolik kol to trvalo a co kontrola změnila.\n\nVíce si přečtěte: [článek](#/learn/evaluator-loop)"
+    }
+  },
+  "library": {
+    "level": 1,
+    "tags": [
+      "basics",
+      "explaining",
+      "cost"
+    ],
+    "teaches": {
+      "en": "What checking costs: more calls for a result that meets the criteria.",
+      "cs": "Co stojí kontrola: víc volání za výsledek, který splňuje kritéria."
+    }
+  },
+  "design": {
+    "pattern": "evaluator",
+    "nodes": [
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      },
+      {
+        "id": "evaluator",
+        "agent": "evaluator",
+        "model": "fast",
+        "slot": "anthropic",
+        "search": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "writer",
+        "to": "evaluator"
+      }
+    ],
+    "rounds": 2,
+    "criteria": "Correct. At most 120 words. No jargon. Contains one concrete everyday example."
+  }
+}

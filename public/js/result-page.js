@@ -12,6 +12,8 @@ import { outcomeNotice, loopNotice, handoffNotice, handoffPathView, routerNotice
 import { designLabel, loopOutcome, handoffOutcome, handoffPath, routerChoice, routerEnd, votingEnd, votingTally, dynamicEnd } from "./replay/inspect-model.js";
 import { markText, searchBar } from "./text-search.js";
 import { paintModelTag } from "./provider-colors.js";
+import { isSimple, lockAttrs } from "./simple-lock.js";
+import { statTileLocked } from "./simple-parts.js";
 
 const PAGE_CSS = "body{font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1f2328}h1,h2,h3{line-height:1.25}pre{background:#f3f3f1;padding:12px;overflow:auto}code{background:#f3f3f1;padding:0 4px}";
 
@@ -24,6 +26,7 @@ function formatWhen(iso, lang) {
 
 export function renderResult(ctx, run) {
   const { doc, t } = ctx;
+  const simple = isSimple(ctx.settings);
   const model = buildResultModel(run);
   const stats = buildStatistics(run);
   const metrics = runMetrics(run);
@@ -32,7 +35,7 @@ export function renderResult(ctx, run) {
   const help = (id, name) => helpIcon({ doc, t, id, name });
 
   const head = h(doc, "div", { class: "result-head" }, h(doc, "h2", {}, t("result.title", { title: run.title })));
-  const outcome = outcomeNotice({ doc, t, outcome: model.status, events: run.events, cost: model.cost, free: model.free, durationMs: stats.totalMs });
+  const outcome = outcomeNotice({ doc, t, outcome: model.status, events: run.events, cost: model.cost, free: model.free, durationMs: stats.totalMs, simple });
   outcome.append(h(doc, "a", { href: `#/play/run/${run.id}`, class: "outcome-link" }, t("result.watch")), help("result-outcome", t("result.status")));
   const tabs = h(doc, "div", { class: "result-tabs", role: "tablist", "data-ui": "result-tabs" });
   const body = h(doc, "div", { class: "result-body", "data-ui": "result-body" });
@@ -130,18 +133,19 @@ export function renderResult(ctx, run) {
   };
 
   const statsView = () => {
-    const tile = (value, label, helpId) => h(doc, "div", { class: "stat" }, h(doc, "b", {}, value), h(doc, "span", {}, label, helpId ? help(helpId, label) : ""));
+    // The tiles for time, cost and calls stay open in Simple; every other tile is greyed.
+    const tile = (value, label, helpId, id = "other") => h(doc, "div", lockAttrs(t, statTileLocked(id, simple), "stat"), h(doc, "b", {}, value), h(doc, "span", {}, label, helpId ? help(helpId, label) : ""));
     const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
     const tiles = h(
       doc,
       "div",
       { class: "stats", "data-ui": "stats-tiles" },
-      tile(stats.totalMs === null ? "—" : formatDuration(stats.totalMs), t("stats.time")),
-      tile(stats.cost === null ? "—" : stats.free ? t("stats.free") : `≈ $${formatUsd(stats.cost)}`, t("stats.cost"), "result-cost"),
-      tile(num(stats.usage.input), t("stats.inputTokens")),
-      tile(num(stats.usage.output), t("stats.outputTokens")),
-      tile(num(stats.usage.searches), t("stats.searches")),
-      tile(num(stats.calls), t("stats.calls")),
+      tile(stats.totalMs === null ? "—" : formatDuration(stats.totalMs), t("stats.time"), undefined, "time"),
+      tile(stats.cost === null ? "—" : stats.free ? t("stats.free") : `≈ $${formatUsd(stats.cost)}`, t("stats.cost"), "result-cost", "cost"),
+      tile(num(stats.usage.input), t("stats.inputTokens"), undefined, "input"),
+      tile(num(stats.usage.output), t("stats.outputTokens"), undefined, "output"),
+      tile(num(stats.usage.searches), t("stats.searches"), undefined, "searches"),
+      tile(num(stats.calls), t("stats.calls"), undefined, "calls"),
       ...(stats.refusedCalls > 0 ? [tile(num(stats.refusedCalls), t("stats.refused"))] : []),
       ...(metrics.largest > 0 ? [tile(num(metrics.largest), t("stats.largest"), "result-context")] : []),
       ...(metrics.notes > 0 ? [tile(num(metrics.notes), t("stats.notesTile"))] : []),
@@ -158,7 +162,7 @@ export function renderResult(ctx, run) {
     const table = h(
       doc,
       "table",
-      { class: "result-table stats-table", "data-ui": "stats-agents" },
+      { ...lockAttrs(t, simple, "result-table stats-table"), "data-ui": "stats-agents" },
       h(
         doc,
         "thead",
@@ -203,7 +207,7 @@ export function renderResult(ctx, run) {
     const limitTable = h(
       doc,
       "table",
-      { class: "result-table stats-table limits-table", "data-ui": "stats-limits" },
+      { ...lockAttrs(t, simple, "result-table stats-table limits-table"), "data-ui": "stats-limits" },
       h(doc, "thead", {}, h(doc, "tr", {}, ...["stats.limits.agent", "stats.limits.steps", "stats.limits.tokens", "stats.limits.searches", "stats.limits.time", ...(hasCost ? ["stats.limits.cost"] : [])].map((key) => h(doc, "th", { scope: "col" }, t(key))))),
       h(
         doc,

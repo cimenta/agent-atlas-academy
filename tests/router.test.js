@@ -86,3 +86,15 @@ test("#/play/compare carries up to four run ids; duplicates and odd ids are drop
   assert.deepEqual(parseRoute("#/play/compare"), { name: "play", params: { view: "compare", ids: [] } });
   assert.deepEqual(parseRoute("#/play/compare?runs="), { name: "play", params: { view: "compare", ids: [] } });
 });
+
+test("the pattern guide of Learn has its own address, and an article keeps its own", () => {
+  assert.deepEqual(parseRoute("#/learn/which-pattern"), { name: "learn", params: { section: "pattern" } });
+  assert.deepEqual(parseRoute("#/learn/router"), { name: "article", params: { slug: "router" } });
+  assert.deepEqual(parseRoute("#/learn"), { name: "learn", params: {} });
+});
+
+test("#/play/compare/<set> opens the Compare tab on a set; odd names are ignored", () => {
+  assert.deepEqual(parseRoute("#/play/compare/trip"), { name: "play", params: { view: "compare", ids: [], set: "trip" } });
+  assert.deepEqual(parseRoute("#/play/compare/Bad%20Id"), { name: "play", params: { view: "compare", ids: [] } });
+  assert.deepEqual(parseRoute("#/play/compare?runs=a,b"), { name: "play", params: { view: "compare", ids: ["a", "b"] } });
+});

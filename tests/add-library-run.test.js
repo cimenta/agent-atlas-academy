@@ -91,3 +91,9 @@ test("a run with no path is allowed: it is only in the list of the library, not 
   assert.deepEqual(entry.paths, {});
   assert.equal(entry.level, 1);
 });
+
+test("recording a run again keeps its homeFull mark (the run the Full view plays on the home page)", () => {
+  const io = setup([{ id: "debate-simple", homeFull: true, title: "old" }]);
+  const { entry } = add(good(), opts(), io);
+  assert.equal(entry.homeFull, true);
+});

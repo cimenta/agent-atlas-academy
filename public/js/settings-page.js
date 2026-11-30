@@ -23,9 +23,13 @@ import { fixedRules } from "./engine/harness.js";
 import { VaultError } from "./storage/key-vault.js";
 import { renderDataSettings } from "./data-settings.js";
 import { createVerdictStore } from "./compare-verdict.js";
+import { isSimple, lockAttrs } from "./simple-lock.js";
+import { settingsTabLocked, harnessSubLocked, openSettingsTab } from "./simple-parts.js";
 
 export function renderSettings(ctx) {
   const { doc, t, vault, settings, runStore } = ctx;
+  // The Simple view keeps Keys and the limits of the Harness open; every other part is greyed with a hover text.
+  const simple = isSimple(settings);
   ctx.doc.title = `${t("settings.title")} · ${t("site.name")}`;
 
   const field = (id, label, input) => h(doc, "div", { class: "field" }, h(doc, "label", { for: id }, label), input);
@@ -472,7 +476,7 @@ export function renderSettings(ctx) {
   const harnessRow = (id) => harnessRows.find((r) => r.spec.id === id);
   // The profile buttons show which profile the sliders match, or Custom.
   const profileButtons = [...Object.keys(PROFILES), "custom"].map((id) => {
-    const button = h(doc, "button", { type: "button", class: "profile-choice", "data-ui": `harness-profile-${id}`, "aria-pressed": "false" }, h(doc, "b", {}, t(`harness.profile.${id}`)), h(doc, "span", {}, t(`harness.profile.${id}.hint`)));
+    const button = h(doc, "button", { type: "button", ...lockAttrs(t, simple && id === "custom", "profile-choice"), "data-ui": `harness-profile-${id}`, "aria-pressed": "false" }, h(doc, "b", {}, t(`harness.profile.${id}`)), h(doc, "span", {}, t(`harness.profile.${id}.hint`)));
     if (id === "custom") button.classList.add("custom");
     else
       button.addEventListener("click", () => {
@@ -650,7 +654,7 @@ export function renderSettings(ctx) {
     ["format", "harness.tabFormat", harnessFormatPage],
     ["fixed", "harness.tabFixed", harnessFixed],
   ];
-  const harnessSubButtons = harnessSubs.map(([id, labelKey]) => h(doc, "button", { type: "button", class: "tab provider-tab", role: "tab", "data-ui": `harness-tab-${id}`, "data-sub": id }, t(labelKey)));
+  const harnessSubButtons = harnessSubs.map(([id, labelKey]) => h(doc, "button", { type: "button", role: "tab", ...lockAttrs(t, harnessSubLocked(id, simple), "tab provider-tab"), "data-ui": `harness-tab-${id}`, "data-sub": id }, t(labelKey)));
   const showHarnessSub = (id) => {
     harnessSubs.forEach(([subId, , node]) => {
       node.hidden = subId !== id;
@@ -658,7 +662,9 @@ export function renderSettings(ctx) {
     harnessSubButtons.forEach((b) => b.setAttribute("aria-selected", String(b.getAttribute("data-sub") === id)));
     harnessBar.hidden = id === "fixed";
   };
-  harnessSubButtons.forEach((b) => b.addEventListener("click", () => showHarnessSub(b.getAttribute("data-sub"))));
+  harnessSubButtons.forEach((b) => {
+    if (!harnessSubLocked(b.getAttribute("data-sub"), simple)) b.addEventListener("click", () => showHarnessSub(b.getAttribute("data-sub")));
+  });
   showHarnessSub("limits");
   const harnessSubTabs = h(doc, "div", { class: "provider-tabs", role: "tablist", "data-ui": "harness-tabs" }, ...harnessSubButtons);
 
@@ -1075,15 +1081,17 @@ export function renderSettings(ctx) {
     ["shortcuts", "shortcuts.heading", shortcutsSection],
     ["security", "settings.securityHeading", securitySection],
   ];
-  const tabButtons = panels.map(([id, headingKey]) => h(doc, "button", { type: "button", class: "tab", role: "tab", "data-ui": `settings-tab-${id}`, "data-tab": id }, t(headingKey), ...(id === "key" ? [keyTag] : id === "security" ? [lockedTag] : [])));
+  const tabButtons = panels.map(([id, headingKey]) => h(doc, "button", { type: "button", role: "tab", ...lockAttrs(t, settingsTabLocked(id, simple), "tab"), "data-ui": `settings-tab-${id}`, "data-tab": id }, t(headingKey), ...(id === "key" ? [keyTag] : id === "security" ? [lockedTag] : [])));
   const showTab = (id) => {
     panels.forEach(([panelId, , node]) => {
       node.hidden = panelId !== id;
     });
     tabButtons.forEach((button) => button.setAttribute("aria-selected", String(button.getAttribute("data-tab") === id)));
   };
-  tabButtons.forEach((button) => button.addEventListener("click", () => showTab(button.getAttribute("data-tab"))));
-  showTab(ctx.tab === "shortcuts" ? "shortcuts" : ctx.tab === "skills" && skillsSection ? "skills" : "key");
+  tabButtons.forEach((button) => {
+    if (!settingsTabLocked(button.getAttribute("data-tab"), simple)) button.addEventListener("click", () => showTab(button.getAttribute("data-tab")));
+  });
+  showTab(openSettingsTab(ctx.tab, simple, Boolean(skillsSection)));
   const tabList = h(doc, "div", { class: "settings-tabs", role: "tablist", "data-ui": "settings-tabs" }, ...tabButtons);
   ctx.main.replaceChildren(h(doc, "h1", {}, t("settings.title")), message, h(doc, "div", { class: "settings-layout", "data-ui": "settings-layout" }, tabList, h(doc, "div", { class: "settings-body" }, ...panels.map(([, , node]) => node))));
   refreshStatus();
