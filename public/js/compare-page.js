@@ -59,9 +59,14 @@ export async function renderSets(ctx, setId, loader) {
     if (!cache.has(set.id)) cache.set(set.id, (await loadCompareRuns(set.runs.map((r) => r.id), loader)).runs);
     if (ctx.isStale() || set !== current) return;
     const runs = cache.get(set.id);
-    body.replaceChildren(drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; show(); } }));
+    body.replaceChildren(drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; keepSetInAddress(doc, current.id); show(); } }));
   };
   await show();
+}
+
+// The chosen set stays in the address (no new render): a reload or a shared link opens the same set.
+export function keepSetInAddress(doc, id) {
+  try { doc.defaultView?.history?.replaceState(null, "", `#/play/compare/${id}`); } catch { /* an address that cannot change is not an error */ }
 }
 
 export async function renderCompare(ctx, ids, loader, setId) {

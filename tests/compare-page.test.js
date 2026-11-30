@@ -16,3 +16,11 @@ test("a loader that throws counts as missing", async () => {
   });
   assert.deepEqual(out, { runs: [], missing: ["a"] });
 });
+
+test("keepSetInAddress puts the chosen set in the address without a navigation", async () => {
+  const { keepSetInAddress } = await import("../public/js/compare-page.js");
+  const calls = [];
+  keepSetInAddress({ defaultView: { history: { replaceState: (...a) => calls.push(a) } } }, "trip");
+  assert.deepEqual(calls, [[null, "", "#/play/compare/trip"]]);
+  keepSetInAddress({}, "trip");
+});
