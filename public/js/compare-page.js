@@ -5,7 +5,7 @@ import { compareTable } from "./compare-view.js";
 import { createVerdictStore } from "./compare-verdict.js";
 import { compareSide } from "./compare-side.js";
 import { helpIcon } from "./help-popup.js";
-import { drawSets } from "./compare-sets-view.js";
+import { drawSets, aboutButton, setTabs } from "./compare-sets-view.js";
 import { loadSets, setRows, missingRuns } from "./compare-sets.js";
 import { isSimple } from "./simple-lock.js";
 
@@ -39,7 +39,8 @@ export async function loadCompareRuns(ids, loader) {
 export async function renderSets(ctx, setId, loader) {
   const { doc, t } = ctx;
   setTitle(ctx, t("compare.heading"));
-  const host = h(doc, "div", { class: "compare-page", "data-ui": "compare-sets-page" }, h(doc, "h1", {}, t("compare.heading")));
+  const heading = h(doc, "h1", {}, t("compare.heading"));
+  const host = h(doc, "div", { class: "compare-page", "data-ui": "compare-sets-page" }, heading);
   ctx.main.replaceChildren(host);
   const sets = await loadSets(ctx);
   if (ctx.isStale()) return;
@@ -55,6 +56,7 @@ export async function renderSets(ctx, setId, loader) {
   const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
   const cache = new Map();
   let sideHandle = null;
+  let tab = "table";
   ctx.onLeave?.(() => sideHandle?.destroy?.());
   const show = async () => {
     const set = current;
@@ -63,14 +65,20 @@ export async function renderSets(ctx, setId, loader) {
     const runs = cache.get(set.id);
     sideHandle?.destroy?.();
     sideHandle = null;
-    const table = drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; keepSetInAddress(doc, current.id); show(); } });
-    // Under the table: the runs of the set playing side by side on one clock, the same view as the Library comparison.
-    const parts = [table];
-    if (runs.length >= 2) {
-      sideHandle = compareSide({ doc, t, runs, clockApi: ctx.win ?? globalThis, num });
-      parts.push(h(doc, "section", { class: "set-side", "data-ui": "set-side" }, h(doc, "h2", {}, t("compare.set.side")), h(doc, "p", { class: "muted" }, t("compare.set.sideHint")), sideHandle.element));
-    }
-    body.replaceChildren(...parts);
+    const draw = () => {
+      sideHandle?.destroy?.();
+      sideHandle = null;
+      let player = null;
+      if (runs.length >= 2 && tab === "player") {
+        sideHandle = compareSide({ doc, t, runs, clockApi: ctx.win ?? globalThis, num });
+        player = h(doc, "section", { class: "set-side", "data-ui": "set-side" }, h(doc, "p", { class: "muted" }, t("compare.set.sideHint")), sideHandle.element);
+      }
+      const onSet = (id) => { current = sets.find((s) => s.id === id) ?? current; tab = "table"; keepSetInAddress(doc, current.id); show(); };
+      const onTab = (name) => { tab = name; draw(); };
+      body.replaceChildren(drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet, player, hasPlayer: runs.length >= 2, tab, onTab }));
+    };
+    heading.replaceChildren(doc.createTextNode(`${t("compare.heading")} `), aboutButton({ doc, t, current: set }));
+    draw();
   };
   await show();
 }

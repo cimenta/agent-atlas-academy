@@ -2638,5 +2638,11 @@
   "about.fullName": "Celý názov",
   "about.fullTask": "Celé zadanie",
   "compare.set.side": "Pozrite sa na ne vedľa seba",
-  "compare.set.sideHint": "Nahrané behy tejto sady sa prehrávajú spoločne na jedných hodinách. Stlačte Play a pozrite sa, ako každý návrh pracuje na rovnakej úlohe."
+  "compare.set.sideHint": "Nahrané behy tejto sady sa prehrávajú spoločne na jedných hodinách. Stlačte Play a pozrite sa, ako každý návrh pracuje na rovnakej úlohe.",
+  "compare.set.tab.table": "Tabuľka",
+  "compare.set.tab.player": "Prehrávač",
+  "compare.set.aboutOpen": "O tomto porovnaní",
+  "compare.set.aboutTitle": "O tomto porovnaní",
+  "compare.set.note.about": "Jednu malú úlohu robia tri návrhy na rovnakom modeli, takže každý rozdiel pochádza zo vzoru, nie z úlohy. Prečítajte si tabuľku, sledujte behy vedľa seba a odpovedzte na otázku.",
+  "compare.set.trip.about": "Väčšia úloha, v ktorej na sebe časti závisia, robia štyri návrhy na rovnakom modeli. Pozrite sa, či sa najlepší vzor zmení, keď je úloha väčšia."
 }

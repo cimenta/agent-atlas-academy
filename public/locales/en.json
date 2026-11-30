@@ -2637,5 +2637,11 @@
   "about.fullName": "Whole name",
   "about.fullTask": "Whole prompt",
   "compare.set.side": "Watch them side by side",
-  "compare.set.sideHint": "The recorded runs of this set play together on one clock. Press Play and see how each design works on the same task."
+  "compare.set.sideHint": "The recorded runs of this set play together on one clock. Press Play and see how each design works on the same task.",
+  "compare.set.tab.table": "Table",
+  "compare.set.tab.player": "Player",
+  "compare.set.aboutOpen": "About this comparison",
+  "compare.set.aboutTitle": "About this comparison",
+  "compare.set.note.about": "One small task is done by three designs on the same model, so every difference comes from the pattern, not the task. Read the table, watch the runs side by side, then answer the question.",
+  "compare.set.trip.about": "A bigger task, where the parts depend on each other, done by four designs on the same model. See whether the best pattern changes when the task gets bigger."
 }

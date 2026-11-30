@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { drawSets } from "../public/js/compare-sets-view.js";
+import { drawSets, aboutButton } from "../public/js/compare-sets-view.js";
 
 class El {
   constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.listeners = {}; }
@@ -77,8 +77,8 @@ test("a pick button shows the answer for its pattern", () => {
   assert.match(ui(root, "set-pick-out")[0].text, /compare\.set\.note\.pick\.router/);
 });
 
-test("the article link and the line about own runs", () => {
-  assert.equal(ui(draw(), "set-article")[0].attrs.href, "#/learn/compare-note-three-patterns");
+test("the article link moved into the ? card and the line about own runs stays", () => {
+  assert.equal(ui(draw(), "set-article").length, 0);
   const own = ui(draw(), "set-own")[0];
   assert.equal(own.find((e) => e.attrs.href === "#/play").length, 1);
   const lockedOwn = ui(draw({ simple: true }), "set-own")[0];
@@ -107,4 +107,52 @@ test("a row that is not recorded spans the numbers and the note, six cells", () 
   const root = draw({ rows: [missing("a", "sequential"), rec("b", "router")] });
   const cell = ui(root, "set-row")[0].find((e) => e.attrs.colspan)[0];
   assert.equal(cell.attrs.colspan, "6");
+});
+
+test("two tabs, Table first; the table pane holds table, question and picks", () => {
+  const root = draw({ player: new El("section"), hasPlayer: true, tab: "table" });
+  const tabs = ui(root, "set-tab-table").concat(ui(root, "set-tab-player"));
+  assert.deepEqual(tabs.map((b) => b.attrs["aria-selected"]), ["true", "false"]);
+  assert.equal(ui(root, "set-table").length, 1);
+  assert.equal(ui(root, "set-question").length, 1);
+  assert.equal(ui(root, "set-pills").length, 1);
+});
+
+test("the Player tab shows the player and hides the table; pills and task stay above", () => {
+  const player = new El("section");
+  player.attrs["data-ui"] = "set-side";
+  const root = draw({ player, hasPlayer: true, tab: "player" });
+  assert.equal(ui(root, "set-side").length, 1);
+  assert.equal(ui(root, "set-table").length, 0);
+  assert.equal(ui(root, "set-question").length, 0);
+  assert.equal(ui(root, "set-task").length, 1);
+  assert.equal(ui(root, "set-pills").length, 1);
+});
+
+test("clicking a tab calls onTab with its name", () => {
+  const seen = [];
+  const root = draw({ player: new El("section"), hasPlayer: true, onTab: (n) => seen.push(n) });
+  ui(root, "set-tab-player")[0].listeners.click[0]({});
+  assert.deepEqual(seen, ["player"]);
+});
+
+test("without a player there are no tabs", () => {
+  assert.equal(ui(draw(), "set-tabs").length, 0);
+});
+
+test("the ? button opens a card with the article link, and Escape closes it", () => {
+  const body = new El("body");
+  const handlers = {};
+  const d = { ...doc, body, addEventListener: (type, fn) => { handlers[type] = fn; }, removeEventListener: (type) => { delete handlers[type]; } };
+  El.prototype.remove = function () { body.children = body.children.filter((c) => c !== this); };
+  const button = aboutButton({ doc: d, t, current: sets[0] });
+  assert.equal(body.children.length, 0);
+  button.listeners.click[0]({});
+  const card = ui(body, "set-about-card")[0] ?? body.children[0];
+  assert.equal(body.children.length, 1);
+  assert.equal(body.find((e) => e.attrs["data-ui"] === "set-article")[0].attrs.href, "#/learn/compare-note-three-patterns");
+  assert.match(body.text, /compare\.set\.note\.about/);
+  handlers.keydown({ key: "Escape" });
+  assert.equal(body.children.length, 0);
+  assert.ok(card);
 });
