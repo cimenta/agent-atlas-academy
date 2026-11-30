@@ -183,3 +183,17 @@ test("moving the focus to the link in the card does not close the card", () => {
   fire("focusout", { target: link, relatedTarget: inCard });
   assert.ok(body.children.includes(card));
 });
+
+test("a mouseover with the pointer standing still after a click (the button was drawn again) does not show the card", () => {
+  const { body, fire, flush } = setup();
+  const button = new Node2("button", { "data-hover-title": "Play", "data-hover-text": "Plays it." });
+  body.append(button);
+  fire("mouseover", { target: button, clientX: 5, clientY: 5 });
+  flush();
+  fire("click", { target: button, clientX: 50, clientY: 60 });
+  const again = new Node2("button", { "data-hover-title": "Pause", "data-hover-text": "Pauses it." });
+  body.append(again);
+  fire("mouseover", { target: again, clientX: 50, clientY: 60 });
+  flush();
+  assert.ok(!body.children.some((c) => c.tag === "div"));
+});

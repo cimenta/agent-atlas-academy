@@ -120,6 +120,8 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
       return;
     }
     cancelLeave();
+    // Firefox sends a mouseover after a click when the page was drawn again under the standing pointer: that is not a new visit.
+    if (!active && !movedFromClick(e)) return;
     open(el);
   };
   // The card of a clicked template button stays shut until the pointer really moves away from it. A mouseover that the browser sends after the page was
