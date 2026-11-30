@@ -115,9 +115,12 @@ export async function renderLanding(ctx) {
     box.addEventListener("click", () => action());
     return box;
   });
-  const fullBoxes = [["watch", "▶"], ["compare", "⇄"], ["try", "⚗"]].map(([key, icon]) =>
-    h(doc, "div", { class: `about-box about-${key}` }, h(doc, "span", { class: "about-icon", "aria-hidden": "true" }, icon), h(doc, "b", {}, t(`landing.${key}.title`)), h(doc, "span", { class: "about-text" }, t(`landing.${key}.text`))),
-  );
+  // The Full view boxes are buttons too: each takes the visitor to the place it describes.
+  const fullBoxes = [["watch", "▶", "#/play"], ["compare", "⇄", "#/play/compare"], ["try", "⚗", "#/play/create"]].map(([key, icon, target]) => {
+    const box = h(doc, "button", { type: "button", class: `about-box about-${key}`, "data-ui": `home-box-${key}` }, h(doc, "span", { class: "about-icon", "aria-hidden": "true" }, icon), h(doc, "b", {}, t(`landing.${key}.title`)), h(doc, "span", { class: "about-text" }, t(`landing.${key}.text`)));
+    box.addEventListener("click", () => go(target));
+    return box;
+  });
   const about = h(
     doc,
     "section",

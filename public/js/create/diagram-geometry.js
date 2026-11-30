@@ -4,7 +4,7 @@ import { layoutDesign } from "./editor-model.js";
 
 export const CELL_W = 180;
 export const CELL_H = 96;
-export const BOX_W = 132;
+export const BOX_W = 150;
 export const BOX_H = 60;
 export const DEBATE_GUTTER = 40; // room left of the debaters for the next-round arrow
 export const TOUCH = 2; // arrows end this far inside the box, so the tip touches the body of the agent
@@ -134,10 +134,11 @@ export function maxColsFor(win) {
   return Math.max(2, Math.floor((Math.min(width, 1100) - 72) / CELL_W));
 }
 
-export function extentOf(pos) {
+// minHeight: the editor keeps room for two rows; a replay passes 0 and is only as tall as its boxes.
+export function extentOf(pos, minHeight = CELL_H * 2) {
   const xs = [...pos.values()].map((p) => p.x + BOX_W + 24);
   const ys = [...pos.values()].map((p) => p.y + BOX_H + 24);
-  return { width: Math.max(CELL_W, ...xs), height: Math.max(CELL_H * 2, ...ys) };
+  return { width: Math.max(CELL_W, ...xs), height: Math.max(minHeight, ...ys) };
 }
 
 export const centerOf = (pos, id) => ({ x: pos.get(id).x + BOX_W / 2, y: pos.get(id).y + BOX_H / 2 });

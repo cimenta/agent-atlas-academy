@@ -674,7 +674,7 @@
   "insp.noTools": "bez nástrojů",
   "insp.stepsOf": "Kroky agenta:",
   "insp.whatHappens": "Co se děje v tomto kroku",
-  "insp.noSteps": "Agent zatím nic neudělal.",
+  "insp.noSteps": "Agent zatím nic neudělal. Spusťte přehrávání tlačítkem Play.",
   "insp.input": "Vstup",
   "insp.output": "Výstup",
   "insp.outCut": "zkráceno, celý výstup je v záložce Výstup agenta",
@@ -2631,8 +2631,10 @@
   "player.tabNotebookN": "Zápisník ({n})",
   "notebook.none": "Zatím žádné poznámky. Agent ji napíše, když má něco, co by ostatní měli vědět.",
   "guide.chooser.explain": "Vysvětlit otázku {n}",
-  "guide.chooser.explainHint": "Kliknutím otevřete článek",
+  "guide.chooser.explainHint": "Kliknutím na ? otevřete článek",
   "guide.chooser.q1.tip": "Odpovězte ano, když druhá část úlohy musí čekat na výsledek z první části.",
   "guide.chooser.q2.tip": "Odpovězte ano, když by se různé úlohy měly dostat k různým workerům, například otázka pro bezpečnostního experta nebo pro kuchaře.",
-  "guide.chooser.q3.tip": "Odpovězte ano, když by špatná nebo nedbalá odpověď někoho něco stála, takže se kontrola za svá další volání vyplatí."
+  "guide.chooser.q3.tip": "Odpovězte ano, když by špatná nebo nedbalá odpověď někoho něco stála, takže se kontrola za svá další volání vyplatí.",
+  "about.fullName": "Celý název",
+  "about.fullTask": "Celé zadání"
 }

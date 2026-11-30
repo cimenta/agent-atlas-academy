@@ -673,7 +673,7 @@
   "insp.noTools": "no tools",
   "insp.stepsOf": "Agent steps:",
   "insp.whatHappens": "What happens in this step",
-  "insp.noSteps": "The agent has not done anything yet.",
+  "insp.noSteps": "The agent has not done anything yet. Press Play to start the re-play.",
   "insp.input": "Input",
   "insp.output": "Output",
   "insp.outCut": "truncated, the full output is in the Agent output tab",
@@ -2630,8 +2630,10 @@
   "player.tabNotebookN": "Notebook ({n})",
   "notebook.none": "No notes yet. An agent writes one when it has something the others should know.",
   "guide.chooser.explain": "Explain question {n}",
-  "guide.chooser.explainHint": "Click to read the article",
+  "guide.chooser.explainHint": "Click the ? to read the article",
   "guide.chooser.q1.tip": "Answer yes when the second part of the task has to wait for a result from the first part.",
   "guide.chooser.q2.tip": "Answer yes when different tasks should go to different workers, for example a question for a security expert or for a cook.",
-  "guide.chooser.q3.tip": "Answer yes when a wrong or careless answer would cost someone, so a check is worth its extra calls."
+  "guide.chooser.q3.tip": "Answer yes when a wrong or careless answer would cost someone, so a check is worth its extra calls.",
+  "about.fullName": "Whole name",
+  "about.fullTask": "Whole prompt"
 }

@@ -15,9 +15,16 @@ export function cleanAbout(values) {
   return Object.keys(about).length > 0 ? about : null;
 }
 
+// The whole name (first line of the task, not cut) and the whole prompt, for the About panel.
+export function fullTaskOf(run) {
+  const task = run?.events?.find?.((e) => e.type === "run_start")?.task;
+  if (typeof task !== "string" || task.trim() === "") return null;
+  return { name: task.split(String.fromCharCode(10))[0].trim(), task: task.trim() };
+}
+
 export const isHttpUrl = (text) => /^https?:\/\/\S+$/i.test(text) && isSafeHref(text);
 
-export function createAboutPanel({ doc, t, getAbout, editable, onSave, headingKey = "about.heading", closable = true, showHeading = true }) {
+export function createAboutPanel({ doc, t, getAbout, editable, onSave, headingKey = "about.heading", closable = true, showHeading = true, getFull = null }) {
   const element = h(doc, "section", { class: "about-panel", "data-ui": "run-about", "aria-label": t(headingKey), hidden: true });
   let editing = false;
 
@@ -31,6 +38,17 @@ export function createAboutPanel({ doc, t, getAbout, editable, onSave, headingKe
       if (about.author) parts.push(h(doc, "p", { class: "about-author", "data-ui": "about-author" }, t("about.by", { author: about.author })));
       if (about.url && isHttpUrl(about.url)) parts.push(h(doc, "p", { class: "about-url" }, h(doc, "a", { href: about.url, rel: "noopener noreferrer", target: "_blank", "data-ui": "about-url" }, about.url)));
       if (about.description) parts.push(h(doc, "div", { class: "about-description article", "data-ui": "about-description" }, renderBlocks(parseMarkdown(about.description), doc)));
+    }
+    // The whole name and the whole prompt of the run, which the heading cuts short.
+    const full = typeof getFull === "function" ? getFull() : null;
+    if (full?.task) {
+      parts.push(
+        h(doc, "div", { class: "about-full", "data-ui": "about-full" },
+          h(doc, "p", { class: "about-label" }, t("about.fullName")),
+          h(doc, "p", { class: "about-fullname", "data-ui": "about-fullname" }, full.name),
+          h(doc, "p", { class: "about-label" }, t("about.fullTask")),
+          h(doc, "p", { class: "about-fulltask", "data-ui": "about-fulltask" }, full.task)),
+      );
     }
     const buttons = [];
     if (editable) {

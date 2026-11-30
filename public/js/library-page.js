@@ -17,7 +17,7 @@ import { openInCreate } from "./create/draft.js";
 import { downloadFile, safeFileName } from "./download.js";
 import { runForExport } from "./run-export.js";
 import { canSubmit, submitRun } from "./submit-run.js";
-import { createAboutPanel } from "./replay/about.js";
+import { createAboutPanel, fullTaskOf } from "./replay/about.js";
 import { MAX_COMPARE } from "./compare-model.js";
 import { clearPageActions, setPageActions } from "./shortcuts.js";
 import { groupOfTag, tagCounts, filterByTags, cloudRows, tagWeight } from "./library-tags.js";
@@ -592,6 +592,7 @@ export async function renderLibraryTab(ctx, requestedId) {
         doc,
         t,
         getAbout: () => run.about ?? null,
+        getFull: () => fullTaskOf(run),
         editable: own,
         closable: false, showHeading: false,
         headingKey: own ? "about.heading" : "about.headingPattern",

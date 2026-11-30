@@ -2315,3 +2315,8 @@ button.about-box b { padding-right: 0; }
 .nb:not([open]) { padding-top: 6px; padding-bottom: 6px; }
 .nb-wrap { display: flex; align-items: flex-start; gap: 6px; }
 .nb-wrap .nb { flex: 1; }
+.guide-chooser legend .help-icon { width: 26px; height: 26px; min-width: 26px; min-height: 26px; font-size: 1rem; line-height: 24px; vertical-align: middle; }
+a.help-icon { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.about-full { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.about-full .about-label { margin: 6px 0 2px; font-size: 0.78rem; color: var(--muted); }
+.about-full .about-fullname, .about-full .about-fulltask { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }

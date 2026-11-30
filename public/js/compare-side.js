@@ -28,7 +28,7 @@ export function compareSide({ doc, t, runs, clockApi, num = String }) {
   const clock = createCompareClock({ runs: shown, clock: clockApi });
   const secs = (ms) => `${num(Math.round(ms / 100) / 10)} s`;
   const fill = (el, ...children) => el.replaceChildren(...children.map((c) => (typeof c === "string" ? doc.createTextNode(c) : c)));
-  const icon = (ui, glyph, label) => h(doc, "button", { type: "button", class: "icon-button", "data-ui": ui, title: label, "aria-label": label }, glyph);
+  const icon = (ui, glyph, label) => h(doc, "button", { type: "button", class: "icon-button", "data-ui": ui, title: label, "aria-label": label, "data-hover-close-on-click": "" }, glyph);
 
   const play = h(doc, "button", { type: "button", class: "icon-button", "data-ui": "compare-side-play" });
   const restart = icon("compare-side-restart", "↺", t("player.restart"));

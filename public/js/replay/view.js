@@ -32,7 +32,7 @@ import { dynamicPanel } from "./dynamic-view.js";
 import { MULTI_RUN, nodeIdOf } from "../engine/spawn.js";
 import { contextView } from "./context-view.js";
 import { paintModelTag } from "../provider-colors.js";
-import { createAboutPanel } from "./about.js";
+import { createAboutPanel, fullTaskOf } from "./about.js";
 import { createRunMenu } from "./run-menu.js";
 import { retryChoices } from "./retry-choice.js";
 import { limitsChoice } from "./limits-choice.js";
@@ -132,6 +132,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
         doc,
         t,
         getAbout: () => exportRun.about ?? null,
+        getFull: () => fullTaskOf(exportRun),
         editable: typeof onAboutSave === "function",
         onSave: async (about) => {
           const result = await onAboutSave(about);
@@ -212,10 +213,12 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
   const chipsBox = h(doc, "div", { class: "chips-box" }, chips, liveCorner);
   // The simple view has two tabs: the steps and what the agent handed in. The full view has all six.
   // A run that had the notebook on gets a Notebook tab in the full view.
-  const hasNotebookTab = !simple && events.find((e) => e?.type === "run_start")?.design?.memory?.notebook === true;
-  const TAB_NAMES = simple ? ["steps", "output"] : ["steps", "messages", "output", ...(hasNotebookTab ? ["notebook"] : []), "context", "api", "settings"];
+    const hasNotebookOn = events.find((e) => e?.type === "run_start")?.design?.memory?.notebook === true;
+  const TAB_NAMES = ["steps", "messages", "output", ...(hasNotebookOn ? ["notebook"] : []), "context", "api", "settings"];
+  // The Simple view keeps the six tabs but greys the four that only the Full view opens; the home player greys them all.
+  const tabLocked = (name) => lockTabs || (simple && !["steps", "output"].includes(name));
   const tabButtons = TAB_NAMES.map((name) => {
-    const button = h(doc, "button", { type: "button", ...lockAttrs(t, lockTabs, "tab"), role: "tab", "data-tab": name, "data-ui": `tab-${name}` }, name === "api" ? t("player.tabApi", { n: 0 }) : t({ steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", notebook: "player.tabNotebook", context: "player.tabContext", settings: "player.tabSettings" }[name]));
+    const button = h(doc, "button", { type: "button", ...lockAttrs(t, tabLocked(name), "tab"), role: "tab", "data-tab": name, "data-ui": `tab-${name}` }, name === "api" ? t("player.tabApi", { n: 0 }) : t({ steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", notebook: "player.tabNotebook", context: "player.tabContext", settings: "player.tabSettings" }[name]));
     button.addEventListener("click", () => {
       ui.tab = name;
       ui.follow = false;
@@ -722,7 +725,9 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
         render();
       },
     });
-    return h(doc, "div", { class: "run-timeline" }, tl.element, cardOf(item, nameOf));
+    const card = cardOf(item, nameOf);
+    if (lockTabs) Object.entries(lockAttrs(t, true, "")).forEach(([k, v]) => k === "class" ? card.classList.add("lock") : card.setAttribute(k, v));
+    return h(doc, "div", { class: "run-timeline" }, tl.element, card);
   }
 
   function renderSteps() {

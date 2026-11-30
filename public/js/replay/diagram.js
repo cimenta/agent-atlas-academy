@@ -30,7 +30,7 @@ export function createReplayDiagram({ doc, design, wide, onSelect, statusText, b
   const freeId = (p) => `~free-${p.by}-${p.n}`;
   const layout = free.length === 0 ? design : { ...design, nodes: [...design.nodes, ...free.map((p) => ({ id: freeId(p), agent: "free", model: "fast", search: false }))], edges: [...design.edges, ...free.map((p) => ({ from: p.by, to: freeId(p) }))] };
   const pos = autoPositions(layout, { wide, maxCols: maxColsFor(doc.defaultView) });
-  const { width, height } = extentOf(pos);
+  const { width, height } = extentOf(pos, 0);
   const area = h(doc, "div", { class: "diagram replay-diagram", "data-ui": "replay-diagram" });
   const wrap = h(doc, "div", { class: "diagram-wrap replay-diagram-wrap", "data-ui": "replay-diagram-wrap" }, area);
   area.style.width = `${width}px`;
