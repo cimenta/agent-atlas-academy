@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { settingsTabLocked, harnessSubLocked, statTileLocked, openSettingsTab } from "../public/js/simple-parts.js";
+import * as parts from "../public/js/simple-parts.js";
+import { statTileLocked } from "../public/js/simple-parts.js";
 import { renderResult } from "../public/js/result-page.js";
 import { outcomeNotice } from "../public/js/outcome-view.js";
 
@@ -32,25 +33,10 @@ const settingsOf = (viewMode) => ({ get: () => ({ viewMode }) });
 const byUi = (root, name) => root.find((n) => n.attrs["data-ui"] === name);
 const locked = (n) => "data-lock" in n.attrs;
 
-test("in Simple only the Keys and Harness tabs of Settings are open", () => {
-  for (const id of ["key", "harness"]) assert.equal(settingsTabLocked(id, true), false);
-  for (const id of ["skills", "general", "data", "shortcuts", "security"]) assert.equal(settingsTabLocked(id, true), true);
-  for (const id of ["key", "harness", "skills", "general", "data", "shortcuts", "security"]) assert.equal(settingsTabLocked(id, false), false);
-});
-
-test("a locked tab asked for in the address opens Keys instead", () => {
-  assert.equal(openSettingsTab("shortcuts", true, true), "key");
-  assert.equal(openSettingsTab("skills", true, true), "key");
-  assert.equal(openSettingsTab("shortcuts", false, true), "shortcuts");
-  assert.equal(openSettingsTab("skills", false, true), "skills");
-  assert.equal(openSettingsTab("skills", false, false), "key");
-  assert.equal(openSettingsTab(undefined, false, true), "key");
-});
-
-test("in Simple only the limits tab of the Harness is open", () => {
-  assert.equal(harnessSubLocked("limits", true), false);
-  for (const id of ["retries", "fallback", "cost", "guards", "tools", "format", "fixed"]) assert.equal(harnessSubLocked(id, true), true);
-  assert.equal(harnessSubLocked("fixed", false), false);
+test("nothing in Settings is locked in Simple: no lock predicate for tabs, and the page uses no lock", () => {
+  assert.deepEqual(Object.keys(parts).sort(), ["statTileLocked"]);
+  const source = readFileSync(new URL("../public/js/settings-page.js", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /lockAttrs|settingsTabLocked|harnessSubLocked|openSettingsTab|isSimple/);
 });
 
 test("in Simple the statistics tiles for time, cost and calls stay open", () => {
