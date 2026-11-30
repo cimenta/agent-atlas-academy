@@ -156,3 +156,30 @@ test("while the action is running (aria-busy) the card does not come back; when 
   flush();
   assert.ok(body.children.some((c) => c.tag === "div"), "the card is back after the action");
 });
+
+test("a pointer move with the pointer standing still after a click (Firefox) does not bring the card back; a real move does", () => {
+  const { body, fire, flush } = setup();
+  const button = new Node2("button", { "data-hover-title": "Play", "data-hover-text": "Plays it." });
+  body.append(button);
+  fire("mouseover", { target: button });
+  flush();
+  fire("click", { target: button, clientX: 50, clientY: 60 });
+  fire("pointermove", { target: button, clientX: 50, clientY: 61 });
+  flush();
+  assert.ok(!body.children.some((c) => c.tag === "div"), "still pointer: no card");
+  fire("pointermove", { target: button, clientX: 70, clientY: 60 });
+  flush();
+  assert.ok(body.children.some((c) => c.tag === "div"), "a real move: the card is back");
+});
+
+test("moving the focus to the link in the card does not close the card", () => {
+  const { body, fire, flush } = setup();
+  const link = new Node2("a", { href: "#/x", "data-hover-title": "About", "data-hover-hint": "Read" });
+  body.append(link);
+  fire("mouseover", { target: link });
+  flush();
+  const card = body.children.find((c) => c.tag === "div");
+  const inCard = card.find((n) => n.getAttribute?.("data-ui") === "hover-link")[0];
+  fire("focusout", { target: link, relatedTarget: inCard });
+  assert.ok(body.children.includes(card));
+});

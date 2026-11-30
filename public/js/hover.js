@@ -71,6 +71,13 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   const find = (target) => target?.closest?.("[data-hover-title], [data-hover-text], [title]") ?? null;
   // An element whose action is still running (aria-busy, or a button the click itself disabled) shows no card until the action is over.
   const isBusy = (el) => !!el?.closest?.('[aria-busy="true"]') || (el === clicked && el?.disabled === true);
+  let clickAt = null; // where the pointer was when a click closed a card
+  const movedFromClick = (e) => {
+    if (!clickAt) return true;
+    if (Math.abs((e.clientX ?? 0) - clickAt.x) + Math.abs((e.clientY ?? 0) - clickAt.y) < 4) return false;
+    clickAt = null;
+    return true;
+  };
   let clicked = null; // the element whose click closed its card
   const isAction = (el) => !!el?.matches?.('button, a[href], [role="button"], summary');
   const cancelLeave = () => {
@@ -120,7 +127,8 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   doc.addEventListener("pointermove", (e) => {
     if (muted && keyOf(e.target?.closest?.(`[data-ui="${muted}"]`)) !== muted) muted = null;
     // After a click closed the card, the next pointer move over the element shows it again (unless its action is still running).
-    if (!active && !card.contains(e.target)) {
+    // Firefox sends a pointer move after a click with the pointer standing still, so only a real move (a few pixels) counts.
+    if (!active && !card.contains(e.target) && movedFromClick(e)) {
       const el = find(e.target);
       if (el) open(el);
     }
@@ -133,7 +141,11 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     const el = find(e.target);
     if (el) open(el);
   });
-  doc.addEventListener("focusout", close);
+  // Pressing the link in the card moves the focus there (Firefox as well): that is not a reason to take the card away before the click.
+  doc.addEventListener("focusout", (e) => {
+    if (card.contains(e.relatedTarget) || card.contains(e.target)) return;
+    close();
+  });
   doc.addEventListener("keydown", (e) => {
     if (e.key === "Escape") close();
   });
@@ -162,6 +174,7 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     const el = active;
     if (!el || card.contains(e.target)) return;
     clicked = el;
+    clickAt = typeof e.clientX === "number" ? { x: e.clientX, y: e.clientY } : null;
     close();
   });
   doc.addEventListener("scroll", close, true);
