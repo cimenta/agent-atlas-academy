@@ -69,6 +69,9 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   let muted = null; // data-ui of an element whose card a click closed: it stays shut until the pointer has been elsewhere (the button may be drawn again under the pointer)
   const keyOf = (el) => el?.getAttribute?.("data-ui") ?? null;
   const find = (target) => target?.closest?.("[data-hover-title], [data-hover-text], [title]") ?? null;
+  // An element whose action is still running (aria-busy, or a button the click itself disabled) shows no card until the action is over.
+  const isBusy = (el) => !!el?.closest?.('[aria-busy="true"]') || (el === clicked && el?.disabled === true);
+  let clicked = null; // the element whose click closed its card
   const isAction = (el) => !!el?.matches?.('button, a[href], [role="button"], summary');
   const cancelLeave = () => {
     if (leaveTimer !== null) clock.clearTimeout(leaveTimer);
@@ -87,6 +90,8 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   const open = (el) => {
     if (el === active) return;
     if (muted && keyOf(el) === muted) return;
+    if (el !== clicked) clicked = null;
+    if (isBusy(el)) return;
     const type = hoverTypeOf(el);
     adoptTitle(el);
     if (!hoverInfoOf(el) || !isAllowed(type)) return;
@@ -114,6 +119,11 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
   // drawn again (with no movement) does not count, so only a pointer move clears the mute.
   doc.addEventListener("pointermove", (e) => {
     if (muted && keyOf(e.target?.closest?.(`[data-ui="${muted}"]`)) !== muted) muted = null;
+    // After a click closed the card, the next pointer move over the element shows it again (unless its action is still running).
+    if (!active && !card.contains(e.target)) {
+      const el = find(e.target);
+      if (el) open(el);
+    }
   });
   doc.addEventListener("mouseover", onOver);
   doc.addEventListener("mouseout", (e) => {
@@ -146,23 +156,13 @@ export function installHover({ doc, clock, delayMs, isAllowed = () => true }) {
     },
     true,
   );
+  // A click on the element takes its card away. The card comes back on the next pointer move, unless the action started by the click is still
+  // running (aria-busy on the element, or the button disabled by the click); then it waits until the action is over.
   doc.addEventListener("click", (e) => {
     const el = active;
     if (!el || card.contains(e.target)) return;
-    // A button that is drawn again by its click (the corner buttons of the diagram) is found again by its data-ui or data-focus-key.
-    const key = ["data-ui", "data-focus-key"].map((n) => [n, el.getAttribute?.(n)]).find(([, v]) => v);
-    setTimeout(() => {
-      if (active !== el && active !== null) return; // another element took over meanwhile
-      if (!el.isConnected) {
-        const again = key ? doc.querySelector(`[${key[0]}="${key[1]}"]`) : null;
-        close();
-        if (again) open(again);
-        return;
-      }
-      active = null;
-      card.hide();
-      open(el);
-    }, 0);
+    clicked = el;
+    close();
   });
   doc.addEventListener("scroll", close, true);
   return { card, close };

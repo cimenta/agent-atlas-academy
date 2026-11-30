@@ -53,7 +53,14 @@ class Node2 {
   remove() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; }
   contains(n) { for (let x = n; x; x = x.parent) if (x === this) return true; return false; }
   closest(sel) { for (let x = this; x; x = x.parent) if (x.matches?.(sel)) return x; return null; }
-  matches(sel) { return sel.split(",").some((s) => { const m = s.trim().match(/^\[(.+?)\]$/); return m ? this.getAttribute(m[1].replace(/"/g, "")) !== null : s.trim() === this.tag + "[href]" ? this.getAttribute("href") !== null : s.trim() === this.tag; }); }
+  matches(sel) {
+    return sel.split(",").some((part) => {
+      const x = part.trim();
+      const attr = x.match(/^\[([\w-]+)(?:="(.*)")?\]$/);
+      if (attr) return attr[2] === undefined ? this.getAttribute(attr[1]) !== null : this.getAttribute(attr[1]) === attr[2];
+      return x === this.tag + "[href]" ? this.getAttribute("href") !== null : x === this.tag;
+    });
+  }
   find(pred, out = []) { for (const c of this.children) { if (pred(c)) out.push(c); c.find?.(pred, out); } return out; }
   click() { this.clicks++; }
   getBoundingClientRect() { return { left: 10, top: 100, width: 20, height: 20, bottom: 120 }; }
@@ -115,4 +122,37 @@ test("a card without a link (no hint, or the element is not a button or link) cl
   assert.equal(card.find((n) => n.getAttribute?.("data-ui") === "hover-link").length, 0);
   fire("mouseout", { target: plain, relatedTarget: body });
   assert.ok(!body.children.includes(card));
+});
+
+test("a click closes the card; the next pointer move shows it again when no action is running", () => {
+  const { body, fire, flush } = setup();
+  const button = new Node2("button", { "data-hover-title": "Share", "data-hover-text": "Sends it." });
+  body.append(button);
+  fire("mouseover", { target: button });
+  flush();
+  assert.ok(body.children.some((c) => c.tag === "div"));
+  fire("click", { target: button });
+  flush();
+  assert.ok(!body.children.some((c) => c.tag === "div"), "the click closed the card");
+  fire("pointermove", { target: button });
+  flush();
+  assert.ok(body.children.some((c) => c.tag === "div"), "a pointer move shows it again");
+});
+
+test("while the action is running (aria-busy) the card does not come back; when it ends the next move shows it", () => {
+  const { body, fire, flush } = setup();
+  const button = new Node2("button", { "data-hover-title": "Run", "data-hover-text": "Runs it." });
+  body.append(button);
+  fire("mouseover", { target: button });
+  flush();
+  fire("click", { target: button });
+  button.setAttribute("aria-busy", "true");
+  fire("pointermove", { target: button });
+  fire("mouseover", { target: button });
+  flush();
+  assert.ok(!body.children.some((c) => c.tag === "div"), "no card while busy");
+  button.setAttribute("aria-busy", "false");
+  fire("pointermove", { target: button });
+  flush();
+  assert.ok(body.children.some((c) => c.tag === "div"), "the card is back after the action");
 });

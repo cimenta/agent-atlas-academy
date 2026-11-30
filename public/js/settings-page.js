@@ -258,6 +258,7 @@ export function renderSettings(ctx) {
       const busy = quotaStore.busy(id);
       const button = h(doc, "button", { type: "button", "data-ui": `quota-update-${id}` }, t(busy ? "quota.updating" : "quota.update"));
       button.disabled = busy;
+      button.setAttribute("aria-busy", String(busy));
       button.addEventListener("click", () => quotaStore.refresh(id, v.getSessionKey()));
       const parts = [h(doc, "h3", {}, t("quota.heading"))];
       const result = entry?.result;
@@ -295,6 +296,7 @@ export function renderSettings(ctx) {
       const tier = spec.slots.length > 1 && (available || v.hasStoredKey()) ? ` · ${t(slotIsFree(id) ? "settings.freeTierTag" : "settings.paidTierTag")}` : "";
       status.textContent = text + tier;
       checkButton.disabled = checking || (!available && !keyless);
+      checkButton.setAttribute("aria-busy", String(checking));
       checkButton.setAttribute("title", available || keyless ? "" : t("settings.checkNoKey"));
       checkButton.textContent = t(checking ? "settings.checkRunning" : "settings.checkModels");
     };
@@ -932,6 +934,7 @@ export function renderSettings(ctx) {
   const refreshCheckAll = () => {
     const any = Object.values(loadedKeys()).some((k) => k !== null);
     checkAllButton.disabled = checkingAll || !any;
+    checkAllButton.setAttribute("aria-busy", String(checkingAll));
     checkAllButton.setAttribute("title", any ? "" : t("settings.checkNoKey"));
     checkAllButton.textContent = t(checkingAll ? "settings.checkRunning" : "settings.checkAll");
   };
