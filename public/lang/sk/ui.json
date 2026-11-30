@@ -2636,5 +2636,7 @@
   "guide.chooser.q2.tip": "Odpovedzte áno, keď by sa rôzne úlohy mali dostať k rôznym workerom, napríklad otázka pre bezpečnostného experta alebo pre kuchára.",
   "guide.chooser.q3.tip": "Odpovedzte áno, keď by zlá alebo nedbalá odpoveď niekoho niečo stála, takže sa kontrola za svoje ďalšie volania oplatí.",
   "about.fullName": "Celý názov",
-  "about.fullTask": "Celé zadanie"
+  "about.fullTask": "Celé zadanie",
+  "compare.set.side": "Pozrite sa na ne vedľa seba",
+  "compare.set.sideHint": "Nahrané behy tejto sady sa prehrávajú spoločne na jedných hodinách. Stlačte Play a pozrite sa, ako každý návrh pracuje na rovnakej úlohe."
 }

@@ -2635,5 +2635,7 @@
   "guide.chooser.q2.tip": "Answer yes when different tasks should go to different workers, for example a question for a security expert or for a cook.",
   "guide.chooser.q3.tip": "Answer yes when a wrong or careless answer would cost someone, so a check is worth its extra calls.",
   "about.fullName": "Whole name",
-  "about.fullTask": "Whole prompt"
+  "about.fullTask": "Whole prompt",
+  "compare.set.side": "Watch them side by side",
+  "compare.set.sideHint": "The recorded runs of this set play together on one clock. Press Play and see how each design works on the same task."
 }

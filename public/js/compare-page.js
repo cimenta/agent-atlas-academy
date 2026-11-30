@@ -54,12 +54,23 @@ export async function renderSets(ctx, setId, loader) {
   host.append(body);
   const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
   const cache = new Map();
+  let sideHandle = null;
+  ctx.onLeave?.(() => sideHandle?.destroy?.());
   const show = async () => {
     const set = current;
     if (!cache.has(set.id)) cache.set(set.id, (await loadCompareRuns(set.runs.map((r) => r.id), loader)).runs);
     if (ctx.isStale() || set !== current) return;
     const runs = cache.get(set.id);
-    body.replaceChildren(drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; keepSetInAddress(doc, current.id); show(); } }));
+    sideHandle?.destroy?.();
+    sideHandle = null;
+    const table = drawSets({ doc, t, sets, current: set, rows: setRows(set, runs), missing: missingRuns(set, runs), simple, num, onSet: (id) => { current = sets.find((s) => s.id === id) ?? current; keepSetInAddress(doc, current.id); show(); } });
+    // Under the table: the runs of the set playing side by side on one clock, the same view as the Library comparison.
+    const parts = [table];
+    if (runs.length >= 2) {
+      sideHandle = compareSide({ doc, t, runs, clockApi: ctx.win ?? globalThis, num });
+      parts.push(h(doc, "section", { class: "set-side", "data-ui": "set-side" }, h(doc, "h2", {}, t("compare.set.side")), h(doc, "p", { class: "muted" }, t("compare.set.sideHint")), sideHandle.element));
+    }
+    body.replaceChildren(...parts);
   };
   await show();
 }
