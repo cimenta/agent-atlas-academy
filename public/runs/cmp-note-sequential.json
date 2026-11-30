@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "id": "cmp-note-sequential",
+  "title": "Write a short note that explains what a password manager is.",
+  "language": "en",
+  "pattern": "sequential",
+  "recordedWith": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Write a short note that explains what a password manager is.",
+      "pattern": "sequential",
+      "design": {
+        "pattern": "sequential",
+        "nodes": [
+          {
+            "id": "planner",
+            "agent": "planner",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "researcher",
+            "agent": "researcher",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "writer",
+            "agent": "writer",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          }
+        ],
+        "edges": [
+          {
+            "from": "planner",
+            "to": "researcher"
+          },
+          {
+            "from": "researcher",
+            "to": "writer"
+          }
+        ]
+      },
+      "t": 2
+    },
+    {
+      "type": "agent_start",
+      "agent": "planner",
+      "role": "Planner",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: planner\nYou are the Planner. Break the task into a short numbered plan of 3 to 5 steps. Do not do the work yourself.\nKeep every reply under 300 words. Answer in English.",
+      "t": 4
+    },
+    {
+      "type": "round",
+      "agent": "planner",
+      "round": 1,
+      "ms": 1629,
+      "stop": "end_turn",
+      "usage": {
+        "input": 92,
+        "output": 203
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoErGZHA31xTgQeuGdm",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 92,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 203,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 1633
+    },
+    {
+      "type": "agent_output",
+      "agent": "planner",
+      "text": "1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits.",
+      "tokens": {
+        "input": 92,
+        "output": 203
+      },
+      "t": 1633
+    },
+    {
+      "type": "handoff",
+      "from": "planner",
+      "to": "researcher",
+      "note": "1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits.",
+      "t": 1633
+    },
+    {
+      "type": "agent_start",
+      "agent": "researcher",
+      "role": "Researcher",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: researcher\nYou are the Researcher. Collect the facts the task needs. If you have a web search tool, use it, and state only facts you found or know. Name your sources when you have them. Keep it brief.\nKeep every reply under 300 words. Answer in English.",
+      "t": 1633
+    },
+    {
+      "type": "round",
+      "agent": "researcher",
+      "round": 1,
+      "ms": 4593,
+      "stop": "end_turn",
+      "usage": {
+        "input": 327,
+        "output": 857
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nThe previous agent (planner) wrote:\n1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits."
+        }
+      ],
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpwsKEAgUGAI4AUIIdGhpbmtpbmcSDFQ58sl/F+hlE+PGRhoMLcw9ZPXuGZeRs3qAIjC5H8fSOPNZbp1XksHGioeajqvP7Cr5JLZZzzYq4+LQcfV32cavGB6kyTeHClNzO88qxAqqv1ju4A5KSxbDlYdATLvvZW0Gj750KkF90gaQ4uPY7VzoXiAvXdzOIsF94Fl3twljalbniToFtSH1JLBSaE417FiiSuJmOkkI1YzvxCgYUOMySHUmBAJsZf6eMBiR5BoRMPDbyRyVUqvAoOE7jTHvKZIsaBJXATHEFI67ORMzvasVtYF+pWCdDsGWYLSk64MFinbks9JcpkKHWqOIncHFxepHZpKHUquPjRetDsutBmRy6Cq8J35D89PrO3PTl3H9jJJNHhHjMlqfqhOvkQk/XC2UvsYU5h7kHD2ZvZiANfWm8DcckVregpVcH48m4//w3rRNNM1rejrJCjCV0xi6vBqBCyzr+bsscRSFfWcLio59LbWJksiVupyptsypxnHoTGEWLtWLaT3m3mibIwecxnJlbmKmHogGCRNJsUr9oln/zJeJn6K7JQRvD29IM5zvqAxVxZm5vCNQ6MTcKXvC+aUebt1Mapik4SN2rT9OEmJhljuPnqEO4T9ssi9Vo3Cu3srAzYnPK36Vtu0cqt/dMfYLBOtv16VUkTUtCBIRblZ9VfFr08Cc1ZoJadFBnb8OSqeFWCZL+P28Uz5MhcaSAFRnqxtFG1OXhkDtsZ/w9nwtVRPu3nbF9/YFZmYzGVV6kmnqU51idx62mK0uxwmoflutXm87oKCtSbC+3NPXk08Lfplg/tMc2s3kIVMHdZ31kg9JCC3ZQ6H9MfVbFO9+1bxb2avmgVlvlBBmZ391JkvLOR/S333z9AtBKhwBHeCC9ddAf8lddJo0u3JJCl1JueQTtalpryAKOptMNT75tA5xhuQE82TBXx1S7cqAnEgfw/rMWAiKBpxJq+KZvlPrcdsbw9vlMx73ZG2tJrfwhqmeniF0IM8JWd3jw4Y7j7XpJKkWgm7SpH8lUNwybPbuuxq6dfjPUMAIyd+oyLtxA7QlFFGPga7d88CZXWhuY24xrcTTaCPW8UlHDkj5KVE0bVTwUIqbvc3ipG9eERX9hbitC0Z0d7LFPh2jJ+i2eRd8D63YZOw1r7dedcWvi+8U6LKvwSCfIPFM41NBLxE95q3+IdQKdYotP/DEdU0i6IurE2lG13x5MaxpXPzJb4Sx4R1ojxotPC6xmbTLx/1SyT1PXgeigZcq4SG8Bhto8n+lFkkuh9NWANjBAWTT/ZO2qf0uc9Ub4Pye71XxUxl2ybm38+wjERv5fb6cfpxjf+YoCfcWo4ca44xIU1PGsRH081cE4FsaEx0F0U0w/LnqLaZI/oIqdrsZr4Z/GtLxA4yzQoK5Yee3fOyHmV3QZvzoODP13fRWtrjP9AXa7tx/OG8ry0oAVc5AQs24Ldyr+K674oFL5Rq0mXobwUw2lBv/N6YHYFr5tclPu2ygJHD7e0R+EAMwWc1kPRNJZmdYbfXy8msCt42YQTMloyj+hD5Nqk2pMv9RitZR2g0TCM3oOzWi+ymWEfdwlrmlKXon10DliHmw/jp0SE11VLUxWpM1S00cMhr5dsUIhXroan752C8NE4lwugZXvOBc00hHgQd2BjbcXIhhD8LlDlaqCqea4Qx9vbAXKRKfp51WCP7yaOjAYIcIf0y+i2/E16tarMoVpQ79W+qLJHBKEgHU6gum9Kh/nZOIPm31VJ6j+Mca1sOiObWKLY84jMuDl6jw/wKtRTHhf9GeZg5phFwCvuHmSy+dQ4lkF8pH4IAnNGb3Yp5U2nSt2OLINPG+gVp9Ho7IWRgMnSe+DjPhK0rQFm/YWNfiwAOXCah0LfhwaibQ4gbeY1ckbhE7vt0qg1bfY4+3/G6zGAE="
+        },
+        {
+          "type": "text",
+          "text": "**Research notes: password managers**\n\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\n\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\n\n2. **Architecture:** Most consumer managers use a \"zero-knowledge\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\n\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\n\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\n\n5. **Options:**\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\n\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoExVcYba93NigXF1cX",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 327,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 857,
+            "output_tokens_details": {
+              "thinking_tokens": 288
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 6226
+    },
+    {
+      "type": "agent_output",
+      "agent": "researcher",
+      "text": "**Research notes: password managers**\n\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\n\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\n\n2. **Architecture:** Most consumer managers use a \"zero-knowledge\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\n\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\n\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\n\n5. **Options:**\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\n\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics.",
+      "tokens": {
+        "input": 327,
+        "output": 857
+      },
+      "t": 6226
+    },
+    {
+      "type": "handoff",
+      "from": "researcher",
+      "to": "writer",
+      "note": "**Research notes: password managers**\n\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\n\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\n\n2. **Architecture:** Most consumer managers use a \"zero-knowledge\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\n\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\n\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\n\n5. **Options:**\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\n\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics.",
+      "t": 6226
+    },
+    {
+      "type": "agent_start",
+      "agent": "writer",
+      "role": "Writer",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: writer\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\nKeep every reply under 300 words. Answer in English.",
+      "t": 6226
+    },
+    {
+      "type": "round",
+      "agent": "writer",
+      "round": 1,
+      "ms": 2669,
+      "stop": "end_turn",
+      "usage": {
+        "input": 670,
+        "output": 398
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nThe previous agent (researcher) wrote:\n**Research notes: password managers**\n\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\n\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\n\n2. **Architecture:** Most consumer managers use a \"zero-knowledge\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\n\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\n\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\n\n5. **Options:**\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\n\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "**What is a password manager?**\n\nA password manager is software that stores your login details (usernames and passwords) in one encrypted place, called a vault. It fills them into websites and apps when you need them, and most can generate strong, random passwords for new accounts.\n\n**Why use one?**\n- You can use a unique, strong password for every site. If one site is breached, your other accounts stay safe.\n- You only need to remember one master password.\n\n**How it stays secure**\nMost consumer managers use \"zero-knowledge\" encryption. Your vault is encrypted on your device with a key derived from your master password. The provider stores only the encrypted data and cannot read it. The trade-off: if you forget your master password, the provider generally cannot recover your vault.\n\n**Protecting the manager itself**\n- Choose a long passphrase as your master password.\n- Turn on two-factor authentication for the manager account.\n\n**Common options**\n- **Built-in:** Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge.\n- **Dedicated:** Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n\nCheck each vendor's current security page before relying on specific audit claims or features, as these change over time."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoFJ7Zm11a6GAFE35LV",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 670,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 398,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 8896
+    },
+    {
+      "type": "agent_output",
+      "agent": "writer",
+      "text": "**What is a password manager?**\n\nA password manager is software that stores your login details (usernames and passwords) in one encrypted place, called a vault. It fills them into websites and apps when you need them, and most can generate strong, random passwords for new accounts.\n\n**Why use one?**\n- You can use a unique, strong password for every site. If one site is breached, your other accounts stay safe.\n- You only need to remember one master password.\n\n**How it stays secure**\nMost consumer managers use \"zero-knowledge\" encryption. Your vault is encrypted on your device with a key derived from your master password. The provider stores only the encrypted data and cannot read it. The trade-off: if you forget your master password, the provider generally cannot recover your vault.\n\n**Protecting the manager itself**\n- Choose a long passphrase as your master password.\n- Turn on two-factor authentication for the manager account.\n\n**Common options**\n- **Built-in:** Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge.\n- **Dedicated:** Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n\nCheck each vendor's current security page before relying on specific audit claims or features, as these change over time.",
+      "tokens": {
+        "input": 670,
+        "output": 398
+      },
+      "t": 8896
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 1089,
+        "output": 1458,
+        "searches": 0,
+        "steps": 3
+      },
+      "finalText": "**What is a password manager?**\n\nA password manager is software that stores your login details (usernames and passwords) in one encrypted place, called a vault. It fills them into websites and apps when you need them, and most can generate strong, random passwords for new accounts.\n\n**Why use one?**\n- You can use a unique, strong password for every site. If one site is breached, your other accounts stay safe.\n- You only need to remember one master password.\n\n**How it stays secure**\nMost consumer managers use \"zero-knowledge\" encryption. Your vault is encrypted on your device with a key derived from your master password. The provider stores only the encrypted data and cannot read it. The trade-off: if you forget your master password, the provider generally cannot recover your vault.\n\n**Protecting the manager itself**\n- Choose a long passphrase as your master password.\n- Turn on two-factor authentication for the manager account.\n\n**Common options**\n- **Built-in:** Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge.\n- **Dedicated:** Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\n\nCheck each vendor's current security page before relying on specific audit claims or features, as these change over time.",
+      "t": 8897
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "planner",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: planner\\nYou are the Planner. Break the task into a short numbered plan of 3 to 5 steps. Do not do the work yourself.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:07Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:29:08Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:07Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:07Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:29:08 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoErGZHA31xTgQeuGdm\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":92,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":203,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 1626,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 1632
+    },
+    {
+      "type": "api_call",
+      "agent": "researcher",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: researcher\\nYou are the Researcher. Collect the facts the task needs. If you have a web search tool, use it, and state only facts you found or know. Name your sources when you have them. Keep it brief.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nThe previous agent (planner) wrote:\\n1. Define the core idea: a password manager is software that stores login credentials securely and fills them in for you.\\n2. Outline how it works: a single master password unlocks an encrypted vault that holds all other passwords.\\n3. Highlight key benefits: stronger unique passwords for every site, fewer forgotten logins, and automatic autofill.\\n4. Address security basics: explain that the vault is encrypted, the master password must be strong, and two-factor authentication adds protection.\\n5. Close with practical guidance: note common options (built-in browser managers, dedicated apps) and advise choosing one with a good reputation and regular security audits.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:09Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:29:13Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:08Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:09Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:29:13 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoExVcYba93NigXF1cX\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"CAQSpwsKEAgUGAI4AUIIdGhpbmtpbmcSDFQ58sl/F+hlE+PGRhoMLcw9ZPXuGZeRs3qAIjC5H8fSOPNZbp1XksHGioeajqvP7Cr5JLZZzzYq4+LQcfV32cavGB6kyTeHClNzO88qxAqqv1ju4A5KSxbDlYdATLvvZW0Gj750KkF90gaQ4uPY7VzoXiAvXdzOIsF94Fl3twljalbniToFtSH1JLBSaE417FiiSuJmOkkI1YzvxCgYUOMySHUmBAJsZf6eMBiR5BoRMPDbyRyVUqvAoOE7jTHvKZIsaBJXATHEFI67ORMzvasVtYF+pWCdDsGWYLSk64MFinbks9JcpkKHWqOIncHFxepHZpKHUquPjRetDsutBmRy6Cq8J35D89PrO3PTl3H9jJJNHhHjMlqfqhOvkQk/XC2UvsYU5h7kHD2ZvZiANfWm8DcckVregpVcH48m4//w3rRNNM1rejrJCjCV0xi6vBqBCyzr+bsscRSFfWcLio59LbWJksiVupyptsypxnHoTGEWLtWLaT3m3mibIwecxnJlbmKmHogGCRNJsUr9oln/zJeJn6K7JQRvD29IM5zvqAxVxZm5vCNQ6MTcKXvC+aUebt1Mapik4SN2rT9OEmJhljuPnqEO4T9ssi9Vo3Cu3srAzYnPK36Vtu0cqt/dMfYLBOtv16VUkTUtCBIRblZ9VfFr08Cc1ZoJadFBnb8OSqeFWCZL+P28Uz5MhcaSAFRnqxtFG1OXhkDtsZ/w9nwtVRPu3nbF9/YFZmYzGVV6kmnqU51idx62mK0uxwmoflutXm87oKCtSbC+3NPXk08Lfplg/tMc2s3kIVMHdZ31kg9JCC3ZQ6H9MfVbFO9+1bxb2avmgVlvlBBmZ391JkvLOR/S333z9AtBKhwBHeCC9ddAf8lddJo0u3JJCl1JueQTtalpryAKOptMNT75tA5xhuQE82TBXx1S7cqAnEgfw/rMWAiKBpxJq+KZvlPrcdsbw9vlMx73ZG2tJrfwhqmeniF0IM8JWd3jw4Y7j7XpJKkWgm7SpH8lUNwybPbuuxq6dfjPUMAIyd+oyLtxA7QlFFGPga7d88CZXWhuY24xrcTTaCPW8UlHDkj5KVE0bVTwUIqbvc3ipG9eERX9hbitC0Z0d7LFPh2jJ+i2eRd8D63YZOw1r7dedcWvi+8U6LKvwSCfIPFM41NBLxE95q3+IdQKdYotP/DEdU0i6IurE2lG13x5MaxpXPzJb4Sx4R1ojxotPC6xmbTLx/1SyT1PXgeigZcq4SG8Bhto8n+lFkkuh9NWANjBAWTT/ZO2qf0uc9Ub4Pye71XxUxl2ybm38+wjERv5fb6cfpxjf+YoCfcWo4ca44xIU1PGsRH081cE4FsaEx0F0U0w/LnqLaZI/oIqdrsZr4Z/GtLxA4yzQoK5Yee3fOyHmV3QZvzoODP13fRWtrjP9AXa7tx/OG8ry0oAVc5AQs24Ldyr+K674oFL5Rq0mXobwUw2lBv/N6YHYFr5tclPu2ygJHD7e0R+EAMwWc1kPRNJZmdYbfXy8msCt42YQTMloyj+hD5Nqk2pMv9RitZR2g0TCM3oOzWi+ymWEfdwlrmlKXon10DliHmw/jp0SE11VLUxWpM1S00cMhr5dsUIhXroan752C8NE4lwugZXvOBc00hHgQd2BjbcXIhhD8LlDlaqCqea4Qx9vbAXKRKfp51WCP7yaOjAYIcIf0y+i2/E16tarMoVpQ79W+qLJHBKEgHU6gum9Kh/nZOIPm31VJ6j+Mca1sOiObWKLY84jMuDl6jw/wKtRTHhf9GeZg5phFwCvuHmSy+dQ4lkF8pH4IAnNGb3Yp5U2nSt2OLINPG+gVp9Ho7IWRgMnSe+DjPhK0rQFm/YWNfiwAOXCah0LfhwaibQ4gbeY1ckbhE7vt0qg1bfY4+3/G6zGAE=\"},{\"type\":\"text\",\"text\":\"**Research notes: password managers**\\n\\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\\n\\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\\n\\n2. **Architecture:** Most consumer managers use a \\\"zero-knowledge\\\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\\n\\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\\n\\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\\n\\n5. **Options:**\\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\\n\\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":327,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":857,\"output_tokens_details\":{\"thinking_tokens\":288},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 4592,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 6226
+    },
+    {
+      "type": "api_call",
+      "agent": "writer",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: writer\\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nThe previous agent (researcher) wrote:\\n**Research notes: password managers**\\n\\nNo live web search was run, so these facts come from established knowledge. Verify specifics against the cited sources before publishing.\\n\\n1. **Core definition:** A password manager is software that stores login credentials and fills them into websites and apps. Most also generate strong random passwords. (Source: general industry documentation, e.g., Bitwarden and 1Password help centers.)\\n\\n2. **Architecture:** Most consumer managers use a \\\"zero-knowledge\\\" design. The vault is encrypted on your device with a key derived from your master password, usually via a key-derivation function such as PBKDF2 or Argon2, and encrypted with AES-256. The provider stores only ciphertext. Consequence: if you forget the master password, the provider generally cannot recover your vault.\\n\\n3. **Benefits:** Enables a unique, strong password per site, reducing damage from breaches and credential reuse. Users no longer need to memorize credentials.\\n\\n4. **Security guidance:** NIST SP 800-63B recommends long passwords or passphrases, discourages arbitrary composition rules and forced periodic changes, and permits password managers. Two-factor authentication should be enabled on the manager account itself.\\n\\n5. **Options:**\\n   - Built-in: Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge/Windows password tools.\\n   - Dedicated: Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\\n   - Bitwarden and 1Password have published third-party security audits. KeePass is open source, so its code can be independently reviewed.\\n\\n**Caveat for the note:** Audit claims and feature lists change over time. Check each vendor's current security page before naming specifics.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:14Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:29:16Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:13Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:14Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:29:16 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoFJ7Zm11a6GAFE35LV\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"**What is a password manager?**\\n\\nA password manager is software that stores your login details (usernames and passwords) in one encrypted place, called a vault. It fills them into websites and apps when you need them, and most can generate strong, random passwords for new accounts.\\n\\n**Why use one?**\\n- You can use a unique, strong password for every site. If one site is breached, your other accounts stay safe.\\n- You only need to remember one master password.\\n\\n**How it stays secure**\\nMost consumer managers use \\\"zero-knowledge\\\" encryption. Your vault is encrypted on your device with a key derived from your master password. The provider stores only the encrypted data and cannot read it. The trade-off: if you forget your master password, the provider generally cannot recover your vault.\\n\\n**Protecting the manager itself**\\n- Choose a long passphrase as your master password.\\n- Turn on two-factor authentication for the manager account.\\n\\n**Common options**\\n- **Built-in:** Apple Passwords/iCloud Keychain, Google Password Manager, Microsoft Edge.\\n- **Dedicated:** Bitwarden and KeePass (open source), 1Password and Dashlane (commercial).\\n\\nCheck each vendor's current security page before relying on specific audit claims or features, as these change over time.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":670,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":398,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 2669,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 8896
+    }
+  ],
+  "design": {
+    "pattern": "sequential",
+    "nodes": [
+      {
+        "id": "planner",
+        "agent": "planner",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "researcher",
+        "agent": "researcher",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      }
+    ],
+    "edges": [
+      {
+        "from": "planner",
+        "to": "researcher"
+      },
+      {
+        "from": "researcher",
+        "to": "writer"
+      }
+    ]
+  },
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "title": "Compare note: a chain of three",
+    "author": "Agent Atlas Academy",
+    "description": "A planner, a researcher and a writer work one after another on the same short note.\n\n**What it teaches**\n\nHow a chain gets a result from three steps, and that nobody sends the note back for a rewrite.\n\n**What to watch**\n\nThe number of model calls and the tokens next to the other two runs of this set.\n\nRead more: [the article](#/learn/sequential-chain)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 1089,
+    "output": 1458,
+    "searches": 0,
+    "steps": 3
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:29:06.596Z",
+  "endedAt": "2026-11-30T08:29:16.012Z",
+  "durationMs": 9416
+}

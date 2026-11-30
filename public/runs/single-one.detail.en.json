@@ -1,0 +1,6 @@
+{
+  "about": "One agent answers the sky question in a single call to the model, with no team around it. The same task is done by two agents in the sequential chain, so you can put the two side by side. It runs on Cloudflare, free tier.",
+  "how": "The agent gets the task and the app sends it to the model once. The reply is the result of the run. There is no other agent to hand work to and nothing to check the answer.",
+  "learns": "What an agent is before any pattern: one worker, one task, one answer. A team only helps when one call is not enough.",
+  "watch": "That there is one model call (85 tokens in, 403 out, about 8 seconds), and how the answer compares with the two-agent run on the same task."
+}

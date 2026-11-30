@@ -1,0 +1,9 @@
+{
+  "0": "Každý běh začíná úkolem: e-mail řediteli, zdvořilý, se třemi důvody.",
+  "3": "První návrh: zdvořilý, tři důvody s nadpisy a závěrečná věta.",
+  "7": "Evaluator říká přepracovat: třetí důvod jsou dvě věty a každý má být přesně jedna.",
+  "11": "Druhý návrh spojí třetí důvod do jedné věty a nic jiného nemění.",
+  "15": "Evaluator přijímá. Smyčka splnila úkol ve dvou kolech.",
+  "16": "Smyčka končí, protože byl návrh přijat, ne proto, že došla kola.",
+  "17": "Běh končí. Přijatý e-mail je výsledek."
+}

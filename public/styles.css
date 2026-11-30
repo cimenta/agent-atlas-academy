@@ -2304,6 +2304,7 @@ button.about-box b { padding-right: 0; }
 .set-pills .pill.on, .set-picks .pill[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-line); color: var(--accent); font-weight: 600; }
 .set-picks { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
 .set-table { margin: 10px 0; }
+.set-table td:nth-child(5) { white-space: nowrap; }
 .set-missing-cell { color: var(--muted); font-style: italic; }
 .set-own { color: var(--muted); font-size: 0.9rem; }
 

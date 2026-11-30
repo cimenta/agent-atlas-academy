@@ -6,12 +6,12 @@
     "en": {
       "title": "Compare note: a writer and an evaluator",
       "author": "Agent Atlas Academy",
-      "description": "A writer drafts the note and an evaluator checks it against the criteria; the writer rewrites it when it fails.\n\n**What it teaches**\n\nWhat checking costs: more calls for a result that meets the criteria.\n\n**What to watch**\n\nHow many rounds it took and what the check changed.\n\nRead more: [the article](#/learn/evaluator-loop)"
+      "description": "A writer drafts the note and an evaluator checks it against the criteria; the writer rewrites it when it fails.\n\n**What it teaches**\n\nWhat checking costs: more calls, and a check does not guarantee that the result meets the criteria.\n\n**What to watch**\n\nHow many rounds it took and what the check changed.\n\nRead more: [the article](#/learn/evaluator-loop)"
     },
     "cs": {
       "title": "Porovnání poznámky: pisatel a evaluator",
       "author": "Agent Atlas Academy",
-      "description": "Pisatel napíše poznámku a evaluator ji zkontroluje podle kritérií; když neprojde, pisatel ji přepíše.\n\n**Čemu se naučíte**\n\nCo stojí kontrola: víc volání za výsledek, který splňuje kritéria.\n\n**Na co se dívat**\n\nKolik kol to trvalo a co kontrola změnila.\n\nVíce si přečtěte: [článek](#/learn/evaluator-loop)"
+      "description": "Pisatel napíše poznámku a evaluator ji zkontroluje podle kritérií; když neprojde, pisatel ji přepíše.\n\n**Čemu se naučíte**\n\nCo stojí kontrola: víc volání, a kontrola nezaručí, že výsledek splní kritéria.\n\n**Na co se dívat**\n\nKolik kol to trvalo a co kontrola změnila.\n\nVíce si přečtěte: [článek](#/learn/evaluator-loop)"
     }
   },
   "library": {
@@ -22,8 +22,9 @@
       "cost"
     ],
     "teaches": {
-      "en": "What checking costs: more calls for a result that meets the criteria.",
-      "cs": "Co stojí kontrola: víc volání za výsledek, který splňuje kritéria."
+      "en": "What checking costs: more calls, and a check does not guarantee that the result meets the criteria.",
+      "cs": "Co stojí kontrola: víc volání, a kontrola nezaručí, že výsledek splní kritéria.",
+      "sk": "Čo stojí kontrola: viac volaní, a kontrola nezaručí, že výsledok splní kritériá."
     }
   },
   "design": {

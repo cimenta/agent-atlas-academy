@@ -8,13 +8,13 @@ const entry = (id, problem, route, simple, article, simpleRun, complexRun) => ({
 
 export const GUIDE_PATTERNS = [
   entry("sequential", "dep", "fixed", true, "sequential-chain", "sequential-simple", "sequential-complex"),
-  entry("parallel", "ind", "fixed", true, "parallel-fan-out-fan-in", null, "parallel-tools-split"),
+  entry("parallel", "ind", "fixed", true, "parallel-fan-out-fan-in", "parallel-simple", "parallel-tools-split"),
   entry("router", "who", "model", true, "router", "router-simple", "router-complex"),
-  entry("evaluator", "qual", "model", true, "evaluator-loop", "evaluator-simple", null),
+  entry("evaluator", "qual", "model", true, "evaluator-loop", "evaluator-simple", "evaluator-complex"),
   entry("supervisor", "who", "model", false, "supervisor-and-workers", "supervisor-simple", "supervisor-complex"),
   entry("handoff", "who", "model", false, "handoff", "handoff-simple", "handoff-complex"),
-  entry("voting", "qual", "fixed", false, "voting", null, null),
-  entry("debate", "qual", "fixed", false, "debate", "debate-simple", null),
+  entry("voting", "qual", "fixed", false, "voting", "voting-simple", "voting-complex"),
+  entry("debate", "qual", "fixed", false, "debate", "debate-simple", "debate-complex"),
   entry("mapreduce", "ind", "fixed", false, "map-reduce", "mapreduce-simple", "mapreduce-complex"),
   entry("planexec", "dep", "model", false, "plan-and-execute", "planexec-simple", "planexec-complex"),
 ];

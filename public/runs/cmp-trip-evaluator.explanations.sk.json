@@ -1,0 +1,9 @@
+{
+  "0": "Každý beh začína rovnakou úlohou ako ďalšie behy tejto sady.",
+  "3": "Prvý plán s rozpočtom, časovým plánom a rizikami.",
+  "7": "Verdikt: prepracovať. Rozpočet a časový plán spolu nesúhlasia.",
+  "11": "Druhý plán. Pisateľ zmenil časti, na ktoré evaluator ukázal.",
+  "15": "Verdikt: znova prepracovať. Časový plán má prehliadku s sprievodcom, ktorú rozpočet nezahŕňa.",
+  "16": "Slučka končí po dvoch kolách bez prijatého plánu.",
+  "17": "Beh končí. Výsledkom je druhý plán."
+}

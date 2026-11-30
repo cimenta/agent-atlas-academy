@@ -1,0 +1,6 @@
+{
+  "about": "Traja hlasujúci, botanik, kuchár a dieťa, odpovedajú každý sám, či je paradajka ovocie, alebo zelenina, a sčítanie spočíta hlasy. Beží na OpenRouter, bezplatná úroveň.",
+  "how": "Každý hlasujúci dostane rovnakú otázku a odpovedá bez toho, aby videl ostatných. Sčítanie prečíta tri odpovede a oznámi odpoveď, ktorú dala väčšina, a kto sa zhodol.",
+  "learns": "Nezávislé odpovede sa môžu líšiť. Hlasovanie ukáže, ako istá je skupina, nie kto má pravdu.",
+  "watch": "Že botanik a dieťa hovoria ovocie a kuchár zeleninu a ako sčítanie zachová menšinu vo svojej poznámke. Cena: 4 volania modelu, 642 tokenov na vstupe, 361 na výstupe, asi 19 sekúnd."
+}

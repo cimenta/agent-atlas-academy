@@ -1,0 +1,6 @@
+{
+  "about": "A writer drafts an email to the head teacher asking for a longer lunch break, and a strict evaluator checks it against exact rules: polite, under 150 words, three reasons, each reason one sentence. It runs on OpenRouter, free tier.",
+  "how": "The writer writes a draft. The evaluator answers with a verdict, revise or accept, and says what to change. The writer rewrites, and the loop ends when the evaluator accepts or the rounds run out.",
+  "learns": "Good criteria decide the quality, and every extra round costs tokens. The loop stops when the work is accepted.",
+  "watch": "Which rule fails first (the third reason was two sentences), and that the second draft fixes exactly that and is accepted. Cost: 4 model calls, 2,006 tokens in, 1,512 out, about 41 seconds."
+}

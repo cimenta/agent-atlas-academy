@@ -1,0 +1,6 @@
+{
+  "about": "Piati hlasujúci s rôznymi pohľadmi, učiteľ, vývojár, rodič, študent a skeptik, vyberajú každý najlepší prvý programovací jazyk pre dvanásťročného a sčítanie sa musí vyrovnať s rozdelenými hlasmi. Beží na OpenRouter, bezplatná úroveň.",
+  "how": "Každý hlasujúci odpovedá sám. Sčítanie spočíta hlasy, uvedie víťaznú odpoveď s dôvodom, vypíše, kto sa zhodol, a napíše poznámku o jednom hlasujúcom, ktorý nie.",
+  "learns": "Viac hlasujúcich robí výsledok stabilnejším a stojí viac. Rozdelené hlasy sú informácia, nie chyba.",
+  "watch": "Že štyria hlasujúci vyberú Scratch a rodič Python, a čo hovorí poznámka sčítania o menšine. Cena: 6 volaní modelu, 1 232 tokenov na vstupe, 1 356 na výstupe, asi 59 sekúnd."
+}

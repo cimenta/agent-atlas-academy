@@ -1,0 +1,6 @@
+{
+  "about": "Pisatel napíše návrh e-mailu řediteli školy s žádostí o delší obědovou pauzu a přísný evaluator ho zkontroluje podle přesných pravidel: zdvořile, do 150 slov, tři důvody, každý jednou větou. Běží na OpenRouter, bezplatná vrstva.",
+  "how": "Pisatel napíše návrh. Evaluator odpoví verdiktem, přepracovat, nebo přijmout, a řekne, co změnit. Pisatel to přepíše a smyčka skončí, když evaluator přijme nebo dojdou kola.",
+  "learns": "Kvalitu určují dobrá kritéria a každé další kolo stojí tokeny. Smyčka skončí, když je práce přijata.",
+  "watch": "Které pravidlo selže jako první (třetí důvod byl dvě věty) a že druhý návrh opraví přesně to a je přijat. Cena: 4 volání modelu, 2 006 tokenů na vstupu, 1 512 na výstupu, asi 41 sekund."
+}

@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "Good criteria decide the quality; every extra round costs tokens, and the loop stops when the work is accepted.",
-      "cs": "Kvalitu určují dobrá kritéria; každé další kolo stojí tokeny a smyčka skončí, když je práce přijata."
+      "cs": "Kvalitu určují dobrá kritéria; každé další kolo stojí tokeny a smyčka skončí, když je práce přijata.",
+      "sk": "Kvalitu určujú dobré kritériá; každé ďalšie kolo stojí tokeny a slučka skončí, keď je práca prijatá."
     }
   },
   "design": {
@@ -35,15 +36,15 @@
       {
         "id": "writer",
         "agent": "writer",
-        "model": "fast",
-        "slot": "google-free",
+        "model": "strong",
+        "slot": "openrouter-free",
         "search": false
       },
       {
         "id": "evaluator",
         "agent": "evaluator",
-        "model": "balanced",
-        "slot": "google-free",
+        "model": "strong",
+        "slot": "openrouter-free",
         "search": false
       }
     ],

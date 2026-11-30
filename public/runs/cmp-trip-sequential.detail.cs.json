@@ -1,0 +1,6 @@
+{
+  "about": "Planner, výzkumník a pisatel skládají plán jednodenního školního výletu pro 30 studentů jeden po druhém. Nic nekontroluje rozpočet proti časovému plánu. Všichni agenti běží na Claude Haiku.",
+  "how": "Každý agent dostane text toho před sebou: planner vypíše kroky, výzkumník doplní fakta a předpoklady, pisatel napíše plán. Text posledního agenta je výsledek.",
+  "learns": "Řetěz je u větší úlohy rychlý a levný, 3 volání modelu (1501 tokenů na vstupu, 2862 na výstupu, asi 19 sekund), ale části sedí k sobě jen tak, jak je pisatel sladí.",
+  "watch": "Co pisatel vezme z poznámek výzkumníka a zda rozpočet a časový plán spolu sedí, protože se nikdo nedívá."
+}

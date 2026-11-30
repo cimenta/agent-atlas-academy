@@ -1,0 +1,11 @@
+{
+  "0": "Každý běh začíná úkolem: tři způsoby, jak doma plýtvat méně jídlem.",
+  "1": "Domácí kuchař začíná. Nakupující začne hned po něm, bez čekání.",
+  "2": "Nakupující začíná současně, z jiného pohledu.",
+  "4": "Odpověď domácího kuchaře: před nákupem se podívejte do lednice a spíže.",
+  "6": "Odpověď nakupujícího, napsaná bez pohledu na odpověď kuchaře.",
+  "7": "Obě odpovědi se předají combineru.",
+  "9": "Combiner začíná až teď, protože potřebuje obě odpovědi.",
+  "11": "Combiner spojí oba seznamy do tří způsobů.",
+  "12": "Běh končí. Seznam combinera je výsledek."
+}

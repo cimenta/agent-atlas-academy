@@ -1,0 +1,9 @@
+{
+  "0": "Every run starts with the same task as the other runs of this set.",
+  "3": "The first plan, with a budget, a timetable and risks.",
+  "7": "Verdict: revise. The budget and the timetable do not agree.",
+  "11": "The second plan. The writer changed the parts the evaluator pointed at.",
+  "15": "Verdict: revise again. The timetable has a guided session that the budget does not cost.",
+  "16": "The loop ends after two rounds without an accepted plan.",
+  "17": "The run ends. The result is the second plan."
+}

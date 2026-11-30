@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "Independent answers can disagree; a vote shows how sure the group is, not who is right.",
-      "cs": "Nezávislé odpovědi se mohou lišit; hlasování ukáže, jak jistá je skupina, ne kdo má pravdu."
+      "cs": "Nezávislé odpovědi se mohou lišit; hlasování ukáže, jak jistá je skupina, ne kdo má pravdu.",
+      "sk": "Nezávislé odpovede sa môžu líšiť; hlasovanie ukáže, ako istá je skupina, nie kto má pravdu."
     }
   },
   "design": {
@@ -35,7 +36,7 @@
       {
         "id": "voter-1",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Botanist",
@@ -44,7 +45,7 @@
       {
         "id": "voter-2",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Cook",
@@ -53,7 +54,7 @@
       {
         "id": "voter-3",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Child",
@@ -62,7 +63,7 @@
       {
         "id": "tally",
         "agent": "tally",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false
       }

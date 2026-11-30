@@ -1,0 +1,6 @@
+{
+  "about": "Planner, výskumník a pisateľ pracujú jeden po druhom na krátkej poznámke o správcovi hesiel. Výsledok nikto nekontroluje. Všetci agenti bežia na Claude Haiku, takže tabuľka porovnáva vzory, nie modely.",
+  "how": "Každý agent dostane text toho pred sebou: planner vypíše, čo má poznámka povedať, výskumník to doplní faktami, pisateľ z nich napíše poznámku. Text posledného agenta je výsledok.",
+  "learns": "Reťaz dôjde k výsledku z troch jednoduchých krokov za 3 volania modelu (1089 tokenov na vstupe, 1458 na výstupe, asi 9 sekúnd) a nič v ňom nemôže poslať poznámku späť na prepísanie.",
+  "watch": "Čo pisateľ dostal od výskumníka a že výsledok je presne to, čo napísal posledný agent, bez kontroly."
+}

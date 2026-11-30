@@ -1,0 +1,6 @@
+{
+  "about": "Tři debatéři se přou o tom, zda má třída nahradit papírové učebnice tablety: jeden pro, jeden proti a třetí jim odpovídá. Vedou dvě kola a pak rozhodne soudce. Běží na OpenRouter, bezplatná vrstva.",
+  "how": "Každý debatér přečte, co napsali ostatní, a odpovídá. Po dvou kolech soudce přečte celou debatu a vydá verdikt s důvody.",
+  "learns": "Víc kol způsobí, že si argumenty odpovídají, ale také se opakují a stojí tokeny.",
+  "watch": "Co se změní mezi prvním a druhým kolem a zda soudce následuje silnější stranu. Cena: 7 volání modelu, 8 449 tokenů na vstupu, 3 070 na výstupu, asi 137 sekund."
+}

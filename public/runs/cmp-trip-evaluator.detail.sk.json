@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ napíše celý plán školského výletu a evaluator ho skontroluje podľa kritérií: rozpočet s číslami, časový plán s časmi, zoznam rizík s jednou akciou ku každému a rozpočet, ktorý súhlasí s časovým plánom. Obe kolá neprešli, takže beh skončil po dvoch kolách. Všetci agenti bežia na Claude Haiku.",
+  "how": "Evaluator odpovedá verdiktom a spätnou väzbou. Prepracovať pošle plán späť pisateľovi. Slučka skončí po dvoch kolách, aj keď je posledný verdikt stále prepracovať.",
+  "learns": "Kontrola nájde skutočné chyby: časový plán a rozpočet sa nezhodovali v sprevádzanej prehliadke. Stojí 4 volania modelu (7450 tokenov na vstupe, 4158 na výstupe, asi 20 sekúnd) a dve kolá to nevyriešili.",
+  "watch": "Čo evaluator v každom kole hovorí o rozpočte a časovom pláne a čo pisateľ zmenil."
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Jeden agent odpovie na otázku o modrej oblohe jedným volaním modelu, bez tímu okolo seba. Rovnakú úlohu robia dvaja agenti v sekvenčnom reťazci, takže ich môžete dať vedľa seba. Beží na Cloudflare, bezplatná úroveň.",
+  "how": "Agent dostane úlohu a aplikácia ju pošle modelu raz. Odpoveď je výsledok behu. Nie je tu ďalší agent, ktorému by odovzdal prácu, ani nikto, kto by odpoveď skontroloval.",
+  "learns": "Čo je agent ešte pred akýmkoľvek vzorom: jeden worker, jedna úloha, jedna odpoveď. Tím pomáha, len keď jedno volanie nestačí.",
+  "watch": "Že je tu jedno volanie modelu (85 tokenov na vstupe, 403 na výstupe, asi 8 sekúnd) a ako sa odpoveď líši od behu s dvoma agentmi na rovnakej úlohe."
+}

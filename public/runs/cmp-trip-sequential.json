@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "id": "cmp-trip-sequential",
+  "title": "Plan a one-day school trip to a science museum for 30 studen…",
+  "language": "en",
+  "pattern": "sequential",
+  "recordedWith": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.",
+      "pattern": "sequential",
+      "design": {
+        "pattern": "sequential",
+        "nodes": [
+          {
+            "id": "planner",
+            "agent": "planner",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "researcher",
+            "agent": "researcher",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "writer",
+            "agent": "writer",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          }
+        ],
+        "edges": [
+          {
+            "from": "planner",
+            "to": "researcher"
+          },
+          {
+            "from": "researcher",
+            "to": "writer"
+          }
+        ]
+      },
+      "t": 0
+    },
+    {
+      "type": "agent_start",
+      "agent": "planner",
+      "role": "Planner",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: planner\nYou are the Planner. Break the task into a short numbered plan of 3 to 5 steps. Do not do the work yourself.\nKeep every reply under 300 words. Answer in English.",
+      "t": 1
+    },
+    {
+      "type": "round",
+      "agent": "planner",
+      "round": 1,
+      "ms": 3584,
+      "stop": "end_turn",
+      "usage": {
+        "input": 113,
+        "output": 524
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list."
+        }
+      ],
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSpgYKEAgUGAI4AUIIdGhpbmtpbmcSDAx3oIsK5QVZ5hA8khoMBEtTo83jQXD/6whSIjB6+HV+8R8E6F7iJdTGHa36gbP7dAPu/9VdAVJk6FoIO+uYvb4QTB9LxKRj44/XI0AqwwWLUA0YrCBo5P5YrJkR58SDATUompbDwTz4RLrNqZbNK/CMjCTnKDO0l4O6YoBy9+MUmMh/9YlaRGFlDwYQlHW+gVi4HYEngmSfZ3BIFyM4SUjeFQf/+xKZD8BVfhkE6gUKqPA8lz1u7hHs5RQPUxt9TrudaLmYdmwjq3g6RwXdcX7ugkg4MSu1JGxoUujEJKIAFnc2n8oo6lxaLzvSowfDe3kZ/GpFIY0J+igeyOykGEj3kjXMN7ByogqK6X6sMMZWrPMqIsYHAnhvscbO/wYf5Lk76pPXHo2rByObYFOuVgxKMkLtoIGKxJipOj9J9Dhu+hR6nX/4NvKWOK4h0BHgh6TAso295DQCBmp0haOXOqHdS9QNsz6RAZG+tAI8qg5iPqXWt/8QTUk/2u2FCicEJASxBnLkKlp/MsNafFwwaDy2yRffkmn/Uz5CU5gc7X2V7POMS/aqhiiUfXwc8G72vNgi6Q6j0L7sEtlfUhQO5hvJZR0O1eGFp1fNa6/b3XAglnD5aYBVdvD15W8Tn541CoAWfrwXkmoBDsZyg1kXlupqQjN3LGr+49YoZHbi967vBLQHlXPfT2NVo0G/orUOyBcxnIw4PWlV6oVT4FEE5y2QzjIn84ja6ufLlesp1alwiTAPOK06r9RCSKnlWbAQ5FlFIT3wJGo6q6+9ELUTmSdLdHa1w3bPJ2nE8MacIaXJGO+NvGT2YaKzwYuKE977Y3KvQWwN8gEstNlLlGTHbkBQS0zO/nT6UrMp+zYSILpP5NX1GMrRWlj9WspimEjBa2vWC8hpcJEYfcdWy6W1wZd7vtAoUaA6MDEAEBi04DnTPwk9elI/7PpniCbTkF1tgiuCURpPBUyJtIXFGzHTzc6jt69OM2Tq5xvJFyuijXwrulXydYfuHYTKlpl5b9oy/gwe7i560KDbIrm7kZe8DSloUxgB"
+        },
+        {
+          "type": "text",
+          "text": "1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\n\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\n\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\n\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\n\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoHStibykW8CP8288oL",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 113,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 524,
+            "output_tokens_details": {
+              "thinking_tokens": 65
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 3585
+    },
+    {
+      "type": "agent_output",
+      "agent": "planner",
+      "text": "1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\n\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\n\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\n\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\n\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits.",
+      "tokens": {
+        "input": 113,
+        "output": 524
+      },
+      "t": 3585
+    },
+    {
+      "type": "handoff",
+      "from": "planner",
+      "to": "researcher",
+      "note": "1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\n\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\n\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\n\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\n\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits.",
+      "t": 3585
+    },
+    {
+      "type": "agent_start",
+      "agent": "researcher",
+      "role": "Researcher",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: researcher\nYou are the Researcher. Collect the facts the task needs. If you have a web search tool, use it, and state only facts you found or know. Name your sources when you have them. Keep it brief.\nKeep every reply under 300 words. Answer in English.",
+      "t": 3585
+    },
+    {
+      "type": "round",
+      "agent": "researcher",
+      "round": 1,
+      "ms": 6097,
+      "stop": "end_turn",
+      "usage": {
+        "input": 604,
+        "output": 960
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.\n\nThe previous agent (planner) wrote:\n1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\n\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\n\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\n\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\n\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits."
+        }
+      ],
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQStQsKEAgUGAI4AUIIdGhpbmtpbmcSDMcIvleDHaCWK8eLdxoMsp8Y6ZrZ3NxpajLjIjCAY89STDZtbc6GsMmE5UkrFYSv2/LZ9pN+hnv/eKs9r1fH52g6Vw8yh3XYVVVeG78q0goN4AfFbsqtY6JHGD3lUfaeFBT7d7p3jNxDMEkvsJWX78atnMxZRy+022hXR792GJqIayzCqH5YzNo/EGuPrRMj3n+x2VUW2P66WUfwG+juGB8WUfUKUaCraxpSyh4iLdZ8EvbaHDiNIt9LXQrvktVNJNUZzIWImyvdqb+X5eWAjJOeljtQx2F0Q1GgnY5i9WRlaMpLgv/dGAzeWm2zeg3tBzRULoB0BasM5G/eI3OItAvSAsnBqo5vDfEdw9fgiMOGchvarKFlPykWa1Sp+MbXdweHAWwCiXLwRL1PaWO58WppXQtdJpqhrZeMGKuiL1MFjH7Yy4TwH7+x/beoJ4EqpQYQoDcRjeqOfc4k48KW+Sku6KggBxF6+Jt1vtZAB7qC82CRa+L9CweX22EtqxMAJNvAdcosZhTqp8n/SVGxd7gaTmNhWbkYmMcqli6poKbRLAhRQNuALUdLWIYqb9r45VJim+2zq5jpYohdoLWGQC8MPcZs5CvMcpjs/4lTKgQjDNp6B9dYA66NHGyTrLt4JsfU85Jo4hk1sQC/E2tWZnxkJLTy83jzX2uYTfnacA/wXwSbYlbcRAVMjaTRfwssDWCke30eHqUzojAKBW4JPw5+4Ox+aJCjquT/H2ScM7E4QE0qFu3fa1fuacY6R3b+7aDMm1m86IxdqACDpdXNVUvvKka5VHGMAnGjYCGZwi4f7UVh2xlNgCJfsVOtYssbluvck4xQ4gqAvB7zg0DN11f3RBu2CYUJ1ameDIwkTcGRFc6ZmkRyl0PK5mykF9czRqIlmtgySPTVkcFMQx8qkPVyKSeic3Y+EFkLWEmCdPhf7LTgkmPh9eQ9IWxJaSUpI6JTbvfJ9eKQAGuKtj8DxNR1CbsyHKQA+WsTz+yt7/bQ2U+CyuPfpvpP9Yh07b/BxmqTfq17jw2PI7PWc4+x653I6ZzmcRmqXyegidl867Cov8dwG6A8lEOs/9kJxqwA0g+sexMtJa1KMgWh8Etn1kymEE7MVBcQeL0Ww2Y435CKMYci0wUNkCZNhsTFto78nd1M7Q6BpddGoa/SasHkHFBXgMuwnlzSFOV4O5pQ1Tk48Q/uh98X3/FrOMdRwLtylg9hjIWml6ZHD8AsK0vJ3nhCxJecPpwuLqCM4bHw7o5e2k3+S18NcjPcThdVLBb6M0EDWgEhY7phDeqgWFvaV0Q9UuPG2fw8JmQNV1/s+Y3mA7ZKCsJASSmK0idnVPwRhuhrbjaOJGOwjzWSQMnIwMIesoMWJIw6PPjZ4h5FyW/56iaqEoZIylHG3V+hpHyStCd+M/9uN/Z36O71Hq69U9prplU7yQcNoK0oA+J2cs5sCG1Tt3luOAWi/UO44xk7MRpZJxzbCCmzrTKdMWbcSLIzS5EQAJA7k5Yur4rwb+wkXJaH94dXDgvte6WJg43Z9yLAFcIaGQvhSv1brecsCGpdy6EBDvy0QmxGt+jG8yLsNUiSP9vVFM6jvEtFxjTfYn1fIl703jxN/5cgQ3Ix3lPjnM9HS2EG+0SOV3DiCie8H/mtmro4Dp+z09c0ZJDeRjAuwbGmccMoIKAzdfYf1B/qHgVh5tg8KXvaI800o1+m7WxwzhU6wlspSpptqWVtwgyemEmWpkG4gVq9vwqgTgG1nHH5YFRmmQy1lJyWztyX0JwJnkHtrGXIT190XoBOjTnfUbes8hK7s3CMHQgyhDS4Qo7ayeAgzGF+a3umUxEllRw4MzGPcp6IWUfZcy1Tf8skXfozwb4HxJ1PfPFGMj2eWkcRgbghsHIEefVVojnVZVhmITG2JCjz9Sng2gr1vJ4YAQ=="
+        },
+        {
+          "type": "text",
+          "text": "**Research notes for the 30-student science museum trip**\n\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\n\n**1. Supervision ratios**\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\n\n**2. Museum booking rules**\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\n\n**3. Budget and timing**\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\n\n**4. Risk areas that commonly need controls**\n- Headcount at each exhibit area and at the meeting point.\n- Medical needs and allergies, especially for food on site.\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\n\n**Gaps to resolve before planning proceeds**\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\n\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit page."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoHi6GQnChpshn3m68T",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 604,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 960,
+            "output_tokens_details": {
+              "thinking_tokens": 298
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 9682
+    },
+    {
+      "type": "agent_output",
+      "agent": "researcher",
+      "text": "**Research notes for the 30-student science museum trip**\n\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\n\n**1. Supervision ratios**\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\n\n**2. Museum booking rules**\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\n\n**3. Budget and timing**\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\n\n**4. Risk areas that commonly need controls**\n- Headcount at each exhibit area and at the meeting point.\n- Medical needs and allergies, especially for food on site.\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\n\n**Gaps to resolve before planning proceeds**\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\n\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit page.",
+      "tokens": {
+        "input": 604,
+        "output": 960
+      },
+      "t": 9682
+    },
+    {
+      "type": "handoff",
+      "from": "researcher",
+      "to": "writer",
+      "note": "**Research notes for the 30-student science museum trip**\n\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\n\n**1. Supervision ratios**\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\n\n**2. Museum booking rules**\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\n\n**3. Budget and timing**\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\n\n**4. Risk areas that commonly need controls**\n- Headcount at each exhibit area and at the meeting point.\n- Medical needs and allergies, especially for food on site.\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\n\n**Gaps to resolve before planning proceeds**\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\n\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit ",
+      "t": 9682
+    },
+    {
+      "type": "agent_start",
+      "agent": "writer",
+      "role": "Writer",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: writer\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\nKeep every reply under 300 words. Answer in English.",
+      "t": 9682
+    },
+    {
+      "type": "round",
+      "agent": "writer",
+      "round": 1,
+      "ms": 9784,
+      "stop": "end_turn",
+      "usage": {
+        "input": 784,
+        "output": 1378
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.\n\nThe previous agent (researcher) wrote:\n**Research notes for the 30-student science museum trip**\n\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\n\n**1. Supervision ratios**\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\n\n**2. Museum booking rules**\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\n\n**3. Budget and timing**\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\n\n**4. Risk areas that commonly need controls**\n- Headcount at each exhibit area and at the meeting point.\n- Medical needs and allergies, especially for food on site.\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\n\n**Gaps to resolve before planning proceeds**\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\n\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit page."
+        }
+      ],
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "# One-Day Science Museum Trip: 30 Students\n\n**Assumptions (confirm before booking):** secondary age group, UK-style school, one day, 30 students. Prices are placeholders. Replace them with written quotes.\n\n## Budget (placeholder figures)\n\n| Item | Cost |\n|---|---|\n| Museum entry (30 × £8) | £240 |\n| Workshop (30 × £4) | £120 |\n| Coach, return | £350 |\n| Insurance | £60 |\n| **Subtotal** | **£770** |\n| Contingency (10%) | £77 |\n| **Total** | **£847** (about £28 per student) |\n\n## Timetable\n\n- **08:30** Meet at school, register\n- **08:45** Depart\n- **09:30** Arrive, headcount, briefing\n- **09:45–11:00** Free exploration in assigned zones\n- **11:00–12:00** Booked workshop\n- **12:00–12:45** Lunch (check allergies first)\n- **12:45–14:15** Planetarium or set exhibits\n- **14:15** Headcount\n- **14:30** Depart\n- **15:30** Return, collection\n\n## Staffing\n\nPlan for 1 lead teacher and 3 adults, which is about 1:10. Check this against your school's and local authority's ratio policy, and make sure one adult holds a first-aid qualification.\n\n## Risk List\n\n| Risk | Control |\n|---|---|\n| Student lost | Buddy pairs, headcounts at every transition, meeting point agreed |\n| Allergy during lunch | Medical list carried by lead, allergy-safe packed lunches |\n| Medical emergency | First-aider on site, emergency contacts on phone |\n| Loud or bright exhibits | Warn students, quiet area available, sensory-sensitive students briefed |\n| Hazardous demonstrations | Stay behind marked lines, follow staff instructions |\n| Transport incident | Vetted coach company, seatbelt check, insurance confirmed |\n| Weather or cancellation | Indoor venue, cancellation terms agreed in writing |\n\n## Next Steps\n\n1. Confirm city, museum, date and exact age group.\n2. Get written quotes and check the museum's group-booking rules.\n3. Obtain head-teacher or governor approval and set consent deadlines several weeks ahead.\n4. Verify ratios against current DfE and local guidance."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYoJAHcaK7huDNhkr1zj",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 784,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1378,
+            "output_tokens_details": {
+              "thinking_tokens": 586
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 19466
+    },
+    {
+      "type": "agent_output",
+      "agent": "writer",
+      "text": "# One-Day Science Museum Trip: 30 Students\n\n**Assumptions (confirm before booking):** secondary age group, UK-style school, one day, 30 students. Prices are placeholders. Replace them with written quotes.\n\n## Budget (placeholder figures)\n\n| Item | Cost |\n|---|---|\n| Museum entry (30 × £8) | £240 |\n| Workshop (30 × £4) | £120 |\n| Coach, return | £350 |\n| Insurance | £60 |\n| **Subtotal** | **£770** |\n| Contingency (10%) | £77 |\n| **Total** | **£847** (about £28 per student) |\n\n## Timetable\n\n- **08:30** Meet at school, register\n- **08:45** Depart\n- **09:30** Arrive, headcount, briefing\n- **09:45–11:00** Free exploration in assigned zones\n- **11:00–12:00** Booked workshop\n- **12:00–12:45** Lunch (check allergies first)\n- **12:45–14:15** Planetarium or set exhibits\n- **14:15** Headcount\n- **14:30** Depart\n- **15:30** Return, collection\n\n## Staffing\n\nPlan for 1 lead teacher and 3 adults, which is about 1:10. Check this against your school's and local authority's ratio policy, and make sure one adult holds a first-aid qualification.\n\n## Risk List\n\n| Risk | Control |\n|---|---|\n| Student lost | Buddy pairs, headcounts at every transition, meeting point agreed |\n| Allergy during lunch | Medical list carried by lead, allergy-safe packed lunches |\n| Medical emergency | First-aider on site, emergency contacts on phone |\n| Loud or bright exhibits | Warn students, quiet area available, sensory-sensitive students briefed |\n| Hazardous demonstrations | Stay behind marked lines, follow staff instructions |\n| Transport incident | Vetted coach company, seatbelt check, insurance confirmed |\n| Weather or cancellation | Indoor venue, cancellation terms agreed in writing |\n\n## Next Steps\n\n1. Confirm city, museum, date and exact age group.\n2. Get written quotes and check the museum's group-booking rules.\n3. Obtain head-teacher or governor approval and set consent deadlines several weeks ahead.\n4. Verify ratios against current DfE and local guidance.",
+      "tokens": {
+        "input": 784,
+        "output": 1378
+      },
+      "t": 19467
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 1501,
+        "output": 2862,
+        "searches": 0,
+        "steps": 3
+      },
+      "finalText": "# One-Day Science Museum Trip: 30 Students\n\n**Assumptions (confirm before booking):** secondary age group, UK-style school, one day, 30 students. Prices are placeholders. Replace them with written quotes.\n\n## Budget (placeholder figures)\n\n| Item | Cost |\n|---|---|\n| Museum entry (30 × £8) | £240 |\n| Workshop (30 × £4) | £120 |\n| Coach, return | £350 |\n| Insurance | £60 |\n| **Subtotal** | **£770** |\n| Contingency (10%) | £77 |\n| **Total** | **£847** (about £28 per student) |\n\n## Timetable\n\n- **08:30** Meet at school, register\n- **08:45** Depart\n- **09:30** Arrive, headcount, briefing\n- **09:45–11:00** Free exploration in assigned zones\n- **11:00–12:00** Booked workshop\n- **12:00–12:45** Lunch (check allergies first)\n- **12:45–14:15** Planetarium or set exhibits\n- **14:15** Headcount\n- **14:30** Depart\n- **15:30** Return, collection\n\n## Staffing\n\nPlan for 1 lead teacher and 3 adults, which is about 1:10. Check this against your school's and local authority's ratio policy, and make sure one adult holds a first-aid qualification.\n\n## Risk List\n\n| Risk | Control |\n|---|---|\n| Student lost | Buddy pairs, headcounts at every transition, meeting point agreed |\n| Allergy during lunch | Medical list carried by lead, allergy-safe packed lunches |\n| Medical emergency | First-aider on site, emergency contacts on phone |\n| Loud or bright exhibits | Warn students, quiet area available, sensory-sensitive students briefed |\n| Hazardous demonstrations | Stay behind marked lines, follow staff instructions |\n| Transport incident | Vetted coach company, seatbelt check, insurance confirmed |\n| Weather or cancellation | Indoor venue, cancellation terms agreed in writing |\n\n## Next Steps\n\n1. Confirm city, museum, date and exact age group.\n2. Get written quotes and check the museum's group-booking rules.\n3. Obtain head-teacher or governor approval and set consent deadlines several weeks ahead.\n4. Verify ratios against current DfE and local guidance.",
+      "t": 19468
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "planner",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: planner\\nYou are the Planner. Break the task into a short numbered plan of 3 to 5 steps. Do not do the work yourself.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:43Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:29:46Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:42Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:43Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:29:46 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoHStibykW8CP8288oL\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"CAQSpgYKEAgUGAI4AUIIdGhpbmtpbmcSDAx3oIsK5QVZ5hA8khoMBEtTo83jQXD/6whSIjB6+HV+8R8E6F7iJdTGHa36gbP7dAPu/9VdAVJk6FoIO+uYvb4QTB9LxKRj44/XI0AqwwWLUA0YrCBo5P5YrJkR58SDATUompbDwTz4RLrNqZbNK/CMjCTnKDO0l4O6YoBy9+MUmMh/9YlaRGFlDwYQlHW+gVi4HYEngmSfZ3BIFyM4SUjeFQf/+xKZD8BVfhkE6gUKqPA8lz1u7hHs5RQPUxt9TrudaLmYdmwjq3g6RwXdcX7ugkg4MSu1JGxoUujEJKIAFnc2n8oo6lxaLzvSowfDe3kZ/GpFIY0J+igeyOykGEj3kjXMN7ByogqK6X6sMMZWrPMqIsYHAnhvscbO/wYf5Lk76pPXHo2rByObYFOuVgxKMkLtoIGKxJipOj9J9Dhu+hR6nX/4NvKWOK4h0BHgh6TAso295DQCBmp0haOXOqHdS9QNsz6RAZG+tAI8qg5iPqXWt/8QTUk/2u2FCicEJASxBnLkKlp/MsNafFwwaDy2yRffkmn/Uz5CU5gc7X2V7POMS/aqhiiUfXwc8G72vNgi6Q6j0L7sEtlfUhQO5hvJZR0O1eGFp1fNa6/b3XAglnD5aYBVdvD15W8Tn541CoAWfrwXkmoBDsZyg1kXlupqQjN3LGr+49YoZHbi967vBLQHlXPfT2NVo0G/orUOyBcxnIw4PWlV6oVT4FEE5y2QzjIn84ja6ufLlesp1alwiTAPOK06r9RCSKnlWbAQ5FlFIT3wJGo6q6+9ELUTmSdLdHa1w3bPJ2nE8MacIaXJGO+NvGT2YaKzwYuKE977Y3KvQWwN8gEstNlLlGTHbkBQS0zO/nT6UrMp+zYSILpP5NX1GMrRWlj9WspimEjBa2vWC8hpcJEYfcdWy6W1wZd7vtAoUaA6MDEAEBi04DnTPwk9elI/7PpniCbTkF1tgiuCURpPBUyJtIXFGzHTzc6jt69OM2Tq5xvJFyuijXwrulXydYfuHYTKlpl5b9oy/gwe7i560KDbIrm7kZe8DSloUxgB\"},{\"type\":\"text\",\"text\":\"1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\\n\\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\\n\\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\\n\\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\\n\\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":113,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":524,\"output_tokens_details\":{\"thinking_tokens\":65},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 3584,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 3585
+    },
+    {
+      "type": "api_call",
+      "agent": "researcher",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: researcher\\nYou are the Researcher. Collect the facts the task needs. If you have a web search tool, use it, and state only facts you found or know. Name your sources when you have them. Keep it brief.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.\\n\\nThe previous agent (planner) wrote:\\n1. **Confirm the basics.** Choose the museum and date, confirm opening hours and group-booking rules, and check the student-to-adult ratio required by your school and the venue. Agree on the number of accompanying staff and any volunteers.\\n\\n2. **Build the budget.** List every cost category: transport, entry tickets, any workshop or planetarium fees, meals, insurance, and staff costs. Get written quotes, add a contingency of about 10%, and set the per-student contribution (or confirm school funding). Agree the payment deadlines and the approval route.\\n\\n3. **Draft the timetable.** Map the day from departure to return, including travel times, arrival check-in, guided sessions, free exploration, lunch, toilet breaks, and a fixed meeting point for regrouping. Note which exhibits or sessions must be pre-booked and set a time buffer for delays.\\n\\n4. **Assess the risks.** Identify hazards for each stage: transport, crowd movement, lost students, allergies and medical needs, weather, hands-on exhibits, and emergency evacuation. For each, record the likelihood, impact, control measure, and owner. Include a headcount protocol and an emergency contact sheet.\\n\\n5. **Finalise and communicate.** Collect parental consent and medical forms, brief staff and students, share the itinerary with parents and the school office, and schedule a post-trip review to capture lessons for future visits.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:46Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:29:52Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:46Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:46Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:29:52 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoHi6GQnChpshn3m68T\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"CAQStQsKEAgUGAI4AUIIdGhpbmtpbmcSDMcIvleDHaCWK8eLdxoMsp8Y6ZrZ3NxpajLjIjCAY89STDZtbc6GsMmE5UkrFYSv2/LZ9pN+hnv/eKs9r1fH52g6Vw8yh3XYVVVeG78q0goN4AfFbsqtY6JHGD3lUfaeFBT7d7p3jNxDMEkvsJWX78atnMxZRy+022hXR792GJqIayzCqH5YzNo/EGuPrRMj3n+x2VUW2P66WUfwG+juGB8WUfUKUaCraxpSyh4iLdZ8EvbaHDiNIt9LXQrvktVNJNUZzIWImyvdqb+X5eWAjJOeljtQx2F0Q1GgnY5i9WRlaMpLgv/dGAzeWm2zeg3tBzRULoB0BasM5G/eI3OItAvSAsnBqo5vDfEdw9fgiMOGchvarKFlPykWa1Sp+MbXdweHAWwCiXLwRL1PaWO58WppXQtdJpqhrZeMGKuiL1MFjH7Yy4TwH7+x/beoJ4EqpQYQoDcRjeqOfc4k48KW+Sku6KggBxF6+Jt1vtZAB7qC82CRa+L9CweX22EtqxMAJNvAdcosZhTqp8n/SVGxd7gaTmNhWbkYmMcqli6poKbRLAhRQNuALUdLWIYqb9r45VJim+2zq5jpYohdoLWGQC8MPcZs5CvMcpjs/4lTKgQjDNp6B9dYA66NHGyTrLt4JsfU85Jo4hk1sQC/E2tWZnxkJLTy83jzX2uYTfnacA/wXwSbYlbcRAVMjaTRfwssDWCke30eHqUzojAKBW4JPw5+4Ox+aJCjquT/H2ScM7E4QE0qFu3fa1fuacY6R3b+7aDMm1m86IxdqACDpdXNVUvvKka5VHGMAnGjYCGZwi4f7UVh2xlNgCJfsVOtYssbluvck4xQ4gqAvB7zg0DN11f3RBu2CYUJ1ameDIwkTcGRFc6ZmkRyl0PK5mykF9czRqIlmtgySPTVkcFMQx8qkPVyKSeic3Y+EFkLWEmCdPhf7LTgkmPh9eQ9IWxJaSUpI6JTbvfJ9eKQAGuKtj8DxNR1CbsyHKQA+WsTz+yt7/bQ2U+CyuPfpvpP9Yh07b/BxmqTfq17jw2PI7PWc4+x653I6ZzmcRmqXyegidl867Cov8dwG6A8lEOs/9kJxqwA0g+sexMtJa1KMgWh8Etn1kymEE7MVBcQeL0Ww2Y435CKMYci0wUNkCZNhsTFto78nd1M7Q6BpddGoa/SasHkHFBXgMuwnlzSFOV4O5pQ1Tk48Q/uh98X3/FrOMdRwLtylg9hjIWml6ZHD8AsK0vJ3nhCxJecPpwuLqCM4bHw7o5e2k3+S18NcjPcThdVLBb6M0EDWgEhY7phDeqgWFvaV0Q9UuPG2fw8JmQNV1/s+Y3mA7ZKCsJASSmK0idnVPwRhuhrbjaOJGOwjzWSQMnIwMIesoMWJIw6PPjZ4h5FyW/56iaqEoZIylHG3V+hpHyStCd+M/9uN/Z36O71Hq69U9prplU7yQcNoK0oA+J2cs5sCG1Tt3luOAWi/UO44xk7MRpZJxzbCCmzrTKdMWbcSLIzS5EQAJA7k5Yur4rwb+wkXJaH94dXDgvte6WJg43Z9yLAFcIaGQvhSv1brecsCGpdy6EBDvy0QmxGt+jG8yLsNUiSP9vVFM6jvEtFxjTfYn1fIl703jxN/5cgQ3Ix3lPjnM9HS2EG+0SOV3DiCie8H/mtmro4Dp+z09c0ZJDeRjAuwbGmccMoIKAzdfYf1B/qHgVh5tg8KXvaI800o1+m7WxwzhU6wlspSpptqWVtwgyemEmWpkG4gVq9vwqgTgG1nHH5YFRmmQy1lJyWztyX0JwJnkHtrGXIT190XoBOjTnfUbes8hK7s3CMHQgyhDS4Qo7ayeAgzGF+a3umUxEllRw4MzGPcp6IWUfZcy1Tf8skXfozwb4HxJ1PfPFGMj2eWkcRgbghsHIEefVVojnVZVhmITG2JCjz9Sng2gr1vJ4YAQ==\"},{\"type\":\"text\",\"text\":\"**Research notes for the 30-student science museum trip**\\n\\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\\n\\n**1. Supervision ratios**\\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\\n\\n**2. Museum booking rules**\\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\\n\\n**3. Budget and timing**\\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\\n\\n**4. Risk areas that commonly need controls**\\n- Headcount at each exhibit area and at the meeting point.\\n- Medical needs and allergies, especially for food on site.\\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\\n\\n**Gaps to resolve before planning proceeds**\\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\\n\\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit page.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":604,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":960,\"output_tokens_details\":{\"thinking_tokens\":298},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 6096,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 9682
+    },
+    {
+      "type": "api_call",
+      "agent": "writer",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: writer\\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.\\n\\nThe previous agent (researcher) wrote:\\n**Research notes for the 30-student science museum trip**\\n\\n*Note: I had no live web search in this session, so these facts come from general knowledge and should be verified against current sources before use.*\\n\\n**1. Supervision ratios**\\n- Many education systems set staff-to-student ratios for school trips. Common guidance is about 1:6 for primary-age pupils and about 1:10 for secondary, but this varies by country, region and school policy.\\n- In England, the UK Department for Education's *Health and safety: advice on legal duties and powers* (for schools) and the EVOLVE off-site visit system (run by the Outdoor Education Advisers' Panel) are the usual references. Check your local equivalent.\\n- For 30 students, expect roughly 3 to 5 adults, including at least one first-aider. Confirm this with the school and the museum.\\n\\n**2. Museum booking rules**\\n- Most science museums offer group rates for pre-booked school groups, often with a minimum group size and a lead-teacher requirement. Some timed workshops or planetarium shows sell out early, so book them first.\\n- Check whether the museum requires a risk assessment or a copy of your supervision plan before admission.\\n\\n**3. Budget and timing**\\n- Get written quotes for entry, workshops, transport and insurance. Contingency of 10% is a reasonable standard figure.\\n- Confirm whether the school's trip policy requires governor or head-teacher approval, and set the consent and payment deadlines early, typically several weeks before the trip.\\n\\n**4. Risk areas that commonly need controls**\\n- Headcount at each exhibit area and at the meeting point.\\n- Medical needs and allergies, especially for food on site.\\n- Hands-on exhibits that may involve loud noise, bright light or hazardous demonstrations.\\n\\n**Gaps to resolve before planning proceeds**\\n- The city, museum name, date and school age group are not specified. Ratios and costs depend on these.\\n\\n**Sources to check:** DfE school trip guidance, EVOLVE, and the museum's own group-visit page.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:29:54Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:30:02Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:29:52Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:29:54Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:30:02 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYoJAHcaK7huDNhkr1zj\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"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\"},{\"type\":\"text\",\"text\":\"# One-Day Science Museum Trip: 30 Students\\n\\n**Assumptions (confirm before booking):** secondary age group, UK-style school, one day, 30 students. Prices are placeholders. Replace them with written quotes.\\n\\n## Budget (placeholder figures)\\n\\n| Item | Cost |\\n|---|---|\\n| Museum entry (30 × £8) | £240 |\\n| Workshop (30 × £4) | £120 |\\n| Coach, return | £350 |\\n| Insurance | £60 |\\n| **Subtotal** | **£770** |\\n| Contingency (10%) | £77 |\\n| **Total** | **£847** (about £28 per student) |\\n\\n## Timetable\\n\\n- **08:30** Meet at school, register\\n- **08:45** Depart\\n- **09:30** Arrive, headcount, briefing\\n- **09:45–11:00** Free exploration in assigned zones\\n- **11:00–12:00** Booked workshop\\n- **12:00–12:45** Lunch (check allergies first)\\n- **12:45–14:15** Planetarium or set exhibits\\n- **14:15** Headcount\\n- **14:30** Depart\\n- **15:30** Return, collection\\n\\n## Staffing\\n\\nPlan for 1 lead teacher and 3 adults, which is about 1:10. Check this against your school's and local authority's ratio policy, and make sure one adult holds a first-aid qualification.\\n\\n## Risk List\\n\\n| Risk | Control |\\n|---|---|\\n| Student lost | Buddy pairs, headcounts at every transition, meeting point agreed |\\n| Allergy during lunch | Medical list carried by lead, allergy-safe packed lunches |\\n| Medical emergency | First-aider on site, emergency contacts on phone |\\n| Loud or bright exhibits | Warn students, quiet area available, sensory-sensitive students briefed |\\n| Hazardous demonstrations | Stay behind marked lines, follow staff instructions |\\n| Transport incident | Vetted coach company, seatbelt check, insurance confirmed |\\n| Weather or cancellation | Indoor venue, cancellation terms agreed in writing |\\n\\n## Next Steps\\n\\n1. Confirm city, museum, date and exact age group.\\n2. Get written quotes and check the museum's group-booking rules.\\n3. Obtain head-teacher or governor approval and set consent deadlines several weeks ahead.\\n4. Verify ratios against current DfE and local guidance.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":784,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1378,\"output_tokens_details\":{\"thinking_tokens\":586},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 9782,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 19465
+    }
+  ],
+  "design": {
+    "pattern": "sequential",
+    "nodes": [
+      {
+        "id": "planner",
+        "agent": "planner",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "researcher",
+        "agent": "researcher",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      }
+    ],
+    "edges": [
+      {
+        "from": "planner",
+        "to": "researcher"
+      },
+      {
+        "from": "researcher",
+        "to": "writer"
+      }
+    ]
+  },
+  "task": "Plan a one-day school trip to a science museum for 30 students, with a budget, a timetable and a risk list.",
+  "about": {
+    "title": "Compare trip: a chain of three",
+    "author": "Agent Atlas Academy",
+    "description": "A planner, a researcher and a writer build the school trip plan one after another.\n\n**What it teaches**\n\nA chain on a bigger task: complete, but nothing checks the budget against the timetable.\n\n**What to watch**\n\nWhether the parts of the plan fit each other.\n\nRead more: [the article](#/learn/sequential-chain)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 1501,
+    "output": 2862,
+    "searches": 0,
+    "steps": 3
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:29:42.291Z",
+  "endedAt": "2026-11-30T08:30:01.967Z",
+  "durationMs": 19676
+}

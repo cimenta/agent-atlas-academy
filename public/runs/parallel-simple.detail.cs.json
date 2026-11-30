@@ -1,0 +1,6 @@
+{
+  "about": "Dva agenti, domácí kuchař a nakupující, odpovídají na stejnou otázku současně a combiner jejich odpovědi spojí v jednu. Běží na OpenRouter, bezplatná vrstva.",
+  "how": "Oba agenti dostanou úkol společně a odpovídají, aniž by se navzájem viděli. Až jsou oba hotoví, combiner si přečte obě odpovědi a napíše jeden seznam tří způsobů, jak plýtvat méně jídlem.",
+  "learns": "Agenti, kteří pracují současně, na sebe nečekají, a combiner je místo, kde se dva pohledy stanou jednou odpovědí.",
+  "watch": "Že obě odpovědi začnou společně, jak combiner zachová společné body, a cenu: 3 volání modelu, 890 tokenů na vstupu, 1 253 na výstupu, asi 36 sekund."
+}

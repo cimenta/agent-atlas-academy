@@ -8,7 +8,7 @@ import { TAG_GROUPS } from "../public/js/library-tags.js";
 const sets = JSON.parse(readFileSync(new URL("../public/compare-sets.json", import.meta.url), "utf8")).sets;
 const dir = new URL("../demo-definitions/", import.meta.url);
 const read = (id) => readFileSync(new URL(`library-${id}.json`, dir), "utf8");
-const AGENTS = { "cmp-note-sequential": 3, "cmp-note-router": 3, "cmp-note-evaluator": 2, "cmp-trip-sequential": 4, "cmp-trip-supervisor": 5, "cmp-trip-planexec": 2, "cmp-trip-evaluator": 2 };
+const AGENTS = { "cmp-note-sequential": 3, "cmp-note-router": 3, "cmp-note-evaluator": 2, "cmp-trip-sequential": 3, "cmp-trip-supervisor": 5, "cmp-trip-planexec": 2, "cmp-trip-evaluator": 2 };
 const tags = new Set(Object.values(TAG_GROUPS).flat());
 
 for (const set of sets) {

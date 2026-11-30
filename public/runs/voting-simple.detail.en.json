@@ -1,0 +1,6 @@
+{
+  "about": "Three voters, a botanist, a cook and a child, answer alone whether a tomato is a fruit or a vegetable, and a tally counts the votes. It runs on OpenRouter, free tier.",
+  "how": "Each voter gets the same question and answers without seeing the others. The tally reads the three answers and reports the answer most of them gave, with who agreed.",
+  "learns": "Independent answers can disagree. A vote shows how sure the group is, not who is right.",
+  "watch": "That the botanist and the child say fruit and the cook says vegetable, and how the tally keeps the minority in its note. Cost: 4 model calls, 642 tokens in, 361 out, about 19 seconds."
+}

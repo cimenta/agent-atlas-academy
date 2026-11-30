@@ -1,0 +1,9 @@
+{
+  "0": "Každý běh začíná stejným úkolem jako další běhy této sady.",
+  "3": "První plán s rozpočtem, časovým plánem a riziky.",
+  "7": "Verdikt: přepracovat. Rozpočet a časový plán spolu nesouhlasí.",
+  "11": "Druhý plán. Pisatel změnil části, na které evaluator ukázal.",
+  "15": "Verdikt: znovu přepracovat. Časový plán má prohlídku s průvodcem, kterou rozpočet nezahrnuje.",
+  "16": "Smyčka končí po dvou kolech bez přijatého plánu.",
+  "17": "Běh končí. Výsledkem je druhý plán."
+}

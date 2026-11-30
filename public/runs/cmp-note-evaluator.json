@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "id": "cmp-note-evaluator",
+  "title": "Write a short note that explains what a password manager is.",
+  "language": "en",
+  "pattern": "evaluator",
+  "recordedWith": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Write a short note that explains what a password manager is.",
+      "pattern": "evaluator",
+      "design": {
+        "pattern": "evaluator",
+        "nodes": [
+          {
+            "id": "writer",
+            "agent": "writer",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "evaluator",
+            "agent": "evaluator",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          }
+        ],
+        "edges": [
+          {
+            "from": "writer",
+            "to": "evaluator"
+          }
+        ],
+        "rounds": 2,
+        "criteria": "Correct. At most 120 words. No jargon. Contains one concrete everyday example."
+      },
+      "t": 0
+    },
+    {
+      "type": "agent_start",
+      "agent": "writer",
+      "role": "Writer",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: writer\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\nKeep every reply under 300 words. Answer in English.",
+      "t": 0
+    },
+    {
+      "type": "round",
+      "agent": "writer",
+      "round": 1,
+      "ms": 2388,
+      "stop": "end_turn",
+      "usage": {
+        "input": 87,
+        "output": 322
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYnX47HntUxoqEMSNCVQ",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 87,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 322,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 2388
+    },
+    {
+      "type": "agent_output",
+      "agent": "writer",
+      "text": "A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.",
+      "tokens": {
+        "input": 87,
+        "output": 322
+      },
+      "t": 2388
+    },
+    {
+      "type": "handoff",
+      "from": "writer",
+      "to": "evaluator",
+      "note": "A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.",
+      "t": 2388
+    },
+    {
+      "type": "agent_start",
+      "agent": "evaluator",
+      "role": "Evaluator",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: evaluator\nYou are the Evaluator. You judge a draft only against the criteria given in the message. If no criteria are given, judge whether the draft answers the task clearly and correctly. If the draft is good enough, accept it. If not, ask for a revision and give specific feedback (what is wrong and what to change), not only a score.\nReply with JSON only, in one of these forms:\n{\"verdict\":\"accept\"}\n{\"verdict\":\"revise\",\"feedback\":\"<what to change>\"}\nKeep every reply under 300 words. Answer in English.",
+      "t": 2388
+    },
+    {
+      "type": "round",
+      "agent": "evaluator",
+      "round": 1,
+      "ms": 2083,
+      "stop": "end_turn",
+      "usage": {
+        "input": 1086,
+        "output": 315
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nCriteria:\nCorrect. At most 120 words. No jargon. Contains one concrete everyday example.\n\nDraft:\nA password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\n\nGive your verdict now."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"verdict\":\"revise\",\"feedback\":\"The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\"encrypted,\\\" \\\"key derived from your master password,\\\" \\\"two-factor authentication,\\\" \\\"syncing,\\\" and \\\"breached\\\" are technical. Replace or explain them in plain words (e.g., \\\"scrambled into unreadable code,\\\" \\\"a second check such as a text code\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\"}"
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1,
+          "forced": true
+        },
+        "response": {
+          "id": "msg_011ChYnXE9HoLzLkivFFA8zv",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 1086,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 315,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 4471
+    },
+    {
+      "type": "agent_output",
+      "agent": "evaluator",
+      "text": "{\"verdict\":\"revise\",\"feedback\":\"The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\"encrypted,\\\" \\\"key derived from your master password,\\\" \\\"two-factor authentication,\\\" \\\"syncing,\\\" and \\\"breached\\\" are technical. Replace or explain them in plain words (e.g., \\\"scrambled into unreadable code,\\\" \\\"a second check such as a text code\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\"}",
+      "tokens": {
+        "input": 1086,
+        "output": 315
+      },
+      "t": 4471
+    },
+    {
+      "type": "handoff",
+      "from": "evaluator",
+      "to": "writer",
+      "note": "The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \"encrypted,\" \"key derived from your master password,\" \"two-factor authentication,\" \"syncing,\" and \"breached\" are technical. Replace or explain them in plain words (e.g., \"scrambled into unreadable code,\" \"a second check such as a text code\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.",
+      "t": 4472
+    },
+    {
+      "type": "agent_start",
+      "agent": "writer",
+      "role": "Writer",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: writer\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\nKeep every reply under 300 words. Answer in English.",
+      "t": 4472
+    },
+    {
+      "type": "round",
+      "agent": "writer",
+      "round": 2,
+      "ms": 1752,
+      "stop": "end_turn",
+      "usage": {
+        "input": 1037,
+        "output": 235
+      },
+      "newMessages": [
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nYour last draft:\nA password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\n\nKey features:\n\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\n- **Password generation:** It creates long, random, unique passwords for each account.\n- **Autofill:** It fills in login forms in your browser and apps.\n- **Syncing:** Many managers sync across your devices.\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\n\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\n\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\n\nThe evaluator's feedback:\nThe draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \"encrypted,\" \"key derived from your master password,\" \"two-factor authentication,\" \"syncing,\" and \"breached\" are technical. Replace or explain them in plain words (e.g., \"scrambled into unreadable code,\" \"a second check such as a text code\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\n\nWrite the improved draft now."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "A password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\n\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\n\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\n\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 3
+        },
+        "response": {
+          "id": "msg_011ChYnXP2a7Nba3wd4nVw76",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 1037,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 235,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 6224
+    },
+    {
+      "type": "agent_output",
+      "agent": "writer",
+      "text": "A password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\n\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\n\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\n\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.",
+      "tokens": {
+        "input": 1037,
+        "output": 235
+      },
+      "t": 6224
+    },
+    {
+      "type": "handoff",
+      "from": "writer",
+      "to": "evaluator",
+      "note": "A password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\n\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\n\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\n\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.",
+      "t": 6224
+    },
+    {
+      "type": "agent_start",
+      "agent": "evaluator",
+      "role": "Evaluator",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: evaluator\nYou are the Evaluator. You judge a draft only against the criteria given in the message. If no criteria are given, judge whether the draft answers the task clearly and correctly. If the draft is good enough, accept it. If not, ask for a revision and give specific feedback (what is wrong and what to change), not only a score.\nReply with JSON only, in one of these forms:\n{\"verdict\":\"accept\"}\n{\"verdict\":\"revise\",\"feedback\":\"<what to change>\"}\nKeep every reply under 300 words. Answer in English.",
+      "t": 6224
+    },
+    {
+      "type": "round",
+      "agent": "evaluator",
+      "round": 2,
+      "ms": 1398,
+      "stop": "end_turn",
+      "usage": {
+        "input": 1684,
+        "output": 200
+      },
+      "newMessages": [
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"verdict\":\"revise\",\"feedback\":\"The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\"encrypted,\\\" \\\"key derived from your master password,\\\" \\\"two-factor authentication,\\\" \\\"syncing,\\\" and \\\"breached\\\" are technical. Replace or explain them in plain words (e.g., \\\"scrambled into unreadable code,\\\" \\\"a second check such as a text code\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\"}"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nCriteria:\nCorrect. At most 120 words. No jargon. Contains one concrete everyday example.\n\nDraft:\nA password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\n\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\n\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\n\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.\n\nGive your verdict now."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"verdict\":\"revise\",\"feedback\":\"Word count is the problem. The draft is roughly 165 words, over the 120-word limit. Cut it to 120 or fewer while keeping the definition, the bank/shop example, and the reuse-risk point. The safety tip can be shortened to one sentence or removed. The \\\"extra sign-in check\\\" phrasing is acceptable as plain language, so keep that wording. The example is concrete and the language is otherwise plain, so no other changes are needed.\"}"
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 3,
+          "forced": true
+        },
+        "response": {
+          "id": "msg_011ChYnXWYGLFuWRa9ipvY8h",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 1684,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 200,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 7622
+    },
+    {
+      "type": "agent_output",
+      "agent": "evaluator",
+      "text": "{\"verdict\":\"revise\",\"feedback\":\"Word count is the problem. The draft is roughly 165 words, over the 120-word limit. Cut it to 120 or fewer while keeping the definition, the bank/shop example, and the reuse-risk point. The safety tip can be shortened to one sentence or removed. The \\\"extra sign-in check\\\" phrasing is acceptable as plain language, so keep that wording. The example is concrete and the language is otherwise plain, so no other changes are needed.\"}",
+      "tokens": {
+        "input": 1684,
+        "output": 200
+      },
+      "t": 7622
+    },
+    {
+      "type": "loop_end",
+      "result": "not_accepted",
+      "round": 2,
+      "judged": true,
+      "t": 7622
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 3894,
+        "output": 1072,
+        "searches": 0,
+        "steps": 4
+      },
+      "finalText": "A password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\n\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\n\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\n\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.",
+      "t": 7623
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "writer",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: writer\\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:40Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:42Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:40Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:40Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:42 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnX47HntUxoqEMSNCVQ\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\\n\\nKey features:\\n\\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\\n- **Password generation:** It creates long, random, unique passwords for each account.\\n- **Autofill:** It fills in login forms in your browser and apps.\\n- **Syncing:** Many managers sync across your devices.\\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\\n\\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\\n\\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":87,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":322,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 2388,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 2388
+    },
+    {
+      "type": "api_call",
+      "agent": "evaluator",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: evaluator\\nYou are the Evaluator. You judge a draft only against the criteria given in the message. If no criteria are given, judge whether the draft answers the task clearly and correctly. If the draft is good enough, accept it. If not, ask for a revision and give specific feedback (what is wrong and what to change), not only a score.\\nReply with JSON only, in one of these forms:\\n{\\\"verdict\\\":\\\"accept\\\"}\\n{\\\"verdict\\\":\\\"revise\\\",\\\"feedback\\\":\\\"<what to change>\\\"}\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nCriteria:\\nCorrect. At most 120 words. No jargon. Contains one concrete everyday example.\\n\\nDraft:\\nA password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\\n\\nKey features:\\n\\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\\n- **Password generation:** It creates long, random, unique passwords for each account.\\n- **Autofill:** It fills in login forms in your browser and apps.\\n- **Syncing:** Many managers sync across your devices.\\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\\n\\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\\n\\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\\n\\nGive your verdict now.\"}],\"tools\":[{\"name\":\"reply\",\"description\":\"Give your reply in this shape.\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"verdict\":{\"type\":\"string\",\"enum\":[\"accept\",\"revise\"]},\"feedback\":{\"type\":\"string\"}},\"required\":[\"verdict\"]}}],\"tool_choice\":{\"type\":\"tool\",\"name\":\"reply\"}}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9999000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:43Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:44Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:42Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:43Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:44 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnXE9HoLzLkivFFA8zv\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_0174Bij5Nf3KZR2kfgRWZE7Z\",\"name\":\"reply\",\"input\":{\"verdict\":\"revise\",\"feedback\":\"The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\"encrypted,\\\" \\\"key derived from your master password,\\\" \\\"two-factor authentication,\\\" \\\"syncing,\\\" and \\\"breached\\\" are technical. Replace or explain them in plain words (e.g., \\\"scrambled into unreadable code,\\\" \\\"a second check such as a text code\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":\"tool_use\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1086,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":315,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 2082,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 4471
+    },
+    {
+      "type": "api_call",
+      "agent": "writer",
+      "provider": "anthropic",
+      "n": 2,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: writer\\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\\n\\nKey features:\\n\\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\\n- **Password generation:** It creates long, random, unique passwords for each account.\\n- **Autofill:** It fills in login forms in your browser and apps.\\n- **Syncing:** Many managers sync across your devices.\\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\\n\\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\\n\\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\"}]},{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nYour last draft:\\nA password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\\n\\nKey features:\\n\\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\\n- **Password generation:** It creates long, random, unique passwords for each account.\\n- **Autofill:** It fills in login forms in your browser and apps.\\n- **Syncing:** Many managers sync across your devices.\\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\\n\\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\\n\\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\\n\\nThe evaluator's feedback:\\nThe draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\"encrypted,\\\" \\\"key derived from your master password,\\\" \\\"two-factor authentication,\\\" \\\"syncing,\\\" and \\\"breached\\\" are technical. Replace or explain them in plain words (e.g., \\\"scrambled into unreadable code,\\\" \\\"a second check such as a text code\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\\n\\nWrite the improved draft now.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:45Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:46Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:44Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:45Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:46 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnXP2a7Nba3wd4nVw76\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\\n\\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\\n\\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\\n\\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1037,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":235,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 1752,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 6224
+    },
+    {
+      "type": "api_call",
+      "agent": "evaluator",
+      "provider": "anthropic",
+      "n": 2,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: evaluator\\nYou are the Evaluator. You judge a draft only against the criteria given in the message. If no criteria are given, judge whether the draft answers the task clearly and correctly. If the draft is good enough, accept it. If not, ask for a revision and give specific feedback (what is wrong and what to change), not only a score.\\nReply with JSON only, in one of these forms:\\n{\\\"verdict\\\":\\\"accept\\\"}\\n{\\\"verdict\\\":\\\"revise\\\",\\\"feedback\\\":\\\"<what to change>\\\"}\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nCriteria:\\nCorrect. At most 120 words. No jargon. Contains one concrete everyday example.\\n\\nDraft:\\nA password manager is a software tool that stores your login credentials in one secure, encrypted place. You create and remember a single strong master password, and the manager handles the rest.\\n\\nKey features:\\n\\n- **Secure storage:** Usernames and passwords are encrypted, typically with a key derived from your master password.\\n- **Password generation:** It creates long, random, unique passwords for each account.\\n- **Autofill:** It fills in login forms in your browser and apps.\\n- **Syncing:** Many managers sync across your devices.\\n- **Extra tools:** Many also store notes, payment cards, secure files, and two-factor codes, and can alert you to breached or reused passwords.\\n\\nWhy it matters: people often reuse passwords or pick weak ones they can remember. A password manager lets you use a unique, strong password for every site without memorizing any of them, which limits the damage if one site is breached.\\n\\nTo use one safely, choose a reputable manager, make your master password long and memorable, and enable two-factor authentication on the manager account itself.\\n\\nGive your verdict now.\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"verdict\\\":\\\"revise\\\",\\\"feedback\\\":\\\"The draft fails two criteria. (1) Length: it is well over 120 words (roughly 220+), so it must be cut to 120 words or fewer. (2) Concrete everyday example: there is none. The text only describes features in general terms; it needs one concrete example, such as a user logging into a bank site and a shopping site with different auto-generated passwords, and the manager filling them in. (3) Jargon: terms like \\\\\\\"encrypted,\\\\\\\" \\\\\\\"key derived from your master password,\\\\\\\" \\\\\\\"two-factor authentication,\\\\\\\" \\\\\\\"syncing,\\\\\\\" and \\\\\\\"breached\\\\\\\" are technical. Replace or explain them in plain words (e.g., \\\\\\\"scrambled into unreadable code,\\\\\\\" \\\\\\\"a second check such as a text code\\\\\\\"). Trim the bulleted feature list and the safety tips to fit the word limit while keeping the definition, one everyday example, and a brief note on why it helps.\\\"}\"}]},{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nCriteria:\\nCorrect. At most 120 words. No jargon. Contains one concrete everyday example.\\n\\nDraft:\\nA password manager is an app that stores all your login details in one locked place. You only need to remember one strong master password to open it.\\n\\nHere is an everyday example. You want to log into your bank and a shopping site. The manager creates a different random password for each one and saves them. When you visit the bank, it fills in your username and password for you, and the same happens at the shop. You never have to type or remember either password.\\n\\nThis helps because many people reuse one password everywhere. If a shopping site is hacked, criminals may try that same password on your bank. With a unique password for each site, one leak stays contained.\\n\\nTo use one safely, pick a well-known manager and make your master password long and easy for you to remember. Also turn on the extra sign-in check it offers, such as a code sent to your phone.\\n\\nGive your verdict now.\"}],\"tools\":[{\"name\":\"reply\",\"description\":\"Give your reply in this shape.\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"verdict\":{\"type\":\"string\",\"enum\":[\"accept\",\"revise\"]},\"feedback\":{\"type\":\"string\"}},\"required\":[\"verdict\"]}}],\"tool_choice\":{\"type\":\"tool\",\"name\":\"reply\"}}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9999000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:47Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:47Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:46Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:47Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:47 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnXWYGLFuWRa9ipvY8h\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_01Paiwaq41mYaJbQnF7AHaxk\",\"name\":\"reply\",\"input\":{\"verdict\":\"revise\",\"feedback\":\"Word count is the problem. The draft is roughly 165 words, over the 120-word limit. Cut it to 120 or fewer while keeping the definition, the bank/shop example, and the reuse-risk point. The safety tip can be shortened to one sentence or removed. The \\\"extra sign-in check\\\" phrasing is acceptable as plain language, so keep that wording. The example is concrete and the language is otherwise plain, so no other changes are needed.\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":\"tool_use\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1684,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":200,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 1398,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 7622
+    }
+  ],
+  "design": {
+    "pattern": "evaluator",
+    "nodes": [
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "evaluator",
+        "agent": "evaluator",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      }
+    ],
+    "edges": [
+      {
+        "from": "writer",
+        "to": "evaluator"
+      }
+    ],
+    "rounds": 2,
+    "criteria": "Correct. At most 120 words. No jargon. Contains one concrete everyday example."
+  },
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "title": "Compare note: a writer and an evaluator",
+    "author": "Agent Atlas Academy",
+    "description": "A writer drafts the note and an evaluator checks it against the criteria; the writer rewrites it when it fails.\n\n**What it teaches**\n\nWhat checking costs: more calls, and a check does not guarantee that the result meets the criteria.\n\n**What to watch**\n\nHow many rounds it took and what the check changed.\n\nRead more: [the article](#/learn/evaluator-loop)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 3894,
+    "output": 1072,
+    "searches": 0,
+    "steps": 4
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:19:39.907Z",
+  "endedAt": "2026-11-30T08:19:47.856Z",
+  "durationMs": 7949
+}

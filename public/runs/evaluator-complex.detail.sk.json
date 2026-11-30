@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ napíše návrh e-mailu riaditeľovi školy so žiadosťou o dlhšiu obedovú prestávku a prísny evaluator ho skontroluje podľa presných pravidiel: zdvorilo, do 150 slov, tri dôvody, každý jednou vetou. Beží na OpenRouter, bezplatná úroveň.",
+  "how": "Pisateľ napíše návrh. Evaluator odpovie verdiktom, prepracovať, alebo prijať, a povie, čo zmeniť. Pisateľ to prepíše a slučka skončí, keď evaluator prijme alebo dôjdu kolá.",
+  "learns": "Kvalitu určujú dobré kritériá a každé ďalšie kolo stojí tokeny. Slučka skončí, keď je práca prijatá.",
+  "watch": "Ktoré pravidlo zlyhá ako prvé (tretí dôvod boli dve vety) a že druhý návrh opraví presne to a je prijatý. Cena: 4 volania modelu, 2 006 tokenov na vstupe, 1 512 na výstupe, asi 41 sekúnd."
+}

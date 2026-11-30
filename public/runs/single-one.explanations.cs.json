@@ -1,0 +1,7 @@
+{
+  "0": "Každý běh začíná úkolem. Tady je to stejný úkol jako v řetězu se dvěma agenty.",
+  "1": "Jediný agent začíná. V tomto běhu žádný další agent není.",
+  "2": "Jedno volání modelu: dovnitř jde úkol, ven vysvětlení.",
+  "3": "Odpověď agenta ve třech větách, jak bylo zadáno.",
+  "4": "Běh končí. Odpověď jediného agenta je výsledek."
+}

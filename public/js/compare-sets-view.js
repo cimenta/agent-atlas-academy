@@ -1,7 +1,7 @@
 // The Compare tab: sets of runs on one task, a table of what each pattern used, the question "which would you pick" and the article.
 import { h } from "./dom.js";
 import { lockAttrs } from "./simple-lock.js";
-import { pickKey } from "./compare-sets.js";
+import { pickKey, noteKey } from "./compare-sets.js";
 import { formatDuration, formatUsd } from "./create/create-model.js";
 
 const DASH = "—";
@@ -15,14 +15,14 @@ export function drawSets({ doc, t, sets, current, rows, missing = [], simple = f
     return pill;
   });
 
-  const cols = ["pattern", "agents", "calls", "tokens", "time", "cost"];
+  const cols = ["pattern", "agents", "calls", "tokens", "time", "cost", "note"];
   const lockedCol = (col) => simple && (col === "tokens" || col === "cost");
   const head = h(doc, "tr", {}, ...cols.map((col) => h(doc, "th", { scope: "col", ...lockAttrs(t, lockedCol(col)) }, t(`compare.col.${col}`))));
   const cell = (col, value) => h(doc, "td", lockAttrs(t, lockedCol(col)), value);
   const n = (v) => (v === null ? DASH : num(v));
   const body = rows.map((row) => {
     const name = t(`pattern.${row.pattern}`);
-    if (!row.recorded) return h(doc, "tr", { "data-ui": "set-row", "data-pattern": row.pattern }, h(doc, "td", {}, h(doc, "b", {}, name)), h(doc, "td", { colspan: "5", class: "set-missing-cell" }, t("compare.notRecordedRow")));
+    if (!row.recorded) return h(doc, "tr", { "data-ui": "set-row", "data-pattern": row.pattern }, h(doc, "td", {}, h(doc, "b", {}, name)), h(doc, "td", { colspan: "6", class: "set-missing-cell" }, t("compare.notRecordedRow")));
     return h(
       doc,
       "tr",
@@ -32,7 +32,8 @@ export function drawSets({ doc, t, sets, current, rows, missing = [], simple = f
       cell("calls", n(row.calls)),
       cell("tokens", n(row.tokens)),
       cell("time", row.timeMs === null ? DASH : formatDuration(row.timeMs)),
-      cell("cost", row.cost === null ? DASH : row.free ? t("stats.free") : `$${formatUsd(row.cost)}`),
+      cell("cost", row.cost === null ? DASH : row.free ? t("stats.free") : `${formatUsd(row.cost)}`),
+      cell("note", t(noteKey(current, row))),
     );
   });
 

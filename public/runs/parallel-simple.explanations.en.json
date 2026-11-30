@@ -1,0 +1,11 @@
+{
+  "0": "Every run starts with a task: three ways to reduce food waste at home.",
+  "1": "The home cook starts. The shopper starts right after, without waiting.",
+  "2": "The shopper starts at the same time, from another point of view.",
+  "4": "The home cook's answer: look in the fridge and pantry before you shop.",
+  "6": "The shopper's answer, written without seeing the home cook's.",
+  "7": "Both answers are handed to the combiner.",
+  "9": "The combiner starts only now, because it needs both answers.",
+  "11": "The combiner merges the two lists into three ways.",
+  "12": "The run ends. The combiner's list is the result."
+}

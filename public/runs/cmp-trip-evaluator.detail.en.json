@@ -1,0 +1,6 @@
+{
+  "about": "A writer drafts the whole school trip plan and an evaluator checks it against criteria: a budget with numbers, a timetable with times, a risk list with one action each, and a budget that agrees with the timetable. Both rounds failed, so the run stopped after two rounds. All agents run on Claude Haiku.",
+  "how": "The evaluator answers with a verdict and feedback. Revise sends the plan back to the writer. The loop stops after two rounds even when the last verdict is still revise.",
+  "learns": "Checking finds real faults: the timetable and the budget did not agree about a guided session. It costs 4 model calls (7450 tokens in, 4158 out, about 20 seconds), and two rounds did not settle it.",
+  "watch": "What the evaluator says about the budget and the timetable in each round, and what the writer changed."
+}

@@ -27,8 +27,7 @@ test("every pattern has an article, a name and its texts", () => {
 test("every example is a recorded run of the library", () => {
   for (const p of GUIDE_PATTERNS) for (const id of Object.values(p.examples)) if (id) assert.ok(ids.includes(id), `${id} is not in the run index`);
   assert.equal(GUIDE_PATTERNS[0].examples.simple, "sequential-simple");
-  assert.equal(GUIDE_PATTERNS[1].examples.simple, null);
-  assert.equal(GUIDE_PATTERNS[6].examples.complex, null);
+  for (const p of GUIDE_PATTERNS) for (const kind of ["simple", "complex"]) assert.ok(p.examples[kind], `${p.id} has a ${kind} example`);
 });
 
 test("recommend follows the three questions", () => {

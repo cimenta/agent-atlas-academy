@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { loadSets, setRows, missingRuns, pickKey } from "../public/js/compare-sets.js";
+import { loadSets, setRows, missingRuns, pickKey, noteKey } from "../public/js/compare-sets.js";
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const data = JSON.parse(read("../public/compare-sets.json"));
@@ -64,5 +64,28 @@ test("the texts of the sets exist", () => {
   for (const s of sets) {
     for (const k of ["title", "task", "question", "stepQuestion"]) assert.ok(en[`compare.set.${s.id}.${k}`], `${s.id} ${k}`);
     for (const r of s.runs) assert.ok(en[`compare.set.${s.id}.pick.${r.pattern}`], `${s.id} pick ${r.pattern}`);
+  }
+});
+
+test("noteKey names the What you get text of a row", () => {
+  assert.equal(noteKey(note, { pattern: "router" }), "compare.set.note.note.router");
+});
+
+test("every run of every set is recorded, has a note and a pick in all three languages, and its pattern matches the data file", () => {
+  const index = JSON.parse(read("../public/runs/index.json")).runs;
+  const cs = JSON.parse(read("../public/locales/cs.json"));
+  const sk = JSON.parse(read("../public/lang/sk/ui.json"));
+  for (const s of sets) {
+    for (const r of s.runs) {
+      const entry = index.find((x) => x.id === r.id);
+      assert.ok(entry, `${r.id} is in the library`);
+      assert.equal(entry.pattern, r.pattern, r.id);
+      assert.equal(real(r.id).events.at(-1).outcome, "finished", r.id);
+      for (const [name, texts] of [["en", en], ["cs", cs], ["sk", sk]]) {
+        assert.ok(texts[noteKey(s, r)], `${name} note ${r.id}`);
+        assert.ok(texts[pickKey(s, r)], `${name} pick ${r.id}`);
+      }
+    }
+    assert.ok(new Set(s.runs.map((r) => real(r.id).recordedWith.provider)).size === 1, `${s.id}: one provider for the whole set`);
   }
 });

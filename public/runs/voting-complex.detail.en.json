@@ -1,0 +1,6 @@
+{
+  "about": "Five voters with different views, a teacher, a developer, a parent, a student and a skeptic, each pick the best first programming language for a 12-year-old, and a tally has to deal with a split vote. It runs on OpenRouter, free tier.",
+  "how": "Each voter answers alone. The tally counts the votes, gives the winning answer with its reason, lists who agreed and writes a note about the one voter who did not.",
+  "learns": "More voters make the result steadier and cost more. A split vote is information, not an error.",
+  "watch": "That four voters pick Scratch and the parent picks Python, and what the tally's note says about the minority. Cost: 6 model calls, 1,232 tokens in, 1,356 out, about 59 seconds."
+}

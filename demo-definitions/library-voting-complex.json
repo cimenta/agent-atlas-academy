@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "More voters make the result steadier and cost more; a split vote is information, not an error.",
-      "cs": "Víc hlasujících činí výsledek stabilnější a stojí víc; rozdělené hlasy jsou informace, ne chyba."
+      "cs": "Víc hlasujících činí výsledek stabilnější a stojí víc; rozdělené hlasy jsou informace, ne chyba.",
+      "sk": "Viac hlasujúcich robí výsledok stabilnejším a stojí viac; rozdelené hlasy sú informácia, nie chyba."
     }
   },
   "design": {
@@ -35,7 +36,7 @@
       {
         "id": "voter-1",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Teacher",
@@ -44,7 +45,7 @@
       {
         "id": "voter-2",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Developer",
@@ -53,7 +54,7 @@
       {
         "id": "voter-3",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Parent",
@@ -62,7 +63,7 @@
       {
         "id": "voter-4",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Student",
@@ -71,7 +72,7 @@
       {
         "id": "voter-5",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Skeptic",
@@ -80,7 +81,7 @@
       {
         "id": "tally",
         "agent": "tally",
-        "model": "balanced",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false
       }

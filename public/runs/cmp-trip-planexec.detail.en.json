@@ -1,0 +1,6 @@
+{
+  "about": "A planner writes five steps for a one-day school trip to a science museum (venue, budget, timetable, risks, the final plan) and an executor carries them out one by one. All agents run on Claude Haiku.",
+  "how": "The planner answers with a list of steps. The executor then runs once for every step and gets the result of the step before. The last step puts the final plan together.",
+  "learns": "The plan is visible before the work, and the cost is in proportion to the steps: 6 model calls (10358 tokens in, 8085 out, about 40 seconds), the longest run of the set.",
+  "watch": "The five steps of the plan, and how each executor builds on the one before."
+}

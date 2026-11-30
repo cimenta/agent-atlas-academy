@@ -1,0 +1,6 @@
+{
+  "about": "A writer drafts a note about a password manager and an evaluator checks it against four criteria: correct, at most 120 words, no jargon, one everyday example. Both rounds failed, so the run stopped after two rounds without an accepted note. All agents run on Claude Haiku.",
+  "how": "The evaluator answers with a verdict and feedback. A verdict of revise sends the draft back to the writer. The loop stops after two rounds even when the last verdict is still revise.",
+  "learns": "What checking costs: 4 model calls (3894 tokens in, 1072 out) against 2 for the router, and a check does not guarantee that the criteria are met.",
+  "watch": "What the evaluator asks for in each round, and that the second draft (159 words) is still over the limit of 120."
+}

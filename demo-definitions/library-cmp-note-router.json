@@ -23,7 +23,8 @@
     ],
     "teaches": {
       "en": "That a router saves calls by not asking everyone.",
-      "cs": "Že router šetří volání tím, že se nezeptá všech."
+      "cs": "Že router šetří volání tím, že se nezeptá všech.",
+      "sk": "Že router šetrí volania tým, že sa nespýta všetkých."
     }
   },
   "design": {

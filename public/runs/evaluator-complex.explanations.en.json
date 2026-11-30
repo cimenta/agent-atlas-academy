@@ -1,0 +1,9 @@
+{
+  "0": "Every run starts with a task: an email to the head teacher, polite, with three reasons.",
+  "3": "The first draft: polite, three reasons with headings, a closing line.",
+  "7": "The evaluator says revise: the third reason is two sentences, and each must be exactly one.",
+  "11": "The second draft folds the third reason into one sentence and changes nothing else.",
+  "15": "The evaluator accepts. The loop has done its job in two rounds.",
+  "16": "The loop ends because the draft was accepted, not because the rounds ran out.",
+  "17": "The run ends. The accepted email is the result."
+}

@@ -1,0 +1,11 @@
+{
+  "0": "Every run starts with a task: is a tomato a fruit or a vegetable?",
+  "1": "The three voters start together.",
+  "5": "The botanist votes fruit, because a tomato grows from a flower and has seeds.",
+  "7": "The cook votes vegetable, because in the kitchen it is used in savory dishes.",
+  "9": "The child votes fruit, in one short sentence.",
+  "10": "The three votes go to the tally.",
+  "13": "The tally starts only when all three have voted.",
+  "15": "The tally says Fruit, two votes to one, and notes the cook's different view.",
+  "16": "The run ends. The winning answer is the result."
+}

@@ -23,6 +23,8 @@ export const SLOT_OF = {
   sequential: "cloudflare-free", parallel: "openrouter-free", supervisor: "anthropic", debate: "google-free", router: "groq-free",
   evaluator: "google-free", handoff: "anthropic", voting: "openrouter-free", mapreduce: "cloudflare-free", planexec: "groq-free",
 };
+// Recorded on OpenRouter strong because the Gemini key was overloaded (ledger ruling, wave C).
+const SLOT_EXCEPTION = { "evaluator-complex": "openrouter-free", "debate-complex": "openrouter-free" };
 const PATTERN_OF = (id) => id.replace(/-(simple|complex)$/, "");
 const CMP_RUNS = JSON.parse(readFileSync(new URL("../public/compare-sets.json", import.meta.url), "utf8")).sets.flatMap((set) => set.runs.map((r) => r.id));
 const dir = new URL("../demo-definitions/", import.meta.url);
@@ -112,7 +114,7 @@ for (const id of Object.keys(WAVE1)) {
 
   test(`${id}: every agent runs on the key slot of its pattern, with a known model size and no web search`, () => {
     const { design } = JSON.parse(read(id));
-    const slot = SLOT_OF[PATTERN_OF(id)];
+    const slot = SLOT_EXCEPTION[id] ?? SLOT_OF[PATTERN_OF(id)];
     assert.ok(isSlot(slot), slot);
     for (const n of design.nodes) {
       assert.equal(n.slot, slot, `${n.id} slot`);
@@ -225,4 +227,9 @@ test("the one-agent run starts the path: one agent, no edges, the task of the tw
   assert.ok(loaded.library.teaches.en && loaded.library.teaches.cs && loaded.library.teaches.en !== loaded.library.teaches.cs);
   assert.notEqual(data.about.en.title, data.about.cs.title);
   assert.doesNotMatch(JSON.stringify(data.about), /learner/i);
+});
+
+test("every run of the index has its What to watch line in English, Czech and Slovak", () => {
+  const index = JSON.parse(readFileSync(new URL("../public/runs/index.json", import.meta.url), "utf8")).runs;
+  for (const run of index) for (const lang of ["en", "cs", "sk"]) assert.ok(run.teaches?.[lang], `${run.id} has no teaches.${lang}`);
 });

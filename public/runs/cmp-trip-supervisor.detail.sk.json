@@ -1,0 +1,6 @@
+{
+  "about": "Supervisor plánuje jednodňový školský výlet do vedeckého múzea pre 30 študentov tým, že volá workerov: najprv výskumníka a plannera, potom pisateľa. Kritika nevolal. Všetci agenti bežia na Claude Haiku.",
+  "how": "Supervisor odpovedá akciou: zavolať jedného alebo viac workerov, alebo skončiť s odpoveďou. Po každom workerovi prečíta výsledok a vyberie ďalší krok. Tu bol volaný trikrát a skončil s plánom.",
+  "learns": "Supervisor zladí časti, pretože číta každý výsledok, a platí za to volaniami: 6 volaní modelu (7539 tokenov na vstupe, 5097 na výstupe, asi 22 sekúnd).",
+  "watch": "Že supervisor požiadal o výskumníka a plannera súčasne a ktorého workera vybral ďalej."
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Planner napíše päť krokov pre jednodňový školský výlet do vedeckého múzea (miesto, rozpočet, časový plán, riziká, konečný plán) a executor ich vykoná jeden po druhom. Všetci agenti bežia na Claude Haiku.",
+  "how": "Planner odpovie zoznamom krokov. Executor potom beží raz pre každý krok a dostane výsledok kroku pred ním. Posledný krok zloží konečný plán.",
+  "learns": "Plán je vidieť pred prácou a cena zodpovedá počtu krokov: 6 volaní modelu (10358 tokenov na vstupe, 8085 na výstupe, asi 40 sekúnd), najdlhší beh sady.",
+  "watch": "Päť krokov plánu a ako každý executor nadväzuje na predchádzajúceho."
+}

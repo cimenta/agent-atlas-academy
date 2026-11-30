@@ -1,0 +1,6 @@
+{
+  "about": "Tři hlasující, botanik, kuchař a dítě, odpovídají každý sám, zda je rajče ovoce, nebo zelenina, a sčítání spočítá hlasy. Běží na OpenRouter, bezplatná vrstva.",
+  "how": "Každý hlasující dostane stejnou otázku a odpovídá, aniž by viděl ostatní. Sčítání přečte tři odpovědi a oznámí odpověď, kterou dala většina, a kdo se shodl.",
+  "learns": "Nezávislé odpovědi se mohou lišit. Hlasování ukáže, jak jistá je skupina, ne kdo má pravdu.",
+  "watch": "Že botanik a dítě říkají ovoce a kuchař zeleninu a jak sčítání zachová menšinu ve své poznámce. Cena: 4 volání modelu, 642 tokenů na vstupu, 361 na výstupu, asi 19 sekund."
+}

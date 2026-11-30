@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "cmp-note-router",
+  "title": "Write a short note that explains what a password manager is.",
+  "language": "en",
+  "pattern": "router",
+  "recordedWith": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Write a short note that explains what a password manager is.",
+      "pattern": "router",
+      "design": {
+        "pattern": "router",
+        "nodes": [
+          {
+            "id": "router",
+            "agent": "router",
+            "model": "fast",
+            "search": false,
+            "slot": "anthropic"
+          },
+          {
+            "id": "free",
+            "agent": "free",
+            "model": "fast",
+            "search": false,
+            "name": "Security expert",
+            "instructions": "You are a security expert. Answer in plain words, with one everyday example.",
+            "slot": "anthropic"
+          },
+          {
+            "id": "free-2",
+            "agent": "free",
+            "model": "fast",
+            "search": false,
+            "name": "Plain-language writer",
+            "instructions": "You are a plain-language writer. Answer for a ten-year-old, with one everyday example.",
+            "slot": "anthropic"
+          }
+        ],
+        "edges": [
+          {
+            "from": "router",
+            "to": "free"
+          },
+          {
+            "from": "router",
+            "to": "free-2"
+          }
+        ]
+      },
+      "t": 1
+    },
+    {
+      "type": "agent_start",
+      "agent": "router",
+      "role": "Router",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: router\nYou are the Router. You read the task and choose exactly one specialist to answer it. The first message lists the specialist ids and what each one is for. You do not answer the task yourself, and you will not see the specialist's answer. Choose the specialist whose role fits the task best.\nReply with JSON only, in this form:\n{\"route\":\"<specialist id>\",\"reason\":\"<why this specialist fits the task>\"}\nKeep every reply under 300 words. Answer in English.",
+      "t": 1
+    },
+    {
+      "type": "round",
+      "agent": "router",
+      "round": 1,
+      "ms": 1101,
+      "stop": "end_turn",
+      "usage": {
+        "input": 754,
+        "output": 127
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is.\n\nYou may route to: free (Security expert: You are a security expert. Answer in plain words; with one everyday example.), free-2 (Plain-language writer: You are a plain-language writer. Answer for a ten-year-old; with one everyday ex)"
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"route\":\"free-2\",\"reason\":\"The task asks for a short, simple explanation of what a password manager is. The plain-language writer specialist is built for explaining things simply with an everyday example, which fits a short note well. The security expert would likely add more technical detail than needed.\"}"
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1,
+          "forced": true
+        },
+        "response": {
+          "id": "msg_011ChYnUbDi7zmTWX9SddXP1",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 754,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 127,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 1102
+    },
+    {
+      "type": "agent_output",
+      "agent": "router",
+      "text": "{\"route\":\"free-2\",\"reason\":\"The task asks for a short, simple explanation of what a password manager is. The plain-language writer specialist is built for explaining things simply with an everyday example, which fits a short note well. The security expert would likely add more technical detail than needed.\"}",
+      "tokens": {
+        "input": 754,
+        "output": 127
+      },
+      "t": 1102
+    },
+    {
+      "type": "handoff",
+      "from": "router",
+      "to": "free-2",
+      "note": "The task asks for a short, simple explanation of what a password manager is. The plain-language writer specialist is built for explaining things simply with an everyday example, which fits a short note well. The security expert would likely add more technical detail than needed.",
+      "t": 1103
+    },
+    {
+      "type": "agent_start",
+      "agent": "free-2",
+      "role": "Plain-language writer",
+      "model": "claude-haiku-5-5",
+      "tools": [],
+      "system": "Role: free\nYou are Plain-language writer. You are a plain-language writer. Answer for a ten-year-old, with one everyday example.\nKeep every reply under 300 words. Answer in English.",
+      "t": 1103
+    },
+    {
+      "type": "round",
+      "agent": "free-2",
+      "round": 1,
+      "ms": 2575,
+      "stop": "end_turn",
+      "usage": {
+        "input": 90,
+        "output": 330
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Write a short note that explains what a password manager is."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "A password manager is a special app that keeps all your passwords in one safe place. Instead of trying to remember a different password for every game, email, and website, you only need to remember one strong master password. The app remembers the rest for you.\n\nHere is an everyday example. Imagine you have a big key ring. Each key opens a different door: your school account, your favorite video game, your email. A password manager is like that key ring. You hold it, and it keeps every key tidy. When you need to log in somewhere, the app fills in the right password for you.\n\nThe app also makes new passwords that are hard to guess. A strong password might look like a random mix of letters, numbers, and symbols, such as \"T7#pLq!92vXk.\" Nobody could guess that, and the app remembers it so you don't have to.\n\nBecause the app holds so many passwords, the most important rule is to protect your master password. Don't share it with anyone, and make it long and easy for you to remember but hard for others to guess. Many password managers are used by grown-ups at work and at home, and they help keep accounts safer."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": "msg_011ChYnUfvEWLbAVatZ4keVg",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 90,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 330,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          }
+        }
+      },
+      "t": 3678
+    },
+    {
+      "type": "agent_output",
+      "agent": "free-2",
+      "text": "A password manager is a special app that keeps all your passwords in one safe place. Instead of trying to remember a different password for every game, email, and website, you only need to remember one strong master password. The app remembers the rest for you.\n\nHere is an everyday example. Imagine you have a big key ring. Each key opens a different door: your school account, your favorite video game, your email. A password manager is like that key ring. You hold it, and it keeps every key tidy. When you need to log in somewhere, the app fills in the right password for you.\n\nThe app also makes new passwords that are hard to guess. A strong password might look like a random mix of letters, numbers, and symbols, such as \"T7#pLq!92vXk.\" Nobody could guess that, and the app remembers it so you don't have to.\n\nBecause the app holds so many passwords, the most important rule is to protect your master password. Don't share it with anyone, and make it long and easy for you to remember but hard for others to guess. Many password managers are used by grown-ups at work and at home, and they help keep accounts safer.",
+      "tokens": {
+        "input": 90,
+        "output": 330
+      },
+      "t": 3678
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 844,
+        "output": 457,
+        "searches": 0,
+        "steps": 2
+      },
+      "finalText": "A password manager is a special app that keeps all your passwords in one safe place. Instead of trying to remember a different password for every game, email, and website, you only need to remember one strong master password. The app remembers the rest for you.\n\nHere is an everyday example. Imagine you have a big key ring. Each key opens a different door: your school account, your favorite video game, your email. A password manager is like that key ring. You hold it, and it keeps every key tidy. When you need to log in somewhere, the app fills in the right password for you.\n\nThe app also makes new passwords that are hard to guess. A strong password might look like a random mix of letters, numbers, and symbols, such as \"T7#pLq!92vXk.\" Nobody could guess that, and the app remembers it so you don't have to.\n\nBecause the app holds so many passwords, the most important rule is to protect your master password. Don't share it with anyone, and make it long and easy for you to remember but hard for others to guess. Many password managers are used by grown-ups at work and at home, and they help keep accounts safer.",
+      "t": 3678
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "router",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: router\\nYou are the Router. You read the task and choose exactly one specialist to answer it. The first message lists the specialist ids and what each one is for. You do not answer the task yourself, and you will not see the specialist's answer. Choose the specialist whose role fits the task best.\\nReply with JSON only, in this form:\\n{\\\"route\\\":\\\"<specialist id>\\\",\\\"reason\\\":\\\"<why this specialist fits the task>\\\"}\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\\n\\nYou may route to: free (Security expert: You are a security expert. Answer in plain words; with one everyday example.), free-2 (Plain-language writer: You are a plain-language writer. Answer for a ten-year-old; with one everyday ex)\"}],\"tools\":[{\"name\":\"reply\",\"description\":\"Give your reply in this shape.\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"route\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"route\",\"reason\"]}}],\"tool_choice\":{\"type\":\"tool\",\"name\":\"reply\"}}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:07Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:08Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:07Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:07Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:08 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnUbDi7zmTWX9SddXP1\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_01LVUcc4BqH6eVvUiB9dWAHo\",\"name\":\"reply\",\"input\":{\"route\":\"free-2\",\"reason\":\"The task asks for a short, simple explanation of what a password manager is. The plain-language writer specialist is built for explaining things simply with an everyday example, which fits a short note well. The security expert would likely add more technical detail than needed.\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":\"tool_use\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":754,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":127,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 1099,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 1102
+    },
+    {
+      "type": "api_call",
+      "agent": "free-2",
+      "provider": "anthropic",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "(hidden)",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4000,\"system\":\"Role: free\\nYou are Plain-language writer. You are a plain-language writer. Answer for a ten-year-old, with one everyday example.\\nKeep every reply under 300 words. Answer in English.\",\"messages\":[{\"role\":\"user\",\"content\":\"Task: Write a short note that explains what a password manager is.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "accept-encoding": "(hidden)",
+          "anthropic-organization-id": "(hidden)",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-11-30T08:19:08Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-11-30T08:19:10Z",
+          "anthropic-ratelimit-requests-limit": "13000",
+          "anthropic-ratelimit-requests-remaining": "12999",
+          "anthropic-ratelimit-requests-reset": "2026-11-30T08:19:08Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-11-30T08:19:08Z",
+          "anthropic-workspace-id": "(hidden)",
+          "cf-cache-status": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-security-policy": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:19:10 GMT",
+          "request-id": "(hidden)",
+          "server": "(hidden)",
+          "server-timing": "(hidden)",
+          "strict-transport-security": "(hidden)",
+          "traceresponse": "(hidden)",
+          "vary": "(hidden)",
+          "x-robots-tag": "(hidden)"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChYnUfvEWLbAVatZ4keVg\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A password manager is a special app that keeps all your passwords in one safe place. Instead of trying to remember a different password for every game, email, and website, you only need to remember one strong master password. The app remembers the rest for you.\\n\\nHere is an everyday example. Imagine you have a big key ring. Each key opens a different door: your school account, your favorite video game, your email. A password manager is like that key ring. You hold it, and it keeps every key tidy. When you need to log in somewhere, the app fills in the right password for you.\\n\\nThe app also makes new passwords that are hard to guess. A strong password might look like a random mix of letters, numbers, and symbols, such as \\\"T7#pLq!92vXk.\\\" Nobody could guess that, and the app remembers it so you don't have to.\\n\\nBecause the app holds so many passwords, the most important rule is to protect your master password. Don't share it with anyone, and make it long and easy for you to remember but hard for others to guess. Many password managers are used by grown-ups at work and at home, and they help keep accounts safer.\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":90,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":330,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}"
+      },
+      "error": null,
+      "ms": 2575,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 3678
+    }
+  ],
+  "design": {
+    "pattern": "router",
+    "nodes": [
+      {
+        "id": "router",
+        "agent": "router",
+        "model": "fast",
+        "search": false,
+        "slot": "anthropic"
+      },
+      {
+        "id": "free",
+        "agent": "free",
+        "model": "fast",
+        "search": false,
+        "name": "Security expert",
+        "instructions": "You are a security expert. Answer in plain words, with one everyday example.",
+        "slot": "anthropic"
+      },
+      {
+        "id": "free-2",
+        "agent": "free",
+        "model": "fast",
+        "search": false,
+        "name": "Plain-language writer",
+        "instructions": "You are a plain-language writer. Answer for a ten-year-old, with one everyday example.",
+        "slot": "anthropic"
+      }
+    ],
+    "edges": [
+      {
+        "from": "router",
+        "to": "free"
+      },
+      {
+        "from": "router",
+        "to": "free-2"
+      }
+    ]
+  },
+  "task": "Write a short note that explains what a password manager is.",
+  "about": {
+    "title": "Compare note: a router picks one expert",
+    "author": "Agent Atlas Academy",
+    "description": "A router reads the task and sends it to one of two experts, who answers once.\n\n**What it teaches**\n\nThat a router saves calls by not asking everyone.\n\n**What to watch**\n\nWhich expert the router chose, and how few calls it needed.\n\nRead more: [the article](#/learn/router)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 844,
+    "output": 457,
+    "searches": 0,
+    "steps": 2
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:19:06.622Z",
+  "endedAt": "2026-11-30T08:19:10.497Z",
+  "durationMs": 3875
+}

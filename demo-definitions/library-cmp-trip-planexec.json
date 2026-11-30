@@ -6,12 +6,12 @@
     "en": {
       "title": "Compare trip: a plan first, then the steps",
       "author": "Agent Atlas Academy",
-      "description": "A planner writes the steps first and an executor carries them out one by one.\n\n**What it teaches**\n\nThat the plan is visible before the work, at a cost in the middle.\n\n**What to watch**\n\nThe steps of the plan and the call for each of them.\n\nRead more: [the article](#/learn/plan-and-execute)"
+      "description": "A planner writes the steps first and an executor carries them out one by one.\n\n**What it teaches**\n\nThat the plan is visible before the work, and that this recording was the most expensive.\n\n**What to watch**\n\nThe steps of the plan and the call for each of them.\n\nRead more: [the article](#/learn/plan-and-execute)"
     },
     "cs": {
       "title": "Porovnání výletu: nejdřív plán, potom kroky",
       "author": "Agent Atlas Academy",
-      "description": "Planner napíše nejdřív kroky a executor je provede jeden po druhém.\n\n**Čemu se naučíte**\n\nŽe plán je vidět před prací, za cenu uprostřed.\n\n**Na co se dívat**\n\nKroky plánu a volání pro každý z nich.\n\nVíce si přečtěte: [článek](#/learn/plan-and-execute)"
+      "description": "Planner napíše nejdřív kroky a executor je provede jeden po druhém.\n\n**Čemu se naučíte**\n\nŽe plán je vidět před prací a že toto nahrávání bylo nejdražší.\n\n**Na co se dívat**\n\nKroky plánu a volání pro každý z nich.\n\nVíce si přečtěte: [článek](#/learn/plan-and-execute)"
     }
   },
   "library": {
@@ -22,8 +22,9 @@
       "cost"
     ],
     "teaches": {
-      "en": "That the plan is visible before the work, at a cost in the middle.",
-      "cs": "Že plán je vidět před prací, za cenu uprostřed."
+      "en": "That the plan is visible before the work, and that this recording was the most expensive.",
+      "cs": "Že plán je vidět před prací a že toto nahrávání bylo nejdražší.",
+      "sk": "Že plán je vidieť pred prácou a že toto nahrávanie bolo najdrahšie."
     }
   },
   "design": {

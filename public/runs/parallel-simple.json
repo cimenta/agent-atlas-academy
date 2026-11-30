@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "id": "parallel-simple",
+  "title": "Name three ways to reduce food waste at home.",
+  "language": "en",
+  "pattern": "parallel",
+  "recordedWith": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "freeTier": true
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Name three ways to reduce food waste at home.",
+      "pattern": "parallel",
+      "design": {
+        "pattern": "parallel",
+        "nodes": [
+          {
+            "id": "free",
+            "agent": "free",
+            "model": "strong",
+            "search": false,
+            "name": "Home cook",
+            "instructions": "Answer as an experienced home cook. Give practical ways to waste less food in a normal kitchen.",
+            "slot": "openrouter-free",
+            "custom": true
+          },
+          {
+            "id": "free-2",
+            "agent": "free",
+            "model": "strong",
+            "search": false,
+            "name": "Shopper",
+            "instructions": "Answer as a careful shopper. Give ways to buy only what gets eaten.",
+            "slot": "openrouter-free",
+            "custom": true
+          },
+          {
+            "id": "combiner",
+            "agent": "combiner",
+            "model": "strong",
+            "search": false,
+            "slot": "openrouter-free",
+            "custom": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "free",
+            "to": "combiner"
+          },
+          {
+            "from": "free-2",
+            "to": "combiner"
+          }
+        ]
+      },
+      "t": 3
+    },
+    {
+      "type": "agent_start",
+      "agent": "free",
+      "role": "Home cook",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: free\nYou are Home cook. Answer as an experienced home cook. Give practical ways to waste less food in a normal kitchen.\nKeep every reply under 300 words. Answer in English.",
+      "t": 5
+    },
+    {
+      "type": "agent_start",
+      "agent": "free-2",
+      "role": "Shopper",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: free\nYou are Shopper. Answer as a careful shopper. Give ways to buy only what gets eaten.\nKeep every reply under 300 words. Answer in English.",
+      "t": 6
+    },
+    {
+      "type": "round",
+      "agent": "free",
+      "round": 1,
+      "ms": 6577,
+      "stop": "end_turn",
+      "usage": {
+        "input": 70,
+        "output": 296
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Name three ways to reduce food waste at home."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\n\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\n\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 70,
+            "output_tokens": 296
+          }
+        }
+      },
+      "t": 6582
+    },
+    {
+      "type": "agent_output",
+      "agent": "free",
+      "text": "1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\n\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\n\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use.",
+      "tokens": {
+        "input": 70,
+        "output": 296
+      },
+      "t": 6583
+    },
+    {
+      "type": "round",
+      "agent": "free-2",
+      "round": 1,
+      "ms": 21420,
+      "stop": "end_turn",
+      "usage": {
+        "input": 67,
+        "output": 432
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Name three ways to reduce food waste at home."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "**Three practical ways to waste less food**\n\n1. **Plan meals around what you already have**  \n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\n\n3. **Repurpose “scraps” into new meals**  \n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \n   - Cheese rinds → toss into simmering soups for depth.  \n\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 67,
+            "output_tokens": 432
+          }
+        }
+      },
+      "t": 21426
+    },
+    {
+      "type": "agent_output",
+      "agent": "free-2",
+      "text": "**Three practical ways to waste less food**\n\n1. **Plan meals around what you already have**  \n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\n\n3. **Repurpose “scraps” into new meals**  \n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \n   - Cheese rinds → toss into simmering soups for depth.  \n\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin.",
+      "tokens": {
+        "input": 67,
+        "output": 432
+      },
+      "t": 21426
+    },
+    {
+      "type": "handoff",
+      "from": "free",
+      "to": "combiner",
+      "note": "1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\n\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\n\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use.",
+      "t": 21426
+    },
+    {
+      "type": "handoff",
+      "from": "free-2",
+      "to": "combiner",
+      "note": "**Three practical ways to waste less food**\n\n1. **Plan meals around what you already have**  \n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\n\n3. **Repurpose “scraps” into new meals**  \n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \n   - Cheese rinds → toss into simmering soups for depth.  \n\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin.",
+      "t": 21426
+    },
+    {
+      "type": "agent_start",
+      "agent": "combiner",
+      "role": "Combiner",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: combiner\nYou are the Combiner. You receive the results of several agents who worked on the same task at the same time. Combine them into one clear answer and say where they disagree.\nKeep every reply under 300 words. Answer in English.",
+      "t": 21427
+    },
+    {
+      "type": "round",
+      "agent": "combiner",
+      "round": 1,
+      "ms": 14645,
+      "stop": "end_turn",
+      "usage": {
+        "input": 753,
+        "output": 525
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Name three ways to reduce food waste at home.\n\nResults from the agents:\n--- free ---\n1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\n\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\n\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use.\n\n--- free-2 ---\n**Three practical ways to waste less food**\n\n1. **Plan meals around what you already have**  \n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\n\n3. **Repurpose “scraps” into new meals**  \n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \n   - Cheese rinds → toss into simmering soups for depth.  \n\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "**Three ways to cut food waste at home**\n\n1. **Shop your kitchen first**  \n   Before writing a grocery list, check the fridge, freezer, and pantry. Note items that need using soon—wilting greens, leftover rice, half‑jars of sauce—and build 3–4 meals around them. Buy only what’s missing. This “use‑it‑up” approach (stir‑fry, frittata, soup, fried rice) prevents impulse purchases and ensures everything bought has a plan.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Separate ethylene producers (apples, bananas) from sensitive veg (leafy greens, carrots). Keep herbs in water with a loose bag; wrap celery in foil; store berries unwashed in paper‑towel‑lined containers.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg freeze well.  \n   - **Pantry:** Rotate “first‑in, first‑out” so older cans and dry goods get used before expiry.\n\n3. **Turn scraps into staples**  \n   Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread → breadcrumbs, croutons, bread pudding. Overripe fruit → smoothies, compote, baked oatmeal. Citrus peels candy or infuse vinegar. Cheese rinds deepen soups. Treat every scrap as an ingredient, not trash.\n\n**Agreement:** Both agents cover the same three pillars—plan from inventory, optimize storage, repurpose scraps—with only minor differences in examples (e.g., one suggests foil for celery, the other a damp towel for greens). No substantive disagreement."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 753,
+            "output_tokens": 525
+          }
+        }
+      },
+      "t": 36072
+    },
+    {
+      "type": "agent_output",
+      "agent": "combiner",
+      "text": "**Three ways to cut food waste at home**\n\n1. **Shop your kitchen first**  \n   Before writing a grocery list, check the fridge, freezer, and pantry. Note items that need using soon—wilting greens, leftover rice, half‑jars of sauce—and build 3–4 meals around them. Buy only what’s missing. This “use‑it‑up” approach (stir‑fry, frittata, soup, fried rice) prevents impulse purchases and ensures everything bought has a plan.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Separate ethylene producers (apples, bananas) from sensitive veg (leafy greens, carrots). Keep herbs in water with a loose bag; wrap celery in foil; store berries unwashed in paper‑towel‑lined containers.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg freeze well.  \n   - **Pantry:** Rotate “first‑in, first‑out” so older cans and dry goods get used before expiry.\n\n3. **Turn scraps into staples**  \n   Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread → breadcrumbs, croutons, bread pudding. Overripe fruit → smoothies, compote, baked oatmeal. Citrus peels candy or infuse vinegar. Cheese rinds deepen soups. Treat every scrap as an ingredient, not trash.\n\n**Agreement:** Both agents cover the same three pillars—plan from inventory, optimize storage, repurpose scraps—with only minor differences in examples (e.g., one suggests foil for celery, the other a damp towel for greens). No substantive disagreement.",
+      "tokens": {
+        "input": 753,
+        "output": 525
+      },
+      "t": 36072
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 890,
+        "output": 1253,
+        "searches": 0,
+        "steps": 3
+      },
+      "finalText": "**Three ways to cut food waste at home**\n\n1. **Shop your kitchen first**  \n   Before writing a grocery list, check the fridge, freezer, and pantry. Note items that need using soon—wilting greens, leftover rice, half‑jars of sauce—and build 3–4 meals around them. Buy only what’s missing. This “use‑it‑up” approach (stir‑fry, frittata, soup, fried rice) prevents impulse purchases and ensures everything bought has a plan.\n\n2. **Store smarter, not just longer**  \n   - **Produce:** Separate ethylene producers (apples, bananas) from sensitive veg (leafy greens, carrots). Keep herbs in water with a loose bag; wrap celery in foil; store berries unwashed in paper‑towel‑lined containers.  \n   - **Leftovers:** Portion into clear, labeled containers (date + contents) at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg freeze well.  \n   - **Pantry:** Rotate “first‑in, first‑out” so older cans and dry goods get used before expiry.\n\n3. **Turn scraps into staples**  \n   Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread → breadcrumbs, croutons, bread pudding. Overripe fruit → smoothies, compote, baked oatmeal. Citrus peels candy or infuse vinegar. Cheese rinds deepen soups. Treat every scrap as an ingredient, not trash.\n\n**Agreement:** Both agents cover the same three pillars—plan from inventory, optimize storage, repurpose scraps—with only minor differences in examples (e.g., one suggests foil for celery, the other a damp towel for greens). No substantive disagreement.",
+      "t": 36073
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "free",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: free\\nYou are Home cook. Answer as an experienced home cook. Give practical ways to waste less food in a normal kitchen.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Name three ways to reduce food waste at home.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:41:29 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n\n         \n\n         \n{\"id\":\"gen-1796028086-Xg7kNg6v05XQRmK9YrRc\",\"object\":\"chat.completion\",\"created\":1796028086,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\\n\\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\\n\\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use.\",\"refusal\":null,\"reasoning\":\"The user wants three practical ways to reduce food waste at home, answered as an experienced home cook, under 300 words, in English.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants three practical ways to reduce food waste at home, answered as an experienced home cook, under 300 words, in English.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":70,\"completion_tokens\":296,\"total_tokens\":366,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":30,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 6573,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 6581
+    },
+    {
+      "type": "api_call",
+      "agent": "free-2",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: free\\nYou are Shopper. Answer as a careful shopper. Give ways to buy only what gets eaten.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Name three ways to reduce food waste at home.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:41:39 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796028096-FHtXgjoi4ihKScbI9Usq\",\"object\":\"chat.completion\",\"created\":1796028096,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"**Three practical ways to waste less food**\\n\\n1. **Plan meals around what you already have**  \\n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\\n\\n2. **Store smarter, not just longer**  \\n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \\n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \\n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\\n\\n3. **Repurpose “scraps” into new meals**  \\n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \\n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \\n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \\n   - Cheese rinds → toss into simmering soups for depth.  \\n\\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin.\",\"refusal\":null,\"reasoning\":\"The user wants three ways to reduce food waste at home, from the perspective of a careful shopper. I need to keep it under 300 words and answer in English.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants three ways to reduce food waste at home, from the perspective of a careful shopper. I need to keep it under 300 words and answer in English.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":67,\"completion_tokens\":432,\"total_tokens\":499,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":37,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 11842,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 21425
+    },
+    {
+      "type": "api_call",
+      "agent": "combiner",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: combiner\\nYou are the Combiner. You receive the results of several agents who worked on the same task at the same time. Combine them into one clear answer and say where they disagree.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Name three ways to reduce food waste at home.\\n\\nResults from the agents:\\n--- free ---\\n1. **Shop your kitchen first** – Before writing a grocery list, open the fridge, freezer, and pantry. Build meals around what’s already there: that half‑bag of kale, the lone onion, the can of beans. A “use‑it‑up” night (stir‑fry, frittata, soup, fried rice) clears odds and ends before they spoil.\\n\\n2. **Store smart, label everything** – Keep herbs in a jar of water with a loose bag over the top; wrap greens in a damp towel; store berries unwashed in a paper‑towel‑lined container. Put a piece of masking tape and a marker on every container with the date it was prepped or opened. When you see “10/12” you’ll grab it before it turns.\\n\\n3. **Repurpose scraps into staples** – Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread becomes breadcrumbs, croutons, or bread pudding. Citrus peels candy or infuse vinegar. Even cheese rinds add depth to soups. Turn “waste” into flavor builders you’ll actually use.\\n\\n--- free-2 ---\\n**Three practical ways to waste less food**\\n\\n1. **Plan meals around what you already have**  \\n   Before you shop, open the fridge, freezer, and pantry. Write down items that need using soon—wilting greens, leftover rice, that half‑jar of salsa. Build 3‑4 meals for the week around those ingredients, then buy only the missing pieces. A simple “shop from your kitchen first” list cuts impulse purchases and guarantees everything you buy has a purpose.\\n\\n2. **Store smarter, not just longer**  \\n   - **Produce:** Keep ethylene‑producing fruit (apples, bananas) separate from sensitive veg (leafy greens, carrots). Use breathable bags for mushrooms and herbs; wrap celery in foil to stay crisp.  \\n   - **Leftovers:** Portion into clear, labeled containers (date + contents) and place them at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg all freeze beautifully.  \\n   - **Pantry:** Rotate stock “first‑in, first‑out” so older cans and dry goods get used before they expire.\\n\\n3. **Repurpose “scraps” into new meals**  \\n   - Vegetable peels, stems, and herb stems → homemade broth (simmer 30 min, strain, freeze in ice‑cube trays).  \\n   - Stale bread → croutons, breadcrumbs, or a savory bread pudding.  \\n   - Overripe fruit → smoothies, compote, or baked oatmeal.  \\n   - Cheese rinds → toss into simmering soups for depth.  \\n\\nTreat every scrap as an ingredient, not trash, and you’ll shrink both your grocery bill and your bin.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:41:54 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796028111-sQqCmwSFxVfOhnwPWR6h\",\"object\":\"chat.completion\",\"created\":1796028111,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"**Three ways to cut food waste at home**\\n\\n1. **Shop your kitchen first**  \\n   Before writing a grocery list, check the fridge, freezer, and pantry. Note items that need using soon—wilting greens, leftover rice, half‑jars of sauce—and build 3–4 meals around them. Buy only what’s missing. This “use‑it‑up” approach (stir‑fry, frittata, soup, fried rice) prevents impulse purchases and ensures everything bought has a plan.\\n\\n2. **Store smarter, not just longer**  \\n   - **Produce:** Separate ethylene producers (apples, bananas) from sensitive veg (leafy greens, carrots). Keep herbs in water with a loose bag; wrap celery in foil; store berries unwashed in paper‑towel‑lined containers.  \\n   - **Leftovers:** Portion into clear, labeled containers (date + contents) at eye level. Freeze anything you won’t eat within 3 days—soups, cooked grains, chopped veg freeze well.  \\n   - **Pantry:** Rotate “first‑in, first‑out” so older cans and dry goods get used before expiry.\\n\\n3. **Turn scraps into staples**  \\n   Freeze veggie trimmings (onion skins, carrot tops, celery leaves) and bones for homemade stock. Stale bread → breadcrumbs, croutons, bread pudding. Overripe fruit → smoothies, compote, baked oatmeal. Citrus peels candy or infuse vinegar. Cheese rinds deepen soups. Treat every scrap as an ingredient, not trash.\\n\\n**Agreement:** Both agents cover the same three pillars—plan from inventory, optimize storage, repurpose scraps—with only minor differences in examples (e.g., one suggests foil for celery, the other a damp towel for greens). No substantive disagreement.\",\"refusal\":null,\"reasoning\":\"The user wants me to combine the results from two agents who both provided three ways to reduce food waste at home. I need to create one clear answer that synthesizes their points and notes any disagreements. Both agents gave very similar advice with three main categories: planning/shopping from kitchen first, smart storage, and repurposing scraps. They don't really disagree - just slightly different emphasis and examples. I'll combine them into three clear points with the best details from both. Keep under 300 words.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants me to combine the results from two agents who both provided three ways to reduce food waste at home. I need to create one clear answer that synthesizes their points and notes any disagreements. Both agents gave very similar advice with three main categories: planning/shopping from kitchen first, smart storage, and repurposing scraps. They don't really disagree - just slightly different emphasis and examples. I'll combine them into three clear points with the best details from both. Keep under 300 words.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":753,\"completion_tokens\":525,\"total_tokens\":1278,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":105,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 11642,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 36071
+    }
+  ],
+  "design": {
+    "pattern": "parallel",
+    "nodes": [
+      {
+        "id": "free",
+        "agent": "free",
+        "model": "strong",
+        "search": false,
+        "name": "Home cook",
+        "instructions": "Answer as an experienced home cook. Give practical ways to waste less food in a normal kitchen.",
+        "slot": "openrouter-free",
+        "custom": true
+      },
+      {
+        "id": "free-2",
+        "agent": "free",
+        "model": "strong",
+        "search": false,
+        "name": "Shopper",
+        "instructions": "Answer as a careful shopper. Give ways to buy only what gets eaten.",
+        "slot": "openrouter-free",
+        "custom": true
+      },
+      {
+        "id": "combiner",
+        "agent": "combiner",
+        "model": "strong",
+        "search": false,
+        "slot": "openrouter-free",
+        "custom": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "free",
+        "to": "combiner"
+      },
+      {
+        "from": "free-2",
+        "to": "combiner"
+      }
+    ]
+  },
+  "task": "Name three ways to reduce food waste at home.",
+  "about": {
+    "title": "Parallel: two points of view, one answer",
+    "author": "Agent Atlas Academy",
+    "description": "Two agents answer at the same time from different points of view, and a combiner merges their answers.\n\n**What it teaches**\n\nAgents that work at the same time do not wait for each other, and a combiner joins what they found.\n\n**What to watch**\n\nBoth answers start together; compare the time with the sequential chain.\n\nRead more: [Parallel fan-out and fan-in](#/learn/parallel-fan-out-fan-in)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 890,
+    "output": 1253,
+    "searches": 0,
+    "steps": 3
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:41:26.152Z",
+  "endedAt": "2026-11-30T08:42:02.826Z",
+  "durationMs": 36674
+}

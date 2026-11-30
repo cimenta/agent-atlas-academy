@@ -1,0 +1,6 @@
+{
+  "about": "Two agents, a home cook and a shopper, answer the same question at the same time, and a combiner merges their answers into one. It runs on OpenRouter, free tier.",
+  "how": "Both agents get the task together and answer without seeing each other. When both are done, the combiner reads the two answers and writes one list of three ways to cut food waste.",
+  "learns": "Agents that work at the same time do not wait for each other, and the combiner is where the two views become one answer.",
+  "watch": "That the two answers start together, how the combiner keeps the common points, and the cost: 3 model calls, 890 tokens in, 1,253 out, about 36 seconds."
+}

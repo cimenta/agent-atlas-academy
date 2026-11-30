@@ -1,0 +1,8 @@
+{
+  "0": "Every run starts with the same task as the other two runs of this set.",
+  "3": "The router picks the plain-language writer and says why: the task wants a short, simple explanation.",
+  "4": "Control passes to the chosen expert only.",
+  "5": "The plain-language writer starts. The security expert is never called.",
+  "7": "The expert's answer. Nobody checks it, so it is not cut to a short note.",
+  "8": "The run ends with the expert's answer as the result."
+}

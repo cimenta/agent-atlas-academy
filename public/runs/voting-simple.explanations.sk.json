@@ -1,0 +1,11 @@
+{
+  "0": "Každý beh začína úlohou: je paradajka ovocie, alebo zelenina?",
+  "1": "Traja hlasujúci začínajú spoločne.",
+  "5": "Botanik hlasuje za ovocie, pretože paradajka vyrastie z kvetu a má semená.",
+  "7": "Kuchár hlasuje za zeleninu, pretože sa v kuchyni používa do slaných jedál.",
+  "9": "Dieťa hlasuje za ovocie, jednou krátkou vetou.",
+  "10": "Tri hlasy idú do sčítania.",
+  "13": "Sčítanie začína, až keď hlasovali všetci traja.",
+  "15": "Sčítanie hovorí ovocie, dva hlasy proti jednému, a poznamená odlišný názor kuchára.",
+  "16": "Beh končí. Víťazná odpoveď je výsledok."
+}

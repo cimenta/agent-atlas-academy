@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "single-one",
+  "title": "Explain in three sentences, for a ten-year-old, why the sky …",
+  "language": "en",
+  "pattern": "sequential",
+  "recordedWith": {
+    "provider": "cloudflare",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "freeTier": true
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Explain in three sentences, for a ten-year-old, why the sky is blue.",
+      "pattern": "sequential",
+      "design": {
+        "pattern": "sequential",
+        "nodes": [
+          {
+            "id": "writer",
+            "agent": "writer",
+            "model": "fast",
+            "search": false,
+            "slot": "cloudflare-free"
+          }
+        ],
+        "edges": []
+      },
+      "t": 1
+    },
+    {
+      "type": "agent_start",
+      "agent": "writer",
+      "role": "Writer",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "tools": [],
+      "system": "Role: writer\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\nKeep every reply under 300 words. Answer in English.",
+      "t": 3
+    },
+    {
+      "type": "round",
+      "agent": "writer",
+      "round": 1,
+      "ms": 8042,
+      "stop": "end_turn",
+      "usage": {
+        "input": 85,
+        "output": 403
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Explain in three sentences, for a ten-year-old, why the sky is blue."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "Sunlight might look white, but it is actually made of all the colors of the rainbow. When this light hits the Earth's atmosphere, it bumps into tiny gas molecules and scatters in every direction. Because blue light travels in shorter, smaller waves, it gets scattered much more than the other colors, making the sky look blue to our eyes."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 85,
+            "output_tokens": 403
+          }
+        }
+      },
+      "t": 8046
+    },
+    {
+      "type": "agent_output",
+      "agent": "writer",
+      "text": "Sunlight might look white, but it is actually made of all the colors of the rainbow. When this light hits the Earth's atmosphere, it bumps into tiny gas molecules and scatters in every direction. Because blue light travels in shorter, smaller waves, it gets scattered much more than the other colors, making the sky look blue to our eyes.",
+      "tokens": {
+        "input": 85,
+        "output": 403
+      },
+      "t": 8046
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 85,
+        "output": 403,
+        "searches": 0,
+        "steps": 1
+      },
+      "finalText": "Sunlight might look white, but it is actually made of all the colors of the rainbow. When this light hits the Earth's atmosphere, it bumps into tiny gas molecules and scatters in every direction. Because blue light travels in shorter, smaller waves, it gets scattered much more than the other colors, making the sky look blue to our eyes.",
+      "t": 8047
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "writer",
+      "provider": "cloudflare",
+      "n": 1,
+      "method": "POST",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"@cf/google/gemma-4-26b-a4b-it\",\"max_completion_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: writer\\nYou are the Writer. Write the final answer for the user from the material you were given. Be clear and short, with no filler.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Explain in three sentences, for a ten-year-old, why the sky is blue.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "api-version": "(hidden)",
+          "cache-control": "(hidden)",
+          "cf-ai-neurons": "(hidden)",
+          "cf-auditlog-id": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:10:48 GMT",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)"
+        },
+        "body": "{\"id\":\"id-1796026248386\",\"object\":\"chat.completion\",\"created\":1796026248,\"model\":\"@cf/google/gemma-4-26b-a4b-it\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Sunlight might look white, but it is actually made of all the colors of the rainbow. When this light hits the Earth's atmosphere, it bumps into tiny gas molecules and scatters in every direction. Because blue light travels in shorter, smaller waves, it gets scattered much more than the other colors, making the sky look blue to our eyes.\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"*   Role: Writer.\\n    *   Task: Explain in three sentences, for a ten-year-old, why the sky is blue.\\n    *   Constraints: Clear and short, no filler, under 300 words, English.\\n\\n    *   Sunlight is made of all colors (rainbow).\\n    *   Earth's atmosphere is full of gases and particles.\\n    *   Blue light travels in shorter, smaller waves and gets scattered more easily by the atmosphere, making the sky look blue to our eyes.\\n\\n    *   Sentence 1: Sunlight looks white, but it is actually made up of all the colors of the rainbow.\\n    *   Sentence 2: When this light hits the Earth's atmosphere, it crashes into tiny gas molecules and scatters in every direction.\\n    *   Sentence 3: Blue light travels in smaller, shorter waves, so it gets scattered much more than the other colors, making the whole sky look blue to our eyes.\\n\\n    *   Three sentences? Yes.\\n    *   For a ten-year-old? Yes, simple language.\\n    *   Under 300 words? Yes.\\n    *   No filler? Yes.\\n\\n    Sunlight might look white, but it is actually made of all the colors of the rainbow. When this light hits the Earth's atmosphere, it bumps into tiny gas molecules and scatters in every direction. Because blue light travels in shorter, smaller waves, it gets scattered more than the other colors, making the sky look blue to our eyes.\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":106,\"token_ids\":null,\"routed_experts\":null}],\"usage\":{\"prompt_tokens\":85,\"completion_tokens\":403,\"total_tokens\":488,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":11.763636589050293}}"
+      },
+      "error": null,
+      "ms": 8041,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 8045
+    }
+  ],
+  "design": {
+    "pattern": "sequential",
+    "nodes": [
+      {
+        "id": "writer",
+        "agent": "writer",
+        "model": "fast",
+        "search": false,
+        "slot": "cloudflare-free"
+      }
+    ],
+    "edges": []
+  },
+  "task": "Explain in three sentences, for a ten-year-old, why the sky is blue.",
+  "about": {
+    "title": "One agent: the simplest team there is",
+    "author": "Agent Atlas Academy",
+    "description": "A single agent gets the task and answers it with one call to the model.\n\n**What it teaches**\n\nWhat an agent is, before any pattern: one worker, one task, one answer.\n\n**What to watch**\n\nThe one call, how many tokens it used, and how the answer compares with the two-agent run on the same task.\n\nRead more: [Sequential chain](#/learn/sequential-chain)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 85,
+    "output": 403,
+    "searches": 0,
+    "steps": 1
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:10:39.748Z",
+  "endedAt": "2026-11-30T08:10:48.478Z",
+  "durationMs": 8730
+}

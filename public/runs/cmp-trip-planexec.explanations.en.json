@@ -1,0 +1,10 @@
+{
+  "0": "Every run starts with the same task as the other runs of this set.",
+  "3": "The planner's plan: five steps from choosing the venue to the final plan.",
+  "7": "Step 1: the venue. The executor assumes a venue because the school's place is not given.",
+  "11": "Step 2: the budget, with the assumptions listed.",
+  "15": "Step 3: the timetable, built on the venue and the budget.",
+  "19": "Step 4: the risk list.",
+  "23": "Step 5: the executor joins the four parts into the final plan.",
+  "24": "The run ends with the final plan as the result."
+}

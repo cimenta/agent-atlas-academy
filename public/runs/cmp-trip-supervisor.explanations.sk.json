@@ -1,0 +1,9 @@
+{
+  "0": "Každý beh začína rovnakou úlohou ako ďalšie behy tejto sady.",
+  "3": "Prvé rozhodnutie supervisora: zavolať výskumníka a plannera naraz.",
+  "12": "Výskumník podá správu o múzeu a povie, že nemal živý prístup na web.",
+  "16": "Supervisor prečíta oba výsledky a rozhodne, že ďalej pôjde pisateľ.",
+  "20": "Pisateľ napíše plán s časovým plánom, rozpočtom a rizikami.",
+  "24": "Supervisor usúdi, že práca je hotová, a skončí s plánom. Kritik sa nevolal.",
+  "25": "Beh končí odpoveďou supervisora."
+}

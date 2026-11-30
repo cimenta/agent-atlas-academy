@@ -1,0 +1,6 @@
+{
+  "about": "A router reads the task about a password manager and sends it to one of two experts, who answers once. Here it chose the plain-language writer. All agents run on Claude Haiku, so the table compares patterns, not models.",
+  "how": "The router answers with the expert it picks and a reason. Only that expert starts; the security expert never runs. The run has two model calls.",
+  "learns": "A router saves calls by not asking everyone: 2 calls, 844 tokens in and 457 out, the fewest of the set.",
+  "watch": "The reason the router gives for its choice, and that the answer is about 200 words, because nobody checks it."
+}

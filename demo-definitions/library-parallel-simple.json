@@ -11,7 +11,7 @@
     "cs": {
       "title": "Paralelně: dva pohledy, jedna odpověď",
       "author": "Agent Atlas Academy",
-      "description": "Dva agenti odpovídají současně z různých pohledů a slučovač jejich odpovědi spojí.\n\n**Čemu se naučíte**\n\nAgenti pracující současně na sebe nečekají a slučovač spojí, co našli.\n\n**Na co se dívat**\n\nObě odpovědi začnou společně; porovnejte čas se sekvenčním řetězem.\n\nVíce si přečtěte: [Paralelní rozvětvení a sloučení](#/learn/parallel-fan-out-fan-in)"
+      "description": "Dva agenti odpovídají současně z různých pohledů a slučovač jejich odpovědi spojí.\n\n**Čemu se naučíte**\n\nAgenti pracující současně na sebe nečekají a combiner spojí, co našli.\n\n**Na co se dívat**\n\nObě odpovědi začnou společně; porovnejte čas se sekvenčním řetězem.\n\nVíce si přečtěte: [Paralelní rozvětvení a sloučení](#/learn/parallel-fan-out-fan-in)"
     }
   },
   "library": {
@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "Agents that work at the same time do not wait for each other, and a combiner joins what they found.",
-      "cs": "Agenti pracující současně na sebe nečekají a slučovač spojí, co našli."
+      "cs": "Agenti pracující současně na sebe nečekají a combiner spojí, co našli.",
+      "sk": "Agenti, ktorí pracujú naraz, na seba nečakajú a combiner spojí, čo našli."
     }
   },
   "design": {
@@ -35,7 +36,7 @@
       {
         "id": "cook",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Home cook",
@@ -44,7 +45,7 @@
       {
         "id": "shopper",
         "agent": "free",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false,
         "name": "Shopper",
@@ -53,7 +54,7 @@
       {
         "id": "combiner",
         "agent": "combiner",
-        "model": "fast",
+        "model": "strong",
         "slot": "openrouter-free",
         "search": false
       }

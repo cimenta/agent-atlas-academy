@@ -29,4 +29,6 @@ export function setRows(set, runs) {
 
 export const missingRuns = (set, runs) => set.runs.filter((r) => !(Array.isArray(runs) ? runs : []).some((x) => x?.id === r.id)).map((r) => r.id);
 
+export const noteKey = (set, row) => `compare.set.${set.id}.note.${row.pattern}`;
+
 export const pickKey = (set, row) => `compare.set.${set.id}.pick.${row.pattern}`;

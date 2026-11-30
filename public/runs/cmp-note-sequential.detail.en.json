@@ -1,0 +1,6 @@
+{
+  "about": "A planner, a researcher and a writer work one after another on a short note about a password manager. Nobody checks the result. All agents run on Claude Haiku, so the table compares patterns, not models.",
+  "how": "Each agent gets the text of the one before it: the planner lists what the note must say, the researcher fills it with facts, the writer turns them into the note. The last agent's text is the result.",
+  "learns": "A chain gets a result from three simple steps for 3 model calls (1089 tokens in, 1458 out, about 9 seconds), and nothing in it can send the note back for a rewrite.",
+  "watch": "What the writer received from the researcher, and that the result is exactly what the last agent wrote, with no check."
+}

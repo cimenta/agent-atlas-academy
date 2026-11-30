@@ -11,7 +11,7 @@
     "cs": {
       "title": "Jeden agent: nejjednodušší tým",
       "author": "Agent Atlas Academy",
-      "description": "Jediný agent dostane úkol a odpoví na něj jedním voláním modelu.\n\n**Čemu se naučíte**\n\nCo je agent, ještě před jakýmkoli vzorem: jeden pracovník, jeden úkol, jedna odpověď.\n\n**Na co se dívat**\n\nNa to jedno volání, kolik použilo tokenů a jak se odpověď liší od běhu se dvěma agenty na stejném úkolu.\n\nVíce si přečtěte: [Sekvenční řetěz](#/learn/sequential-chain)"
+      "description": "Jediný agent dostane úkol a odpoví na něj jedním voláním modelu.\n\n**Čemu se naučíte**\n\nCo je agent, ještě před jakýmkoli vzorem: jeden worker, jeden úkol, jedna odpověď.\n\n**Na co se dívat**\n\nNa to jedno volání, kolik použilo tokenů a jak se odpověď liší od běhu se dvěma agenty na stejném úkolu.\n\nVíce si přečtěte: [Sekvenční řetěz](#/learn/sequential-chain)"
     }
   },
   "library": {
@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "What an agent is, before any pattern: one worker, one task, one answer.",
-      "cs": "Co je agent, ještě před jakýmkoli vzorem: jeden pracovník, jeden úkol, jedna odpověď."
+      "cs": "Co je agent, ještě před jakýmkoli vzorem: jeden worker, jeden úkol, jedna odpověď.",
+      "sk": "Čo je agent ešte pred akýmkoľvek vzorom: jeden worker, jedna úloha, jedna odpoveď."
     }
   },
   "design": {

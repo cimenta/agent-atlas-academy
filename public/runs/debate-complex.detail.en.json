@@ -1,0 +1,6 @@
+{
+  "about": "Three debaters argue whether a class should replace paper textbooks with tablets: one for, one against and a third who answers them. They go two rounds, and then a judge decides. It runs on OpenRouter, free tier.",
+  "how": "Each debater reads what the others wrote and answers. After two rounds the judge reads the whole debate and gives a verdict with its reasons.",
+  "learns": "More rounds make the arguments answer each other, but they also repeat themselves and cost tokens.",
+  "watch": "What changes between round one and round two, and whether the judge follows the stronger side. Cost: 7 model calls, 8,449 tokens in, 3,070 out, about 137 seconds."
+}

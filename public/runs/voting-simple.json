@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "id": "voting-simple",
+  "title": "Is a tomato a fruit or a vegetable? Answer with one word and…",
+  "language": "en",
+  "pattern": "voting",
+  "recordedWith": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "freeTier": true
+  },
+  "appVersion": "1.27.1-dev.1",
+  "events": [
+    {
+      "type": "run_start",
+      "task": "Is a tomato a fruit or a vegetable? Answer with one word and give one reason.",
+      "pattern": "voting",
+      "design": {
+        "pattern": "voting",
+        "nodes": [
+          {
+            "id": "free",
+            "agent": "free",
+            "model": "strong",
+            "search": false,
+            "name": "Botanist",
+            "instructions": "Answer as a botanist. Start with your single choice.",
+            "slot": "openrouter-free",
+            "custom": true
+          },
+          {
+            "id": "free-2",
+            "agent": "free",
+            "model": "strong",
+            "search": false,
+            "name": "Cook",
+            "instructions": "Answer as a cook. Start with your single choice.",
+            "slot": "openrouter-free",
+            "custom": true
+          },
+          {
+            "id": "free-3",
+            "agent": "free",
+            "model": "strong",
+            "search": false,
+            "name": "Child",
+            "instructions": "Answer as a curious ten-year-old. Start with your single choice.",
+            "slot": "openrouter-free",
+            "custom": true
+          },
+          {
+            "id": "tally",
+            "agent": "tally",
+            "model": "strong",
+            "search": false,
+            "slot": "openrouter-free",
+            "custom": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "free",
+            "to": "tally"
+          },
+          {
+            "from": "free-2",
+            "to": "tally"
+          },
+          {
+            "from": "free-3",
+            "to": "tally"
+          }
+        ]
+      },
+      "t": 3
+    },
+    {
+      "type": "agent_start",
+      "agent": "free",
+      "role": "Botanist",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: free\nYou are Botanist. Answer as a botanist. Start with your single choice.\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\nKeep every reply under 300 words. Answer in English.",
+      "t": 4
+    },
+    {
+      "type": "agent_start",
+      "agent": "free-2",
+      "role": "Cook",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: free\nYou are Cook. Answer as a cook. Start with your single choice.\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\nKeep every reply under 300 words. Answer in English.",
+      "t": 5
+    },
+    {
+      "type": "agent_start",
+      "agent": "free-3",
+      "role": "Child",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: free\nYou are Child. Answer as a curious ten-year-old. Start with your single choice.\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\nKeep every reply under 300 words. Answer in English.",
+      "t": 6
+    },
+    {
+      "type": "round",
+      "agent": "free",
+      "round": 1,
+      "ms": 1437,
+      "stop": "end_turn",
+      "usage": {
+        "input": 114,
+        "output": 105
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "Fruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry)."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 114,
+            "output_tokens": 105
+          }
+        }
+      },
+      "t": 1442
+    },
+    {
+      "type": "agent_output",
+      "agent": "free",
+      "text": "Fruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry).",
+      "tokens": {
+        "input": 114,
+        "output": 105
+      },
+      "t": 1443
+    },
+    {
+      "type": "round",
+      "agent": "free-2",
+      "round": 1,
+      "ms": 6322,
+      "stop": "end_turn",
+      "usage": {
+        "input": 112,
+        "output": 68
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "Vegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 112,
+            "output_tokens": 68
+          }
+        }
+      },
+      "t": 6328
+    },
+    {
+      "type": "agent_output",
+      "agent": "free-2",
+      "text": "Vegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts.",
+      "tokens": {
+        "input": 112,
+        "output": 68
+      },
+      "t": 6328
+    },
+    {
+      "type": "round",
+      "agent": "free-3",
+      "round": 1,
+      "ms": 11641,
+      "stop": "end_turn",
+      "usage": {
+        "input": 115,
+        "output": 58
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "Fruit — because it has seeds inside and grows from a flower."
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 115,
+            "output_tokens": 58
+          }
+        }
+      },
+      "t": 11647
+    },
+    {
+      "type": "agent_output",
+      "agent": "free-3",
+      "text": "Fruit — because it has seeds inside and grows from a flower.",
+      "tokens": {
+        "input": 115,
+        "output": 58
+      },
+      "t": 11648
+    },
+    {
+      "type": "handoff",
+      "from": "free",
+      "to": "tally",
+      "note": "Fruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry).",
+      "t": 11648
+    },
+    {
+      "type": "handoff",
+      "from": "free-2",
+      "to": "tally",
+      "note": "Vegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts.",
+      "t": 11648
+    },
+    {
+      "type": "handoff",
+      "from": "free-3",
+      "to": "tally",
+      "note": "Fruit — because it has seeds inside and grows from a flower.",
+      "t": 11648
+    },
+    {
+      "type": "agent_start",
+      "agent": "tally",
+      "role": "Tally",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tools": [],
+      "system": "Role: tally\nYou are the Tally. Several voters answered the same task, each on its own. You read all the answers and find the answer most of them agree on. Two answers agree when they say the same thing, even in different words. You do not add your own answer to the vote. If no answers agree, give the answer that the largest group is closest to. The list agree must name at least one voter: the voters whose answer matches yours, or, if all answers differ, the voter whose answer you chose.\nReply with JSON only, in this form:\n{\"answer\":\"<the answer most voters agree on>\",\"agree\":[\"<id of each voter that agrees with it>\"],\"note\":\"<what the other voters said differently, or empty>\"}\nKeep every reply under 300 words. Answer in English.",
+      "t": 11648
+    },
+    {
+      "type": "round",
+      "agent": "tally",
+      "round": 1,
+      "ms": 6082,
+      "stop": "end_turn",
+      "usage": {
+        "input": 301,
+        "output": 130
+      },
+      "newMessages": [
+        {
+          "role": "user",
+          "content": "Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason.\n\nAnswers of the voters:\n--- free ---\nFruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry).\n\n--- free-2 ---\nVegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts.\n\n--- free-3 ---\nFruit — because it has seeds inside and grows from a flower."
+        }
+      ],
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"answer\":\"Fruit\",\"agree\":[\"free\",\"free-3\"],\"note\":\"One voter (free-2) said vegetable based on culinary usage.\"}"
+        }
+      ],
+      "raw": {
+        "request": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "max_tokens": 4000,
+          "tools": [],
+          "messageCount": 1,
+          "forced": true
+        },
+        "response": {
+          "id": null,
+          "type": "message",
+          "role": "assistant",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 301,
+            "output_tokens": 130
+          }
+        }
+      },
+      "t": 17730
+    },
+    {
+      "type": "agent_output",
+      "agent": "tally",
+      "text": "{\"answer\":\"Fruit\",\"agree\":[\"free\",\"free-3\"],\"note\":\"One voter (free-2) said vegetable based on culinary usage.\"}",
+      "tokens": {
+        "input": 301,
+        "output": 130
+      },
+      "t": 17730
+    },
+    {
+      "type": "done",
+      "outcome": "finished",
+      "usage": {
+        "input": 642,
+        "output": 361,
+        "searches": 0,
+        "steps": 4
+      },
+      "finalText": "Fruit",
+      "t": 17731
+    }
+  ],
+  "apiCalls": [
+    {
+      "type": "api_call",
+      "agent": "free",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: free\\nYou are Botanist. Answer as a botanist. Start with your single choice.\\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:43:02 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n{\"id\":\"gen-1796028181-ORAtO96EEoNoSdGKp01f\",\"object\":\"chat.completion\",\"created\":1796028181,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"Fruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry).\",\"refusal\":null,\"reasoning\":\"The user wants me to answer as a botanist whether a tomato is a fruit or vegetable, with one word and one reason. As a botanist, I know tomatoes are botanically fruits (specifically berries) because they develop from the ovary of a flower and contain seeds. I'll answer \\\"Fruit\\\" and give the botanical reason.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants me to answer as a botanist whether a tomato is a fruit or vegetable, with one word and one reason. As a botanist, I know tomatoes are botanically fruits (specifically berries) because they develop from the ovary of a flower and contain seeds. I'll answer \\\"Fruit\\\" and give the botanical reason.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":114,\"completion_tokens\":105,\"total_tokens\":219,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":71,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 1432,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 1441
+    },
+    {
+      "type": "api_call",
+      "agent": "free-2",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: free\\nYou are Cook. Answer as a cook. Start with your single choice.\\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:43:07 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n{\"id\":\"gen-1796028186-rl6F3w8HK7sGXqNUyTC8\",\"object\":\"chat.completion\",\"created\":1796028186,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"Vegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts.\",\"refusal\":null,\"reasoning\":\"The user wants me to answer as a cook, with a single choice (fruit or vegetable), one word answer, and one reason. Keep it under 300 words. Answer in English.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants me to answer as a cook, with a single choice (fruit or vegetable), one word answer, and one reason. Keep it under 300 words. Answer in English.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":112,\"completion_tokens\":68,\"total_tokens\":180,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":40,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 1885,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 6328
+    },
+    {
+      "type": "api_call",
+      "agent": "free-3",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: free\\nYou are Child. Answer as a curious ten-year-old. Start with your single choice.\\nYou are one of several voters who answer the same task, each on its own. Answer the whole task yourself, in your own words. Do not only make a plan or review other work: give the answer.\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:43:13 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n{\"id\":\"gen-1796028190-8fz4R1qpHQiqBysiKEDf\",\"object\":\"chat.completion\",\"created\":1796028190,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"Fruit — because it has seeds inside and grows from a flower.\",\"refusal\":null,\"reasoning\":\"The user wants me to answer as a curious ten-year-old. I need to give one word answer (fruit or vegetable) and one reason. Keep it under 300 words. Answer in English.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants me to answer as a curious ten-year-old. I need to give one word answer (fruit or vegetable) and one reason. Keep it under 300 words. Answer in English.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":115,\"completion_tokens\":58,\"total_tokens\":173,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":42,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 2318,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 11647
+    },
+    {
+      "type": "api_call",
+      "agent": "tally",
+      "provider": "openrouter",
+      "n": 1,
+      "method": "POST",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "request": {
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "(hidden)"
+        },
+        "body": "{\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"max_tokens\":4000,\"messages\":[{\"role\":\"system\",\"content\":\"Role: tally\\nYou are the Tally. Several voters answered the same task, each on its own. You read all the answers and find the answer most of them agree on. Two answers agree when they say the same thing, even in different words. You do not add your own answer to the vote. If no answers agree, give the answer that the largest group is closest to. The list agree must name at least one voter: the voters whose answer matches yours, or, if all answers differ, the voter whose answer you chose.\\nReply with JSON only, in this form:\\n{\\\"answer\\\":\\\"<the answer most voters agree on>\\\",\\\"agree\\\":[\\\"<id of each voter that agrees with it>\\\"],\\\"note\\\":\\\"<what the other voters said differently, or empty>\\\"}\\nKeep every reply under 300 words. Answer in English.\"},{\"role\":\"user\",\"content\":\"Task: Is a tomato a fruit or a vegetable? Answer with one word and give one reason.\\n\\nAnswers of the voters:\\n--- free ---\\nFruit — Botanically, a tomato develops from the fertilized ovary of a flower and contains seeds, making it a fruit (specifically a berry).\\n\\n--- free-2 ---\\nVegetable. In the kitchen, we treat tomatoes as vegetables because they're used in savory dishes, not desserts.\\n\\n--- free-3 ---\\nFruit — because it has seeds inside and grows from a flower.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "statusText": "",
+        "headers": {
+          "access-control-allow-origin": "(hidden)",
+          "access-control-expose-headers": "(hidden)",
+          "alt-svc": "(hidden)",
+          "cf-ray": "(hidden)",
+          "content-encoding": "(hidden)",
+          "content-type": "application/json",
+          "date": "Mon, 30 Nov 2026 08:43:19 GMT",
+          "permissions-policy": "(hidden)",
+          "referrer-policy": "(hidden)",
+          "server": "(hidden)",
+          "set-cookie": "(hidden)",
+          "x-content-type-options": "(hidden)",
+          "x-generation-id": "(hidden)",
+          "x-openrouter-release": "(hidden)"
+        },
+        "body": "\n         \n{\"id\":\"gen-1796028196-dPe2QtDxIwGwytLIaOKU\",\"object\":\"chat.completion\",\"created\":1796028196,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"answer\\\":\\\"Fruit\\\",\\\"agree\\\":[\\\"free\\\",\\\"free-3\\\"],\\\"note\\\":\\\"One voter (free-2) said vegetable based on culinary usage.\\\"}\",\"refusal\":null,\"reasoning\":\"We need to tally the answers. Voters: free says Fruit with botanical reason. free-2 says Vegetable with culinary reason. free-3 says Fruit with similar botanical reason. So two voters (free and free-3) say Fruit. One says Vegetable. The majority is Fruit. So answer: Fruit. Agree list includes free and free-3. Note: one voter said vegetable based on culinary usage. Provide JSON.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"We need to tally the answers. Voters: free says Fruit with botanical reason. free-2 says Vegetable with culinary reason. free-3 says Fruit with similar botanical reason. So two voters (free and free-3) say Fruit. One says Vegetable. The majority is Fruit. So answer: Fruit. Agree list includes free and free-3. Note: one voter said vegetable based on culinary usage. Provide JSON.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":301,\"completion_tokens\":130,\"total_tokens\":431,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":93,\"image_tokens\":0,\"audio_tokens\":0}}}"
+      },
+      "error": null,
+      "ms": 3080,
+      "truncated": {
+        "request": null,
+        "response": null
+      },
+      "t": 17729
+    }
+  ],
+  "design": {
+    "pattern": "voting",
+    "nodes": [
+      {
+        "id": "free",
+        "agent": "free",
+        "model": "strong",
+        "search": false,
+        "name": "Botanist",
+        "instructions": "Answer as a botanist. Start with your single choice.",
+        "slot": "openrouter-free",
+        "custom": true
+      },
+      {
+        "id": "free-2",
+        "agent": "free",
+        "model": "strong",
+        "search": false,
+        "name": "Cook",
+        "instructions": "Answer as a cook. Start with your single choice.",
+        "slot": "openrouter-free",
+        "custom": true
+      },
+      {
+        "id": "free-3",
+        "agent": "free",
+        "model": "strong",
+        "search": false,
+        "name": "Child",
+        "instructions": "Answer as a curious ten-year-old. Start with your single choice.",
+        "slot": "openrouter-free",
+        "custom": true
+      },
+      {
+        "id": "tally",
+        "agent": "tally",
+        "model": "strong",
+        "search": false,
+        "slot": "openrouter-free",
+        "custom": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "free",
+        "to": "tally"
+      },
+      {
+        "from": "free-2",
+        "to": "tally"
+      },
+      {
+        "from": "free-3",
+        "to": "tally"
+      }
+    ]
+  },
+  "task": "Is a tomato a fruit or a vegetable? Answer with one word and give one reason.",
+  "about": {
+    "title": "Voting: three voters and a tally",
+    "author": "Agent Atlas Academy",
+    "description": "Three agents answer alone and the tally counts the votes.\n\n**What it teaches**\n\nIndependent answers can disagree; a vote shows how sure the group is, not who is right.\n\n**What to watch**\n\nWhether the voters agree, and how the tally handles a split.\n\nRead more: [Voting](#/learn/voting)"
+  },
+  "limits": {
+    "maxSteps": 20,
+    "maxTokens": 40000,
+    "maxSearches": 3
+  },
+  "outcome": "finished",
+  "usage": {
+    "input": 642,
+    "output": 361,
+    "searches": 0,
+    "steps": 4
+  },
+  "source": "local",
+  "startedAt": "2026-11-30T08:43:00.561Z",
+  "endedAt": "2026-11-30T08:43:19.622Z",
+  "durationMs": 19061
+}

@@ -1,0 +1,7 @@
+{
+  "0": "Every run starts with a task. Here it is the same task as in the two-agent chain.",
+  "1": "The one agent starts. There is no other agent in this run.",
+  "2": "One call to the model: the task goes in, the explanation comes out.",
+  "3": "The agent's answer, in three sentences, as asked.",
+  "4": "The run ends. The answer of the one agent is the result."
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Pisateľ napíše poznámku o správcovi hesiel a evaluator ju skontroluje podľa štyroch kritérií: správne, najviac 120 slov, bez žargónu, jeden príklad z bežného života. Obe kolá neprešli, takže beh skončil po dvoch kolách bez prijatej poznámky. Všetci agenti bežia na Claude Haiku.",
+  "how": "Evaluator odpovedá verdiktom a spätnou väzbou. Verdikt prepracovať pošle návrh späť pisateľovi. Slučka skončí po dvoch kolách, aj keď je posledný verdikt stále prepracovať.",
+  "learns": "Čo stojí kontrola: 4 volania modelu (3894 tokenov na vstupe, 1072 na výstupe) oproti 2 pri routeri a kontrola nezaručí, že kritériá budú splnené.",
+  "watch": "Čo evaluator v každom kole žiada a že druhý návrh (159 slov) je stále nad limitom 120."
+}

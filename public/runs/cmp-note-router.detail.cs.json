@@ -1,0 +1,6 @@
+{
+  "about": "Router přečte úkol o správci hesel a pošle ho jednomu ze dvou expertů, který odpoví jednou. Tady vybral autora srozumitelných textů. Všichni agenti běží na Claude Haiku, takže tabulka porovnává vzory, ne modely.",
+  "how": "Router odpoví expertem, kterého vybere, a důvodem. Spustí se jen ten expert; bezpečnostní expert neběží. Běh má dvě volání modelu.",
+  "learns": "Router šetří volání tím, že se nezeptá všech: 2 volání, 844 tokenů na vstupu a 457 na výstupu, nejméně v sadě.",
+  "watch": "Důvod, který router k volbě uvede, a že odpověď má asi 200 slov, protože ji nikdo nekontroluje."
+}

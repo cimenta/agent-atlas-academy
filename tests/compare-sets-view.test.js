@@ -45,7 +45,7 @@ test("the table has a row for each run, and the Tokens and Cost cells are locked
   assert.equal(rows.length, 2);
   for (const row of rows) {
     const cells = row.find((e) => e.tag === "td");
-    assert.deepEqual(cells.map(lock), [false, false, false, true, false, true]);
+    assert.deepEqual(cells.map(lock), [false, false, false, true, false, true, false]);
   }
   assert.equal(draw().find(lock).length, 0);
 });
@@ -88,4 +88,23 @@ test("the article link and the line about own runs", () => {
 
 test("the question shows when a run is recorded", () => {
   assert.equal(ui(draw(), "set-question").length, 1);
+});
+
+test("a seventh column What you get shows the note of a recorded row, in Simple too", () => {
+  for (const simple of [false, true]) {
+    const root = draw({ simple });
+    const heads = root.find((e) => e.tag === "th");
+    assert.equal(heads.length, 7);
+    assert.equal(heads[6].text.trim(), "compare.col.note");
+    assert.equal(lock(heads[6]), false);
+    const rows = ui(root, "set-row");
+    assert.equal(rows[0].find((e) => e.tag === "td")[6].text.trim(), "compare.set.note.note.sequential");
+    assert.equal(rows[1].find((e) => e.tag === "td")[6].text.trim(), "compare.set.note.note.router");
+  }
+});
+
+test("a row that is not recorded spans the numbers and the note, six cells", () => {
+  const root = draw({ rows: [missing("a", "sequential"), rec("b", "router")] });
+  const cell = ui(root, "set-row")[0].find((e) => e.attrs.colspan)[0];
+  assert.equal(cell.attrs.colspan, "6");
 });

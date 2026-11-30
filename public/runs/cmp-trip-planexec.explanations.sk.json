@@ -1,0 +1,10 @@
+{
+  "0": "Každý beh začína rovnakou úlohou ako ďalšie behy tejto sady.",
+  "3": "Plán plannera: päť krokov od výberu miesta po konečný plán.",
+  "7": "Krok 1: miesto. Executor si miesto predpokladá, pretože nie je zadané, kde škola je.",
+  "11": "Krok 2: rozpočet, s vypísanými predpokladmi.",
+  "15": "Krok 3: časový plán postavený na mieste a rozpočte.",
+  "19": "Krok 4: zoznam rizík.",
+  "23": "Krok 5: executor spojí štyri časti do konečného plánu.",
+  "24": "Beh končí konečným plánom ako výsledkom."
+}

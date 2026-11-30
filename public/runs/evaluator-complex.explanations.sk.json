@@ -1,0 +1,9 @@
+{
+  "0": "Každý beh začína úlohou: e-mail riaditeľovi, zdvorilý, s troma dôvodmi.",
+  "3": "Prvý návrh: zdvorilý, tri dôvody s nadpismi a záverečná veta.",
+  "7": "Evaluator hovorí prepracovať: tretí dôvod sú dve vety a každý má byť presne jedna.",
+  "11": "Druhý návrh spojí tretí dôvod do jednej vety a nič iné nemení.",
+  "15": "Evaluator prijíma. Slučka splnila úlohu v dvoch kolách.",
+  "16": "Slučka končí, pretože bol návrh prijatý, nie preto, že došli kolá.",
+  "17": "Beh končí. Prijatý e-mail je výsledok."
+}

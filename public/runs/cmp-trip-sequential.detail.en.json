@@ -1,0 +1,6 @@
+{
+  "about": "A planner, a researcher and a writer build a one-day school trip plan for 30 students one after another. Nothing checks the budget against the timetable. All agents run on Claude Haiku.",
+  "how": "Each agent gets the text of the one before it: the planner lists the steps, the researcher adds facts and assumptions, the writer writes the plan. The last agent's text is the result.",
+  "learns": "A chain is quick and cheap on a bigger task, 3 model calls (1501 tokens in, 2862 out, about 19 seconds), but the parts are only as consistent as the writer makes them.",
+  "watch": "What the writer takes from the researcher's notes, and whether the budget and the timetable fit each other, since nobody looks."
+}
