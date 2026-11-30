@@ -396,7 +396,7 @@ export async function renderLibraryTab(ctx, requestedId) {
       return true;
     },
     toggleTags: withNoteCleared(() => { if (!simple) showTags(); }),
-    importFile: () => { if (!simple) fileInput.click(); },
+    importFile: () => fileInput.click(),
     loadLast: () => {
       const id = rememberedRun();
       if (id) doc.defaultView.location.hash = `#/play/run/${id}`;
@@ -554,6 +554,13 @@ export async function renderLibraryTab(ctx, requestedId) {
           } catch {
             // the mark is not kept; the page still works
           }
+          redraw();
+          drawRight();
+        },
+        compareIds: lib.compare,
+        onToggleCompare: (id) => {
+          lib.compare = lib.compare.includes(id) ? lib.compare.filter((x) => x !== id) : [...lib.compare, id].slice(-MAX_COMPARE);
+          compareNote = "";
           redraw();
           drawRight();
         },
@@ -754,7 +761,7 @@ export async function renderLibraryTab(ctx, requestedId) {
       return button;
     };
     const bar = compareBar(active === "mine" ? built.mine.map((r) => r.id) : []);
-    const paneTabs = h(doc, "div", { class: "tabs", role: "tablist", "data-ui": "pane-tabs" }, tabButton("mine", "play.mine", built.mine.length), tabButton("library", "play.library", built.gallery.length), h(doc, "span", lockAttrs(t, simple, "tab-tools"), bar.menu), fileInput);
+    const paneTabs = h(doc, "div", { class: "tabs", role: "tablist", "data-ui": "pane-tabs" }, tabButton("mine", "play.mine", built.mine.length), tabButton("library", "play.library", built.gallery.length), h(doc, "span", { class: "tab-tools" }, bar.menu), fileInput);
     pane.replaceChildren(
       paneTabs,
       importNote,

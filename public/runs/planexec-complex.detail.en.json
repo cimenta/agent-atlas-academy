@@ -1,6 +1,6 @@
 {
-  "about": "A stronger planner (Groq, Balanced) writes a plan of five steps for a short class presentation and an executor on the fast model does them. In the first step the executor asks the clock for the real date and works out the next Friday. Groq, free tier.",
-  "how": "The planner answers once with the list of steps. The executor gets each step with the results so far. In step 1 it calls the clock (the date and the weekday); the later steps use that date for the rehearsal schedule.",
-  "learns": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
-  "watch": "The five steps of the plan, the clock row in the first step, and how Friday 27 November follows from the date of the day."
+  "about": "A stronger planner (Groq, Balanced) writes a plan of five steps for a short class presentation and an executor on the fast model does them one by one. The notebook is on, so the agents leave short notes for each other. Groq, free tier.",
+  "how": "The planner answers once with the list of steps. The executor gets each step with the results so far. Along the way the planner and the executor write short notes into the shared notebook, and in two steps the executor asks the clock for the date.",
+  "learns": "The quality of the whole run depends on the plan. A notebook lets the steps keep what they found, and a tool such as the clock gives what a model does not know: what day it is.",
+  "watch": "The five steps of the plan, the four notes in the notebook (it opens from its heading), the clock rows, and the short wait in the last step when the free provider asked for it. Cost: 8 steps, 9,350 tokens in, 3,485 out, about 29 seconds."
 }

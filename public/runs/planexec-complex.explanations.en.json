@@ -1,13 +1,16 @@
 {
   "0": "Every run starts with a task: a presentation in three parts, a rehearsal schedule with real dates.",
-  "3": "The Planner writes the whole plan once. The first step finds the date of the next Friday.",
-  "4": "The plan goes to the executor, which carries out the steps one after another.",
-  "7": "The executor asks the clock for the date. A model does not know what day it is.",
-  "8": "The clock answers: Wednesday 25 November 2026, week 48.",
-  "10": "Step 1 gives the date of the presentation, Friday 27 November, and the rehearsal days.",
-  "14": "Step 2 builds the three-part structure of the presentation.",
-  "18": "Step 3 writes the introduction.",
-  "22": "Step 4 writes the main part.",
-  "26": "Step 5 writes the conclusion.",
-  "27": "The run ends. The result is the text of the last step."
+  "3": "The Planner writes the whole plan once, as a list of steps.",
+  "4": "The Planner leaves the first note: the date of next Friday is 4 December, with the days to rehearse.",
+  "5": "The plan goes to the executor, which carries out the steps one after another.",
+  "8": "Step 1: the executor works out the rehearsal schedule from the date in the note.",
+  "9": "The executor confirms the dates in a second note.",
+  "13": "Step 2 builds the three-part structure of the presentation.",
+  "17": "Step 3 writes the introduction.",
+  "18": "A note records that part 1 is written.",
+  "22": "The executor asks the clock for the date, because a model does not know what day it is.",
+  "26": "A note records that part 2 is drafted. The notebook now holds 4 notes.",
+  "32": "The free provider says too many tokens were used in a minute and asks the app to wait 7 seconds. The app waits and tries again.",
+  "34": "Step 5 writes the conclusion.",
+  "35": "The run ends. The result is the text of the last step."
 }

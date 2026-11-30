@@ -1,6 +1,6 @@
 {
-  "about": "Silnější planner (Groq, Balanced) napíše plán o pěti krocích pro krátkou třídní prezentaci a executor na rychlém modelu je provede. V prvním kroku se executor zeptá hodin na skutečné datum a určí příští pátek. Groq, bezplatná vrstva.",
-  "how": "Planner odpoví jednou seznamem kroků. Executor dostane každý krok s dosavadními výsledky. V kroku 1 zavolá hodiny (datum a den v týdnu); další kroky toto datum použijí pro plán zkoušek.",
-  "learns": "Kvalita celého běhu závisí na plánu. Executor může zavolat nástroj: tady hodiny, protože model neví, jaký je den.",
-  "watch": "Pět kroků plánu, řádek hodin v prvním kroku a jak z data dne vyplyne pátek 27. listopadu."
+  "about": "Silnější planner (Groq, Balanced) napíše plán o pěti krocích pro krátkou třídní prezentaci a executor na rychlém modelu je provede jeden po druhém. Zápisník je zapnutý, takže si agenti nechávají krátké poznámky. Groq, bezplatná vrstva.",
+  "how": "Planner odpoví jednou seznamem kroků. Executor dostane každý krok s dosavadními výsledky. Cestou planner a executor píšou krátké poznámky do sdíleného zápisníku a ve dvou krocích se executor ptá hodin na datum.",
+  "learns": "Kvalita celého běhu závisí na plánu. Zápisník dovolí krokům zachovat, co zjistily, a nástroj jako hodiny dá to, co model neví: jaký je den.",
+  "watch": "Pět kroků plánu, čtyři poznámky v zápisníku (otevře se z jeho nadpisu), řádky s hodinami a krátké čekání v posledním kroku, když o ně bezplatný poskytovatel požádal. Cena: 8 kroků, 9 350 tokenů na vstupu, 3 485 na výstupu, asi 29 sekund."
 }

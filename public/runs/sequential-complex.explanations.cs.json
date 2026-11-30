@@ -1,10 +1,12 @@
 {
-  "3": "Plán plannera. Je vstupem výzkumníka.",
-  "4": "Handoff pošle plán dál.",
-  "7": "Výzkumník naplní plán fakty.",
-  "8": "Handoff pošle výzkum pisateli.",
-  "11": "Pisatel udělá z plánu a faktů harmonogram s riziky.",
-  "12": "Handoff pošle koncept kritikovi.",
-  "15": "Kritik koncept zkontroluje a vylepší. Toto je konečný text.",
-  "16": "Běh končí. Konečná odpověď je text posledního agenta."
+  "3": "Plán plannera. Je to vstup výzkumníka.",
+  "4": "Handoff předá plán dál.",
+  "7": "Výzkumník doplní plán fakty.",
+  "8": "Výzkumník napíše poznámku: muzeum není jmenované, takže nejde potvrdit workshopy a časy cesty.",
+  "10": "Třetí poznámka: chybí informace o zdraví a alergiích pro souhrn rizik. V zápisníku jsou teď 3 poznámky.",
+  "11": "Handoff předá výzkum pisateli a pisatel dostane i tři poznámky.",
+  "14": "Pisatel udělá z plánu, faktů a poznámek časový plán s riziky.",
+  "18": "Kritik návrh zhodnotí a vylepší. Je to konečný text.",
+  "19": "Kritik nechá vlastní poznámky pro školu: zeptat se na muzeum, věk a zdravotní formuláře.",
+  "22": "Běh končí. Konečnou odpovědí je text posledního agenta; v zápisníku je 6 poznámek."
 }

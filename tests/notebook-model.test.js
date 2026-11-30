@@ -53,3 +53,12 @@ test("the panel shows every note with its author, and nothing when there are no 
   assert.match(panel.find((e) => e.attrs["data-ui"] === "notebook-heading")[0].text, /3/);
   assert.equal(notebookPanel({ doc, t, notes: [], label: (id) => id }), null);
 });
+
+test("the panel is closed unless it is told to be open, and it can show an empty notebook", () => {
+  const closed = notebookPanel({ doc, t, notes: notebookOf(events).notes, label: (id) => id });
+  assert.equal(closed.attrs.open, undefined);
+  const opened = notebookPanel({ doc, t, notes: notebookOf(events).notes, label: (id) => id, open: true });
+  assert.notEqual(opened.attrs.open, undefined);
+  const empty = notebookPanel({ doc, t, notes: [], label: (id) => id, showEmpty: true });
+  assert.match(empty.find((e) => e.attrs["data-ui"] === "notebook-heading")[0].text, /0/);
+});

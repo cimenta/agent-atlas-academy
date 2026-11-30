@@ -2309,3 +2309,9 @@ button.about-box b { padding-right: 0; }
 .set-own { color: var(--muted); font-size: 0.9rem; }
 
 .set-table-wrap { overflow-x: auto; }
+.path-step .step-compare { min-width: 32px; padding: 2px 8px; }
+.path-step .step-compare.on { background: var(--accent, #2563eb); color: #fff; }
+.nb summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.nb:not([open]) { padding-top: 6px; padding-bottom: 6px; }
+.nb-wrap { display: flex; align-items: flex-start; gap: 6px; }
+.nb-wrap .nb { flex: 1; }

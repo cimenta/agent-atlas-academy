@@ -4,6 +4,8 @@ import { GUIDE_PATTERNS, PROBLEMS, recommend, guideExample } from "./pattern-gui
 import { lockAttrs } from "./simple-lock.js";
 
 const QUESTIONS = ["q1", "q2", "q3"];
+// The article that explains each question, opened by the ? next to it.
+const QUESTION_ARTICLE = { q1: "guide-dependent-steps", q2: "guide-who-does-the-work", q3: "guide-quality-worth-cost" };
 
 function chooser(doc, t) {
   const answers = {};
@@ -22,7 +24,8 @@ function chooser(doc, t) {
       });
       return h(doc, "label", {}, radio, ` ${t(value === "y" ? "guide.chooser.yes" : "guide.chooser.no")}`);
     };
-    return h(doc, "fieldset", {}, h(doc, "legend", {}, t(`guide.chooser.${q}`)), choice("y"), choice("n"));
+    const why = h(doc, "a", { class: "help-icon", href: `#/learn/${QUESTION_ARTICLE[q]}`, "data-ui": `guide-${q}-help`, "aria-label": t("guide.chooser.explain", { n: q.slice(1) }), "data-hover-title": t(`guide.chooser.${q}`), "data-hover-text": t(`guide.chooser.${q}.tip`), "data-hover-hint": t("guide.chooser.explainHint") }, "?");
+    return h(doc, "fieldset", {}, h(doc, "legend", {}, t(`guide.chooser.${q}`), " ", why), choice("y"), choice("n"));
   };
   return h(doc, "details", { class: "guide-chooser", "data-ui": "guide-chooser" }, h(doc, "summary", {}, h(doc, "b", {}, t("guide.chooser.title"))), ...QUESTIONS.map(question), result);
 }

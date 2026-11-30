@@ -1,13 +1,16 @@
 {
-  "0": "Každý běh začíná zadáním: prezentace ve třech částech, plán zkoušek se skutečnými daty.",
-  "3": "Planner napíše celý plán najednou. První krok zjistí datum příštího pátku.",
-  "4": "Plán jde executory, který kroky provádí jeden po druhém.",
-  "7": "Executor se zeptá hodin na datum. Model neví, jaký je den.",
-  "8": "Hodiny odpoví: středa 25. listopadu 2026, týden 48.",
-  "10": "Krok 1 dá datum prezentace, pátek 27. listopadu, a dny zkoušek.",
-  "14": "Krok 2 sestaví tři části prezentace.",
-  "18": "Krok 3 napíše úvod.",
-  "22": "Krok 4 napíše hlavní část.",
-  "26": "Krok 5 napíše závěr.",
-  "27": "Běh končí. Výsledkem je text posledního kroku."
+  "0": "Každý běh začíná úkolem: prezentace ve třech částech, plán zkoušek se skutečnými daty.",
+  "3": "Planner napíše celý plán jednou, jako seznam kroků.",
+  "4": "Planner nechá první poznámku: datum příštího pátku je 4. prosince, s dny ke zkoušení.",
+  "5": "Plán jde executorovi, který kroky provádí jeden po druhém.",
+  "8": "Krok 1: executor z data v poznámce vypočítá plán zkoušek.",
+  "9": "Executor potvrdí data druhou poznámkou.",
+  "13": "Krok 2 postaví třídílnou strukturu prezentace.",
+  "17": "Krok 3 napíše úvod.",
+  "18": "Poznámka zaznamená, že část 1 je napsaná.",
+  "22": "Executor se ptá hodin na datum, protože model neví, jaký je den.",
+  "26": "Poznámka zaznamená, že část 2 je rozepsaná. V zápisníku jsou teď 4 poznámky.",
+  "32": "Bezplatný poskytovatel říká, že za minutu bylo použito příliš mnoho tokenů, a žádá aplikaci o čekání 7 sekund. Aplikace počká a zkusí to znovu.",
+  "34": "Krok 5 napíše závěr.",
+  "35": "Běh končí. Výsledkem je text posledního kroku."
 }

@@ -24,6 +24,7 @@ import { timelineOf, timeAtCursor } from "./timeline-model.js";
 import { createTimeline } from "./timeline-view.js";
 import { contextOf } from "./context-model.js";
 import { notebookOf } from "./notebook-model.js";
+import { lockAttrs } from "../simple-lock.js";
 import { notebookPanel } from "./notebook-view.js";
 import { condensesOf } from "./condense-model.js";
 import { condensePanel } from "./condense-view.js";
@@ -101,14 +102,14 @@ export function headingOf(run) {
   return line.length > 120 ? `${line.slice(0, 117)}…` : line;
 }
 
-export function mountReplay(container, { run, explanations = {}, t, doc = document, clock = defaultClock, autoStart = true, timeScale = 1, onAboutSave = null, onDelete = null, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, doneMark = null, simple = false, onFullView = null }) {
+export function mountReplay(container, { run, explanations = {}, t, doc = document, clock = defaultClock, autoStart = true, timeScale = 1, onAboutSave = null, onDelete = null, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, doneMark = null, simple = false, onFullView = null, lockTabs = false }) {
   const validation = validateRun(run);
   if (!validation.ok) return mountError(container, doc, t, validation.errors);
-  return mountView(container, { exportRun: run, pattern: run.pattern, events: run.events, apiCalls: Array.isArray(run.apiCalls) ? run.apiCalls : [], apiCallsDropped: run.apiCallsDropped === true, title: headingOf(run), recordedWith: run.recordedWith, explanations, t, doc, clock, autoStart, timeScale, live: false, onAboutSave, onDelete, layout, providerColors, onRetry, suggestFallback, limitsInfo, doneMark, simple, onFullView });
+  return mountView(container, { exportRun: run, pattern: run.pattern, events: run.events, apiCalls: Array.isArray(run.apiCalls) ? run.apiCalls : [], apiCallsDropped: run.apiCallsDropped === true, title: headingOf(run), recordedWith: run.recordedWith, explanations, t, doc, clock, autoStart, timeScale, live: false, onAboutSave, onDelete, layout, providerColors, onRetry, suggestFallback, limitsInfo, doneMark, simple, onFullView, lockTabs });
 }
 
 // A player that shows a run while it is still arriving. Events are added with append(), end() closes it.
-export function mountLiveReplay(container, { title, pattern, recordedWith, apiCalls = [], t, doc = document, clock = defaultClock, onStop = () => {}, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, clockStartMs = 0, simple = false, onFullView = null }) {
+export function mountLiveReplay(container, { title, pattern, recordedWith, apiCalls = [], t, doc = document, clock = defaultClock, onStop = () => {}, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, clockStartMs = 0, simple = false, onFullView = null, lockTabs = false }) {
   const view = mountView(container, { clockStartMs, events: [], apiCalls, pattern, title, recordedWith, explanations: {}, t, doc, clock, autoStart: false, timeScale: 1, live: true, onStop, layout, providerColors, onRetry, suggestFallback, limitsInfo, simple, onFullView });
   return {
     append: (event) => view.player.append(event),
@@ -117,9 +118,9 @@ export function mountLiveReplay(container, { title, pattern, recordedWith, apiCa
   };
 }
 
-function mountView(container, { clockStartMs = 0, exportRun, pattern, events, apiCalls = [], apiCallsDropped = false, title, recordedWith, explanations, t, doc, clock, autoStart, timeScale, live, onStop, onAboutSave = null, onDelete = null, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, doneMark = null, simple = false, onFullView = null }) {
+function mountView(container, { clockStartMs = 0, exportRun, pattern, events, apiCalls = [], apiCallsDropped = false, title, recordedWith, explanations, t, doc, clock, autoStart, timeScale, live, onStop, onAboutSave = null, onDelete = null, layout = "bar", providerColors, onRetry = null, suggestFallback = false, limitsInfo = null, doneMark = null, simple = false, onFullView = null, lockTabs = false }) {
   const player = createPlayer({ events, clock, timeScale, live });
-  const ui = { agent: null, tab: "steps", step: null, round: null, follow: true, filter: null, sv: "list" };
+  const ui = { agent: null, tab: "steps", step: null, round: null, follow: true, filter: null, sv: lockTabs ? "tl" : "list" };
   const viewer = createViewer({ doc, t });
   let state = deriveInspector(events, 0);
 
@@ -210,9 +211,11 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
   const liveCorner = h(doc, "div", { class: "live-corner", "data-ui": "live-corner", hidden: !live }, elapsed, stopButton);
   const chipsBox = h(doc, "div", { class: "chips-box" }, chips, liveCorner);
   // The simple view has two tabs: the steps and what the agent handed in. The full view has all six.
-  const TAB_NAMES = simple ? ["steps", "output"] : ["steps", "messages", "output", "context", "api", "settings"];
+  // A run that had the notebook on gets a Notebook tab in the full view.
+  const hasNotebookTab = !simple && events.find((e) => e?.type === "run_start")?.design?.memory?.notebook === true;
+  const TAB_NAMES = simple ? ["steps", "output"] : ["steps", "messages", "output", ...(hasNotebookTab ? ["notebook"] : []), "context", "api", "settings"];
   const tabButtons = TAB_NAMES.map((name) => {
-    const button = h(doc, "button", { type: "button", class: "tab", role: "tab", "data-tab": name, "data-ui": `tab-${name}` }, name === "api" ? t("player.tabApi", { n: 0 }) : t({ steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", context: "player.tabContext", settings: "player.tabSettings" }[name]));
+    const button = h(doc, "button", { type: "button", ...lockAttrs(t, lockTabs, "tab"), role: "tab", "data-tab": name, "data-ui": `tab-${name}` }, name === "api" ? t("player.tabApi", { n: 0 }) : t({ steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", notebook: "player.tabNotebook", context: "player.tabContext", settings: "player.tabSettings" }[name]));
     button.addEventListener("click", () => {
       ui.tab = name;
       ui.follow = false;
@@ -220,10 +223,10 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     });
     return button;
   });
-  const tabHelpNames = { steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", context: "player.tabContext", api: "player.tabApiName", settings: "player.tabSettings" };
+  const tabHelpNames = { steps: "player.tabSteps", messages: "player.tabMessages", output: "player.tabOutput", notebook: "player.tabNotebook", context: "player.tabContext", api: "player.tabApiName", settings: "player.tabSettings" };
   const tabs = h(doc, "div", { class: "tabs", "data-ui": "inspector-tabs", role: "tablist" }, ...tabButtons.flatMap((button) => {
     const name = button.getAttribute("data-tab");
-    return [button, help(`replay-${name}`, t(tabHelpNames[name]))];
+    return [button, help(name === "notebook" ? "create-memory" : `replay-${name}`, t(tabHelpNames[name]))];
   }));
   const body = h(doc, "div", { class: "inspect-body", "data-ui": "inspector-body", tabindex: "-1" });
   // The search box in the site header searches the text of the tab that is open.
@@ -509,8 +512,8 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     if (!book.on) return marks;
     for (const [id, n] of book.perAgent) {
       const parts = [];
-      if (n.wrote > 0) parts.push(t("player.notebookWrote", { n: n.wrote }));
-      if (n.read > 0) parts.push(t("player.notebookRead", { n: n.read }));
+      if (n.wrote > 0) parts.push(`✎ ${n.wrote}`);
+      if (n.read > 0) parts.push(`▤ ${n.read}`);
       if (marks.has(id)) parts.push(marks.get(id));
       if (parts.length > 0) marks.set(id, parts.join(" · "));
     }
@@ -520,8 +523,16 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
   function renderNotebook() {
     const book = notebookOf(events, player.cursor);
     const design = designOfRun();
-    const panel = book.on ? notebookPanel({ doc, t, notes: book.notes, label: (id) => state.agents[id]?.label ?? (design ? designLabel(design, id) : id), help: help("create-memory", t("create.notebook")) }) : null;
+    const panel = book.on ? notebookPanel({ doc, t, notes: book.notes, label: (id) => state.agents[id]?.label ?? (design ? designLabel(design, id) : id), help: help("create-memory", t("create.notebook")), open: ui.nbOpen === true, onToggle: (open) => { ui.nbOpen = open; }, showEmpty: true }) : null;
     notebookHost.replaceChildren(...(panel ? [panel] : []));
+  }
+
+  // The Notebook tab: all the notes written so far, open.
+  function renderNotebookTab() {
+    const book = notebookOf(events, player.cursor);
+    const design = designOfRun();
+    const panel = notebookPanel({ doc, t, notes: book.notes, label: (id) => state.agents[id]?.label ?? (design ? designLabel(design, id) : id), open: true, showEmpty: true, plain: true });
+    return panel ?? h(doc, "p", { class: "doc" }, t("insp.waiting"));
   }
 
   function renderDynamic() {
@@ -956,6 +967,9 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
     // The count of the calls of the chosen agent is part of the name of its tab.
     const apiTab = tabButtons.find((b) => b.getAttribute("data-tab") === "api");
     const shownCalls = apiCallsOf(apiCalls, currentAgent()?.id, playedAt()).length;
+    const nbTab = tabButtons.find((b) => b.getAttribute("data-tab") === "notebook");
+    const nbCount = notebookOf(events, player.cursor).notes.length;
+    nbTab?.replaceChildren(doc.createTextNode(nbCount > 0 ? t("player.tabNotebookN", { n: nbCount }) : t("player.tabNotebook")));
     apiTab?.replaceChildren(doc.createTextNode(shownCalls > 0 ? t("player.tabApi", { n: shownCalls }) : t("player.tabApiName")));
     renderSwitch();
     renderBanners();
@@ -976,7 +990,7 @@ function mountView(container, { clockStartMs = 0, exportRun, pattern, events, ap
         return;
       }
       if (ui.tab !== "steps") tl = null;
-      body.replaceChildren(ui.tab === "steps" ? renderSteps() : ui.tab === "messages" ? renderMessages(agent) : ui.tab === "context" ? renderContext(agent) : ui.tab === "api" ? renderApi(agent) : ui.tab === "settings" ? renderSettings(agent) : renderOutput(agent));
+      body.replaceChildren(ui.tab === "steps" ? renderSteps() : ui.tab === "messages" ? renderMessages(agent) : ui.tab === "context" ? renderContext(agent) : ui.tab === "api" ? renderApi(agent) : ui.tab === "settings" ? renderSettings(agent) : ui.tab === "notebook" ? renderNotebookTab() : renderOutput(agent));
       if (tl && ui.tab === "steps") tl.draw();
     };
     if (search.query()) search.run();

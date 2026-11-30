@@ -26,7 +26,8 @@
     ],
     "teaches": {
       "en": "A longer chain adds quality at each step, but also time and cost, and an early mistake travels down the line.",
-      "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál."
+      "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál.",
+      "sk": "Dlhší reťazec pridáva v každom kroku kvalitu, ale aj čas a cenu, a chyba z počiatku sa ťahá ďalej."
     }
   },
   "design": {
@@ -74,6 +75,9 @@
         "from": "writer",
         "to": "critic"
       }
-    ]
+    ],
+    "memory": {
+      "notebook": true
+    }
   }
 }

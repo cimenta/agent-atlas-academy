@@ -1,6 +1,6 @@
 {
-  "about": "Čtyři agenti naplánují jednodenní školní výlet do vědeckého muzea pro 30 žáků: planner, výzkumník, pisatel a kritik, jeden po druhém. Všichni běží na Cloudflare, bezplatný tarif.",
-  "how": "Každý agent dostane zadání a text agenta před sebou. Poslední agent, kritik, dá konečný text.",
-  "learns": "Delší řetěz přidá krok pro každý druh práce, ale každý krok stojí i čas: čtyři agenti potřebovali přes minutu.",
-  "watch": "Co každý agent přidává a jak dlouho trvá každý krok u tohoto providera."
+  "about": "Čtyři agenti plánují jednodenní školní výlet do vědeckého muzea pro 30 studentů, jeden po druhém: planner, výzkumník, pisatel a kritik. Sdílejí zápisník, do kterého může agent nechat poznámky pro ostatní. Všichni běží na Cloudflare, bezplatná vrstva.",
+  "how": "Každý agent dostane úkol a text agenta před sebou. Zápisník je zapnutý: výzkumník a kritik nechají každý tři poznámky, pisatel čte poznámky výzkumníka a kritik dá konečný text.",
+  "learns": "Delší řetěz přidá krok pro každý druh práce a zápisník dovolí agentovi nechat následujícímu, co chybí. Každý krok stojí čas: čtyři agenti zabrali asi dvě minuty.",
+  "watch": "Poznámky výzkumníka a kritika (zápisník se otevře z jeho nadpisu), na co se ptají, a jak dlouho trvá každý krok u tohoto poskytovatele."
 }

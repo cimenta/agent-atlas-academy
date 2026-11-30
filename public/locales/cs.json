@@ -2623,5 +2623,16 @@
   "compare.set.trip.note.sequential": "Úplný plán o asi 310 slovech. Nikdo nekontroluje rozpočet proti časovému plánu.",
   "compare.set.trip.note.supervisor": "Plán o asi 450 slovech poté, co supervisor přečetl každý výsledek.",
   "compare.set.trip.note.planexec": "Nejdelší odpověď, asi 500 slov, složená z pěti kroků.",
-  "compare.set.trip.note.evaluator": "Plán o asi 300 slovech. Evaluator našel rozpočet, který nesedí s časovým plánem, a dvě kola to neopravila."
+  "compare.set.trip.note.evaluator": "Plán o asi 300 slovech. Evaluator našel rozpočet, který nesedí s časovým plánem, a dvě kola to neopravila.",
+  "path.compareStep": "Označit {title} pro porovnání",
+  "path.compareOff": "Označit tento běh pro porovnání s jinými",
+  "path.compareOn": "Označeno pro porovnání. Kliknutím označení zrušíte",
+  "player.tabNotebook": "Zápisník",
+  "player.tabNotebookN": "Zápisník ({n})",
+  "notebook.none": "Zatím žádné poznámky. Agent ji napíše, když má něco, co by ostatní měli vědět.",
+  "guide.chooser.explain": "Vysvětlit otázku {n}",
+  "guide.chooser.explainHint": "Kliknutím otevřete článek",
+  "guide.chooser.q1.tip": "Odpovězte ano, když druhá část úlohy musí čekat na výsledek z první části.",
+  "guide.chooser.q2.tip": "Odpovězte ano, když by se různé úlohy měly dostat k různým workerům, například otázka pro bezpečnostního experta nebo pro kuchaře.",
+  "guide.chooser.q3.tip": "Odpovězte ano, když by špatná nebo nedbalá odpověď někoho něco stála, takže se kontrola za svá další volání vyplatí."
 }

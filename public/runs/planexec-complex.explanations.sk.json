@@ -1,13 +1,16 @@
 {
-  "0": "Každý beh začína úlohou: prezentácia v troch častiach, rozvrh skúšok so skutočnými dátumami.",
-  "3": "Planner napíše celý plán raz. Prvý krok nájde dátum nasledujúceho piatka.",
-  "4": "Plán ide executorovi, ktorý plní kroky jeden po druhom.",
-  "7": "Executor sa pýta hodín na dátum. Model nevie, aký je dnes deň.",
-  "8": "Hodiny odpovedajú: streda 25. novembra 2026, týždeň 48.",
-  "10": "Krok 1 dá dátum prezentácie, piatok 27. novembra, a dni skúšok.",
-  "14": "Krok 2 zostaví trojdielnu štruktúru prezentácie.",
-  "18": "Krok 3 napíše úvod.",
-  "22": "Krok 4 napíše hlavnú časť.",
-  "26": "Krok 5 napíše záver.",
-  "27": "Beh končí. Výsledkom je text posledného kroku."
+  "0": "Každý beh začína úlohou: prezentácia v troch častiach, plán skúšok so skutočnými dátumami.",
+  "3": "Planner napíše celý plán raz, ako zoznam krokov.",
+  "4": "Planner nechá prvú poznámku: dátum budúceho piatku je 4. decembra, so dňami na skúšanie.",
+  "5": "Plán ide executorovi, ktorý kroky vykonáva jeden po druhom.",
+  "8": "Krok 1: executor z dátumu v poznámke vypočíta plán skúšok.",
+  "9": "Executor potvrdí dátumy druhou poznámkou.",
+  "13": "Krok 2 postaví trojdielnu štruktúru prezentácie.",
+  "17": "Krok 3 napíše úvod.",
+  "18": "Poznámka zaznamená, že časť 1 je napísaná.",
+  "22": "Executor sa pýta hodín na dátum, pretože model nevie, aký je deň.",
+  "26": "Poznámka zaznamená, že časť 2 je rozpísaná. V zápisníku sú teraz 4 poznámky.",
+  "32": "Bezplatný poskytovateľ hovorí, že za minútu bolo použitých priveľa tokenov, a žiada aplikáciu o čakanie 7 sekúnd. Aplikácia počká a skúsi to znova.",
+  "34": "Krok 5 napíše záver.",
+  "35": "Beh končí. Výsledkom je text posledného kroku."
 }

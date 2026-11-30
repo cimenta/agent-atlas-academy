@@ -240,10 +240,9 @@
       "teaches": {
         "en": "A longer chain adds quality at each step, but also time and cost, and an early mistake travels down the line.",
         "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál.",
-        "sk": "Dlhšia reťaz pridáva kvalitu v každom kroku, ale aj čas a cenu, a skorá chyba putuje po celej línii."
+        "sk": "Dlhší reťazec pridáva v každom kroku kvalitu, ale aj čas a cenu, a chyba z počiatku sa ťahá ďalej."
       },
-      "studyMinutes": 14,
-      "runSeconds": 67
+      "homeFull": true
     },
     {
       "id": "mapreduce-simple",
@@ -334,10 +333,8 @@
       "teaches": {
         "en": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
         "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den.",
-        "sk": "Kvalita celého behu závisí od plánu. Vykonávateľ môže zavolať nástroj: tu hodiny, pretože model nevie, aký je dnes deň."
-      },
-      "studyMinutes": 17,
-      "runSeconds": 15
+        "sk": "Kvalita celého behu závisí od plánu. Vykonávateľ môže zavolať nástroj: tu hodiny, pretože model nevie, aký je deň."
+      }
     },
     {
       "id": "mapreduce-complex",
@@ -437,7 +434,6 @@
       "pattern": "supervisor",
       "language": "en",
       "timeScale": 3,
-      "homeFull": true,
       "provider": "anthropic",
       "outcome": "finished",
       "detail": [

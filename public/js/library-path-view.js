@@ -52,7 +52,7 @@ export function drawFilterBar({ doc, t, tags, goal, onlyGoal, tagLabel, onRemove
 
 // items: the runs of the library (index entries). done: Set of "<goal>:<runId>". teachesOf(item): the one line of what the run teaches.
 // level: the tab of the levels that is chosen (onLevel is called with another one). simple: the Simple view greys the harder levels and the goals other than the patterns.
-export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf, filterBar, onGoal, onToggleDone, onOpen, level = 1, onLevel = () => {}, simple = false, sets = [] }) {
+export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf, filterBar, onGoal, onToggleDone, onOpen, level = 1, onLevel = () => {}, simple = false, sets = [], compareIds = [], onToggleCompare = null }) {
   const levels = goalLevels(items, goal, tags);
   const all = goalLevels(items, goal);
   const total = LEVELS.reduce((n, l) => n + all[l].length, 0);
@@ -149,12 +149,16 @@ export function drawPath({ doc, t, items, goal, tags, done, tagLabel, teachesOf,
           open.addEventListener("click", () => onOpen(item.id));
           const mark = h(doc, "button", { type: "button", "data-ui": "step-done" }, t(isDone ? "path.undo" : "path.done"));
           mark.addEventListener("click", () => onToggleDone(goal, item.id, !isDone));
+          // Under the Done button: tick the run for a comparison (the Compare button of the Library bar opens it).
+          const ticked = compareIds.includes(item.id);
+          const compare = onToggleCompare ? h(doc, "button", { type: "button", class: `step-compare${ticked ? " on" : ""}`, "data-ui": "step-compare", "aria-pressed": String(ticked), "aria-label": t("path.compareStep", { title: item.title }), title: t(ticked ? "path.compareOn" : "path.compareOff") }, "⇄") : null;
+          if (compare) compare.addEventListener("click", () => onToggleCompare(item.id));
           return h(
             doc,
             "li",
             { class: `path-step${isDone ? " done" : ""}`, "data-ui": "path-step", "data-run": item.id },
             h(doc, "div", {}, h(doc, "div", { class: "pt" }, item.title), h(doc, "div", { class: "pd" }, teachesOf(item) || ""), h(doc, "div", { class: "pchips" }, h(doc, "span", { class: `type-chip type-${item.pattern}` }, t(`pattern.${item.pattern}`)), kind ? h(doc, "span", { class: `chip-kind ${kind}`, title: t(`path.kindTip.${kind}`) }, t(`path.kind.${kind}`)) : "")),
-            h(doc, "div", { class: "pright" }, h(doc, "div", { class: "prow" }, levelDots(doc, t, levelOf(item)), stepIcon(doc, t, stepOf(item, goal), isDone, goal), open), mark),
+            h(doc, "div", { class: "pright" }, h(doc, "div", { class: "prow" }, levelDots(doc, t, levelOf(item)), stepIcon(doc, t, stepOf(item, goal), isDone, goal), open), mark, ...(compare ? [compare] : [])),
           );
         }),
       ),

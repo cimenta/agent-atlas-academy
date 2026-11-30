@@ -28,7 +28,8 @@
     ],
     "teaches": {
       "en": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
-      "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den."
+      "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den.",
+      "sk": "Kvalita celého behu závisí od plánu. Vykonávateľ môže zavolať nástroj: tu hodiny, pretože model nevie, aký je deň."
     }
   },
   "design": {
@@ -57,6 +58,9 @@
         "from": "planner",
         "to": "executor"
       }
-    ]
+    ],
+    "memory": {
+      "notebook": true
+    }
   }
 }

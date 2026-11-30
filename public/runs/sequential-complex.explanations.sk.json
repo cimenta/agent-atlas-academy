@@ -1,10 +1,12 @@
 {
-  "3": "Plán Plannera. Je to vstup Výskumníka.",
-  "4": "Handoff posúva plán ďalej.",
-  "7": "Výskumník naplní plán faktami.",
-  "8": "Handoff posúva výskum Pisateľovi.",
-  "11": "Pisateľ premení plán a fakty na rozvrh s rizikami.",
-  "12": "Handoff posúva návrh Kritikovi.",
-  "15": "Kritik návrh posúdi a zlepší. Toto je konečný text.",
-  "16": "Beh končí. Konečná odpoveď je text posledného agenta."
+  "3": "Plán plannera. Je to vstup výskumníka.",
+  "4": "Handoff odovzdá plán ďalej.",
+  "7": "Výskumník doplní plán faktami.",
+  "8": "Výskumník napíše poznámku: múzeum nie je pomenované, takže sa nedajú potvrdiť workshopy a časy cesty.",
+  "10": "Tretia poznámka: chýbajú informácie o zdraví a alergiách pre súhrn rizík. V zápisníku sú teraz 3 poznámky.",
+  "11": "Handoff odovzdá výskum pisateľovi a pisateľ dostane aj tri poznámky.",
+  "14": "Pisateľ urobí z plánu, faktov a poznámok časový plán s rizikami.",
+  "18": "Kritik návrh zhodnotí a vylepší. Je to konečný text.",
+  "19": "Kritik nechá vlastné poznámky pre školu: opýtať sa na múzeum, vek a zdravotné formuláre.",
+  "22": "Beh končí. Konečnou odpoveďou je text posledného agenta; v zápisníku je 6 poznámok."
 }

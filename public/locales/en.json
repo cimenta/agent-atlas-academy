@@ -2622,5 +2622,16 @@
   "compare.set.trip.note.sequential": "A complete plan of about 310 words. Nobody checks the budget against the timetable.",
   "compare.set.trip.note.supervisor": "A plan of about 450 words, after the supervisor read every result.",
   "compare.set.trip.note.planexec": "The longest answer, about 500 words, built from five steps.",
-  "compare.set.trip.note.evaluator": "A plan of about 300 words. The evaluator found a budget that did not fit the timetable, and two rounds did not fix it."
+  "compare.set.trip.note.evaluator": "A plan of about 300 words. The evaluator found a budget that did not fit the timetable, and two rounds did not fix it.",
+  "path.compareStep": "Tick {title} for a comparison",
+  "path.compareOff": "Tick this run to compare it with others",
+  "path.compareOn": "Ticked for a comparison. Click to take the tick back",
+  "player.tabNotebook": "Notebook",
+  "player.tabNotebookN": "Notebook ({n})",
+  "notebook.none": "No notes yet. An agent writes one when it has something the others should know.",
+  "guide.chooser.explain": "Explain question {n}",
+  "guide.chooser.explainHint": "Click to read the article",
+  "guide.chooser.q1.tip": "Answer yes when the second part of the task has to wait for a result from the first part.",
+  "guide.chooser.q2.tip": "Answer yes when different tasks should go to different workers, for example a question for a security expert or for a cook.",
+  "guide.chooser.q3.tip": "Answer yes when a wrong or careless answer would cost someone, so a check is worth its extra calls."
 }
