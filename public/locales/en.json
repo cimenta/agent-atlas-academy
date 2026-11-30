@@ -2643,5 +2643,6 @@
   "compare.set.aboutOpen": "About this comparison",
   "compare.set.aboutTitle": "About this comparison",
   "compare.set.note.about": "One small task is done by three designs on the same model, so every difference comes from the pattern, not the task. Read the table, watch the runs side by side, then answer the question.",
-  "compare.set.trip.about": "A bigger task, where the parts depend on each other, done by four designs on the same model. See whether the best pattern changes when the task gets bigger."
+  "compare.set.trip.about": "A bigger task, where the parts depend on each other, done by four designs on the same model. See whether the best pattern changes when the task gets bigger.",
+  "compare.set.aboutHint": "Click to read the full article"
 }

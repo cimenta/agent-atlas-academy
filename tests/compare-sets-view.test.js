@@ -77,7 +77,7 @@ test("a pick button shows the answer for its pattern", () => {
   assert.match(ui(root, "set-pick-out")[0].text, /compare\.set\.note\.pick\.router/);
 });
 
-test("the article link moved into the ? card and the line about own runs stays", () => {
+test("the article link moved into the ? hover and the line about own runs stays", () => {
   assert.equal(ui(draw(), "set-article").length, 0);
   const own = ui(draw(), "set-own")[0];
   assert.equal(own.find((e) => e.attrs.href === "#/play").length, 1);
@@ -140,19 +140,10 @@ test("without a player there are no tabs", () => {
   assert.equal(ui(draw(), "set-tabs").length, 0);
 });
 
-test("the ? button opens a card with the article link, and Escape closes it", () => {
-  const body = new El("body");
-  const handlers = {};
-  const d = { ...doc, body, addEventListener: (type, fn) => { handlers[type] = fn; }, removeEventListener: (type) => { delete handlers[type]; } };
-  El.prototype.remove = function () { body.children = body.children.filter((c) => c !== this); };
-  const button = aboutButton({ doc: d, t, current: sets[0] });
-  assert.equal(body.children.length, 0);
-  button.listeners.click[0]({});
-  const card = ui(body, "set-about-card")[0] ?? body.children[0];
-  assert.equal(body.children.length, 1);
-  assert.equal(body.find((e) => e.attrs["data-ui"] === "set-article")[0].attrs.href, "#/learn/compare-note-three-patterns");
-  assert.match(body.text, /compare\.set\.note\.about/);
-  handlers.keydown({ key: "Escape" });
-  assert.equal(body.children.length, 0);
-  assert.ok(card);
+test("the ? is a link to the article with the hover note on how to read the comparison", () => {
+  const link = aboutButton({ doc, t, current: sets[0] });
+  assert.equal(link.attrs.href, "#/learn/compare-note-three-patterns");
+  assert.equal(link.attrs["data-hover-title"], "compare.set.aboutTitle");
+  assert.equal(link.attrs["data-hover-text"], "compare.set.note.about");
+  assert.equal(link.attrs["data-hover-hint"], "compare.set.aboutHint");
 });

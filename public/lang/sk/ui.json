@@ -2644,5 +2644,6 @@
   "compare.set.aboutOpen": "O tomto porovnaní",
   "compare.set.aboutTitle": "O tomto porovnaní",
   "compare.set.note.about": "Jednu malú úlohu robia tri návrhy na rovnakom modeli, takže každý rozdiel pochádza zo vzoru, nie z úlohy. Prečítajte si tabuľku, sledujte behy vedľa seba a odpovedzte na otázku.",
-  "compare.set.trip.about": "Väčšia úloha, v ktorej na sebe časti závisia, robia štyri návrhy na rovnakom modeli. Pozrite sa, či sa najlepší vzor zmení, keď je úloha väčšia."
+  "compare.set.trip.about": "Väčšia úloha, v ktorej na sebe časti závisia, robia štyri návrhy na rovnakom modeli. Pozrite sa, či sa najlepší vzor zmení, keď je úloha väčšia.",
+  "compare.set.aboutHint": "Kliknite pre celý článok"
 }

@@ -67,34 +67,9 @@ export function drawSets({ doc, t, sets, current, rows, missing = [], simple = f
   );
 }
 
-// The round ? next to the title: a short card about the set with the link to its article (it replaces the link under the table).
+// The round ? next to the title: on hover a short note on how to read the comparison, a click opens the article (it replaces the link under the table).
 export function aboutButton({ doc, t, current }) {
-  const button = h(doc, "button", { type: "button", class: "help-icon set-about-button", "data-ui": "set-about", "aria-label": t("compare.set.aboutOpen"), title: t("compare.set.aboutOpen") }, "?");
-  button.addEventListener("click", () => {
-    let popup = null;
-    const close = () => {
-      popup?.remove();
-      doc.removeEventListener("keydown", onKey, true);
-    };
-    const onKey = (event) => {
-      if (event.key === "Escape") close();
-    };
-    const closeButton = h(doc, "button", { type: "button", class: "shortcuts-close", "data-ui": "set-about-close", "aria-label": t("help.popup.close") }, "×");
-    closeButton.addEventListener("click", close);
-    popup = h(
-      doc,
-      "div",
-      { class: "shortcuts-popup help-popup", role: "dialog", "aria-modal": "true", "aria-label": t("compare.set.aboutTitle"), "data-ui": "set-about-card" },
-      h(doc, "div", { class: "shortcuts-card help-card" }, h(doc, "div", { class: "shortcuts-head" }, h(doc, "h2", {}, t("compare.set.aboutTitle")), closeButton), h(doc, "p", {}, t(`compare.set.${current.id}.about`)), h(doc, "p", {}, h(doc, "a", { class: "set-article", "data-ui": "set-article", href: `#/learn/${current.article}` }, `📖 ${t("compare.readArticle")}`))),
-    );
-    popup.addEventListener("click", (event) => {
-      if (event.target === popup || event.target?.closest?.("a")) close();
-    });
-    doc.body.append(popup);
-    doc.addEventListener("keydown", onKey, true);
-    closeButton.focus?.();
-  });
-  return button;
+  return h(doc, "a", { class: "help-icon set-about-button", "data-ui": "set-about", href: `#/learn/${current.article}`, "aria-label": t("compare.set.aboutOpen"), "data-hover-title": t("compare.set.aboutTitle"), "data-hover-text": t(`compare.set.${current.id}.about`), "data-hover-hint": t("compare.set.aboutHint") }, "?");
 }
 
 // The two tabs of the set page: Table and Player. tab is "table" or "player".
