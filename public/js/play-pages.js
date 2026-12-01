@@ -9,6 +9,7 @@ import { renderCreate } from "./create/create-page.js";
 import { approvalPanel } from "./approval-panel.js";
 import { pendingApprovals } from "./engine/approval.js";
 import { draft } from "./create/draft.js";
+import { canCarryOn } from "./create/create-model.js";
 import { renderCompare } from "./compare-page.js";
 import { refreshResultTab } from "./tab-state.js";
 import { PLAY_TABS, tabBar, rememberRun, loadAnyRun, registerPlayKeys, justFinished } from "./play-shared.js";
@@ -89,9 +90,9 @@ export async function renderReplayTab(ctx, requestedId) {
           }
         }
       : null;
-  // A run of the visitor own that failed can be carried on from the agent that failed.
+  // A run of the visitor own that failed, hit a limit, was stopped or was cut off can be carried on from the agent that stopped.
   const onRetry =
-    found.source === "local" && found.run.outcome === "failed"
+    found.source === "local" && canCarryOn(found.run.outcome)
       ? (agentId, choice, options = {}) => {
           draft.retry = choice ? withRetryChoice(found.run, agentId, choice) : found.run;
           draft.retryUseCurrent = options.useCurrentLimits !== false;

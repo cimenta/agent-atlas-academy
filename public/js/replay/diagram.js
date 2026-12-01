@@ -21,7 +21,7 @@ export const HOLD_MS = 2500;
 export const ROUND_MARK = "\u0001"; // where the round number goes in the badge text
 const realClock = { setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms), clearTimeout: (id) => globalThis.clearTimeout(id) };
 
-// onRetry(id): when given, an agent that failed gets a Retry button (retryLabel is its text).
+// onRetry(id): when given, an agent that failed or was stopped gets a Retry button (retryLabel is its text).
 // retryMenu: { arrowLabel, title, providerName(provider), tagText(choice), choicesOf(id) }; when given, the Retry button has an
 // arrow that opens a list of models, and a pick calls onRetry(id, choice.value).
 export function createReplayDiagram({ doc, design, wide, onSelect, statusText, boxLabel, startLabel = "", onRetry = null, retryLabel = "Retry", warnLabel = "Warning", errorLabel = "Error", retryMenu = null, clock = realClock, now = () => Date.now(), createdText = "created", freePlaceText = (n, max) => `${n}/${max}`, explain = null }) {
@@ -150,7 +150,7 @@ export function createReplayDiagram({ doc, design, wide, onSelect, statusText, b
       box.addEventListener("mouseleave", hideCard);
       box.addEventListener("blur", hideCard);
     }
-    // The button sits on the box, not in it (a button cannot hold a button); it shows only while the agent has failed.
+    // The button sits on the box, not in it (a button cannot hold a button); it shows while the agent has failed or was stopped (a limit, you, a cut connection).
     let retry = null;
     if (onRetry) {
       const main = h(doc, "button", { type: "button", class: "rnode-retry", "data-ui": `diagram-retry-${node.id}` }, retryLabel);
@@ -214,8 +214,9 @@ export function createReplayDiagram({ doc, design, wide, onSelect, statusText, b
       parts.status.textContent = `${sum ? sum.text : mark ? mark.text : statusText(agent ?? { status: idleStatus, ms: null })}${notes.get(id) ? ` · ${notes.get(id)}` : ""}${parts.created ? ` · ${createdText}` : ""}`;
       parts.box.setAttribute("data-dissent", String(mark?.dissent === true));
       if (parts.retry) {
-        parts.retry.hidden = status !== "error";
-        if (status !== "error" && menu?.getAttribute("data-for") === id) closeMenu();
+        const retryable = status === "error" || status === "stopped";
+        parts.retry.hidden = !retryable;
+        if (!retryable && menu?.getAttribute("data-for") === id) closeMenu();
       }
     }
     const { used, latest } = flowState(events, cursor, design);

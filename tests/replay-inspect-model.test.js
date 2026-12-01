@@ -345,3 +345,13 @@ test("a refused call counts as an error of its agent and a cut answer as a warni
   assert.equal(s.agents.free.errors, 1);
   assert.equal(s.agents.free.warnings, 1);
 });
+
+test("an agent that was working when a limit, you or a cut connection ended the run shows as stopped, with the reason", () => {
+  const base = events.slice(0, 5);
+  for (const [outcome, reason, expected] of [["stopped_limit", "steps", "steps"], ["stopped_user", undefined, "user"], ["interrupted", undefined, "interrupted"]]) {
+    const s = deriveInspector([...base, { t: 6, type: "agent_start", agent: "researcher", role: "R", model: "m", tools: [], system: "x" }, { t: 7, type: "done", outcome, ...(reason ? { reason } : {}) }]);
+    assert.equal(s.agents.researcher.status, "stopped", outcome);
+    assert.equal(s.agents.researcher.stopReason, expected, outcome);
+    assert.equal(s.agents.planner.status, "done", outcome);
+  }
+});

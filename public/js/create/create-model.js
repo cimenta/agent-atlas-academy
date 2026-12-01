@@ -156,6 +156,11 @@ export function agentRows({ design, slotName, slotIsFree, modelInfo, fallbackSlo
 
 const OUTCOMES = new Set(["finished", "stopped_user", "stopped_limit", "interrupted", "failed", "waiting_approval"]);
 
+// A run that ended before its work was done can be carried on from the agent where it stopped: it failed, a limit stopped it, you stopped
+// it, or the connection was cut. A finished run has nothing to carry on, and one waiting for approval has its own Approve button.
+export const CARRY_ON_OUTCOMES = new Set(["failed", "stopped_limit", "stopped_user", "interrupted"]);
+export const canCarryOn = (outcome) => CARRY_ON_OUTCOMES.has(outcome);
+
 const LIMIT_REASONS = new Set(["time", "steps", "tokens", "searches", "cost", "repeat", "agent_steps", "agent_tokens", "agent_searches", "rate_day", "rate_pool"]);
 
 // A run stopped at a limit says which one when the done event recorded it; older runs keep the general message.

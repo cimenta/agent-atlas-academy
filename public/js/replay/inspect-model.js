@@ -304,12 +304,12 @@ export function deriveInspector(events, cursor = events.length) {
         state.finished = true;
         state.outcome = typeof event.outcome === "string" ? event.outcome : null;
         state.reason = typeof event.reason === "string" ? event.reason : null;
-        // An agent that was working when a limit or you stopped the run is stopped, not still working.
-        if (state.outcome === "stopped_limit" || state.outcome === "stopped_user") {
+        // An agent that was working when a limit, you or a cut connection stopped the run is stopped, not still working.
+        if (state.outcome === "stopped_limit" || state.outcome === "stopped_user" || state.outcome === "interrupted") {
           for (const a of Object.values(agents)) {
             if (a.status !== "working") continue;
             a.status = "stopped";
-            a.stopReason = state.outcome === "stopped_user" ? "user" : (state.reason ?? "limit");
+            a.stopReason = state.outcome === "stopped_user" ? "user" : state.outcome === "interrupted" ? "interrupted" : (state.reason ?? "limit");
           }
         }
         break;

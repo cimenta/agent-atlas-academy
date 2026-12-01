@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canRun, reviewSummary, runOutcomeMessageKey } from "../public/js/create/create-model.js";
+import { canRun, canCarryOn, reviewSummary, runOutcomeMessageKey } from "../public/js/create/create-model.js";
 import { estimateRun } from "../public/js/engine/estimate.js";
 import { LIMIT_DEFAULTS } from "../public/js/engine/catalog.js";
 
@@ -123,4 +123,9 @@ test("handoffSkipper skips only as many repeats of a handoff as the earlier try 
   assert.equal(skip(h("N2")), true);
   assert.equal(skip(h("N2")), false);
   assert.equal(skip({ type: "handoff", from: "b", to: "a", note: "N1" }), false);
+});
+
+test("a run can be carried on after a failure, a limit, a stop by you or a cut connection, but not when finished or waiting for approval", () => {
+  for (const outcome of ["failed", "stopped_limit", "stopped_user", "interrupted"]) assert.equal(canCarryOn(outcome), true, outcome);
+  for (const outcome of ["finished", "waiting_approval", undefined, "nonsense"]) assert.equal(canCarryOn(outcome), false, String(outcome));
 });
