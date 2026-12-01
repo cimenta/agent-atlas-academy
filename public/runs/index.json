@@ -242,7 +242,9 @@
         "cs": "Delší řetěz přidává v každém kroku kvalitu, ale i čas a cenu, a chyba z počátku se táhne dál.",
         "sk": "Dlhší reťazec pridáva v každom kroku kvalitu, ale aj čas a cenu, a chyba z počiatku sa ťahá ďalej."
       },
-      "homeFull": true
+      "homeFull": true,
+      "studyMinutes": 16,
+      "runSeconds": 126
     },
     {
       "id": "mapreduce-simple",
@@ -334,7 +336,9 @@
         "en": "The quality of the whole run depends on the plan. The executor can call a tool: here the clock, because a model does not know what day it is.",
         "cs": "Kvalita celého běhu závisí na plánu. Vykonavatel může zavolat nástroj: tady hodiny, protože model neví, jaký je den.",
         "sk": "Kvalita celého behu závisí od plánu. Vykonávateľ môže zavolať nástroj: tu hodiny, pretože model nevie, aký je deň."
-      }
+      },
+      "studyMinutes": 18,
+      "runSeconds": 28
     },
     {
       "id": "mapreduce-complex",
@@ -1690,7 +1694,9 @@
         "en": "What an agent is, before any pattern: one worker, one task, one answer.",
         "cs": "Co je agent, ještě před jakýmkoli vzorem: jeden worker, jeden úkol, jedna odpověď.",
         "sk": "Čo je agent ešte pred akýmkoľvek vzorom: jeden worker, jedna úloha, jedna odpoveď."
-      }
+      },
+      "studyMinutes": 8,
+      "runSeconds": 8
     },
     {
       "id": "cmp-note-sequential",
@@ -1711,7 +1717,9 @@
         "en": "How a chain gets a result from three steps, and that nobody sends the note back for a rewrite.",
         "cs": "Jak řetěz dojde k výsledku ze tří kroků a že poznámku nikdo nevrací k přepsání.",
         "sk": "Ako reťaz príde k výsledku z troch krokov a že poznámku nikto nevracia na prepísanie."
-      }
+      },
+      "studyMinutes": 11,
+      "runSeconds": 9
     },
     {
       "id": "cmp-note-router",
@@ -1732,7 +1740,9 @@
         "en": "That a router saves calls by not asking everyone.",
         "cs": "Že router šetří volání tím, že se nezeptá všech.",
         "sk": "Že router šetrí volania tým, že sa nespýta všetkých."
-      }
+      },
+      "studyMinutes": 10,
+      "runSeconds": 4
     },
     {
       "id": "cmp-note-evaluator",
@@ -1753,7 +1763,9 @@
         "en": "What checking costs: more calls, and a check does not guarantee that the result meets the criteria.",
         "cs": "Co stojí kontrola: víc volání, a kontrola nezaručí, že výsledek splní kritéria.",
         "sk": "Čo stojí kontrola: viac volaní, a kontrola nezaručí, že výsledok splní kritériá."
-      }
+      },
+      "studyMinutes": 11,
+      "runSeconds": 8
     },
     {
       "id": "cmp-trip-sequential",
@@ -1774,7 +1786,9 @@
         "en": "A chain on a bigger task: complete, but nothing checks the budget against the timetable.",
         "cs": "Řetěz u větší úlohy: úplný, ale nikdo nekontroluje rozpočet proti časovému plánu.",
         "sk": "Reťaz pri väčšej úlohe: úplný, ale nikto nekontroluje rozpočet voči časovému plánu."
-      }
+      },
+      "studyMinutes": 12,
+      "runSeconds": 19
     },
     {
       "id": "cmp-trip-supervisor",
@@ -1795,7 +1809,9 @@
         "en": "Why a supervisor reads every result, and why it needs more calls than the chain.",
         "cs": "Proč supervisor čte každý výsledek a proč potřebuje víc volání než řetěz.",
         "sk": "Prečo supervisor číta každý výsledok a prečo potrebuje viac volaní ako reťaz."
-      }
+      },
+      "studyMinutes": 16,
+      "runSeconds": 22
     },
     {
       "id": "cmp-trip-planexec",
@@ -1816,7 +1832,9 @@
         "en": "That the plan is visible before the work, and that this recording was the most expensive.",
         "cs": "Že plán je vidět před prací a že toto nahrávání bylo nejdražší.",
         "sk": "Že plán je vidieť pred prácou a že toto nahrávanie bolo najdrahšie."
-      }
+      },
+      "studyMinutes": 16,
+      "runSeconds": 40
     },
     {
       "id": "cmp-trip-evaluator",
@@ -1837,7 +1855,9 @@
         "en": "Checking looked for faults and found some, but two rounds did not settle them: a check can find a problem without solving it.",
         "cs": "Kontrola hledala chyby a našla je, ale dvě kola je nevyřešila: kontrola může problém najít, a přesto ho nevyřešit.",
         "sk": "Kontrola hľadala chyby a našla ich, ale dve kolá ich nevyriešili: kontrola môže problém nájsť, a predsa ho nevyriešiť."
-      }
+      },
+      "studyMinutes": 13,
+      "runSeconds": 20
     },
     {
       "id": "parallel-simple",
@@ -1860,7 +1880,9 @@
         "en": "Agents that work at the same time do not wait for each other, and a combiner joins what they found.",
         "cs": "Agenti pracující současně na sebe nečekají a combiner spojí, co našli.",
         "sk": "Agenti, ktorí pracujú naraz, na seba nečakajú a combiner spojí, čo našli."
-      }
+      },
+      "studyMinutes": 13,
+      "runSeconds": 36
     },
     {
       "id": "voting-simple",
@@ -1883,7 +1905,9 @@
         "en": "Independent answers can disagree; a vote shows how sure the group is, not who is right.",
         "cs": "Nezávislé odpovědi se mohou lišit; hlasování ukáže, jak jistá je skupina, ne kdo má pravdu.",
         "sk": "Nezávislé odpovede sa môžu líšiť; hlasovanie ukáže, ako istá je skupina, nie kto má pravdu."
-      }
+      },
+      "studyMinutes": 11,
+      "runSeconds": 18
     },
     {
       "id": "voting-complex",
@@ -1906,7 +1930,9 @@
         "en": "More voters make the result steadier and cost more; a split vote is information, not an error.",
         "cs": "Víc hlasujících činí výsledek stabilnější a stojí víc; rozdělené hlasy jsou informace, ne chyba.",
         "sk": "Viac hlasujúcich robí výsledok stabilnejším a stojí viac; rozdelené hlasy sú informácia, nie chyba."
-      }
+      },
+      "studyMinutes": 13,
+      "runSeconds": 59
     },
     {
       "id": "evaluator-complex",
@@ -1929,7 +1955,9 @@
         "en": "Good criteria decide the quality; every extra round costs tokens, and the loop stops when the work is accepted.",
         "cs": "Kvalitu určují dobrá kritéria; každé další kolo stojí tokeny a smyčka skončí, když je práce přijata.",
         "sk": "Kvalitu určujú dobré kritériá; každé ďalšie kolo stojí tokeny a slučka skončí, keď je práca prijatá."
-      }
+      },
+      "studyMinutes": 11,
+      "runSeconds": 41
     },
     {
       "id": "debate-complex",
@@ -1952,7 +1980,9 @@
         "en": "More rounds make the arguments answer each other, but they repeat themselves and cost tokens.",
         "cs": "Víc kol způsobí, že si argumenty odpovídají, ale opakují se a stojí tokeny.",
         "sk": "Viac kôl spôsobí, že si argumenty odpovedajú, ale opakujú sa a stoja tokeny."
-      }
+      },
+      "studyMinutes": 18,
+      "runSeconds": 137
     }
   ]
 }
