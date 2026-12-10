@@ -38,7 +38,7 @@ export function renderHelp(ctx, topicId) {
     for (const link of node.querySelectorAll("a[href]")) {
       const id = ["bug", "idea", "issues"].find((name) => DESTINATIONS[name] === link.getAttribute("href"));
       if (!id || !goKeys[id]) continue;
-      link.after(" ", h(doc, "span", { class: "kbd-keys", "data-ui": `shortcut-hint-${id}` }, h(doc, "kbd", {}, "g"), ` ${t("shortcuts.then")} `, h(doc, "kbd", {}, goKeys[id])));
+      link.after(" ", h(doc, "span", { class: "kbd-keys help-shortcut", "data-ui": `shortcut-hint-${id}` }, h(doc, "kbd", {}, "g"), ` ${t("shortcuts.then")} `, h(doc, "kbd", {}, goKeys[id])));
     }
   };
 
