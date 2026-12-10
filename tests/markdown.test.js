@@ -113,3 +113,12 @@ test("renderBlocks never creates a script element and hardens links", () => {
   assert.equal(link.attrs.rel, "noopener noreferrer");
   assert.equal(link.attrs.href, "https://example.com");
 });
+
+test("a link to another site opens in a new tab, a link inside the site does not", () => {
+  const doc = fakeDocument();
+  const nodes = collect(renderBlocks(parseMarkdown("[out](https://example.com) and [in](#/help/bugs)"), doc));
+  const [out, inside] = nodes.filter((n) => n.tag === "a");
+  assert.equal(out.attrs.target, "_blank");
+  assert.equal(out.attrs.rel, "noopener noreferrer");
+  assert.equal(inside.attrs.target, undefined);
+});

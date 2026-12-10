@@ -26,3 +26,14 @@ test("the real help text has topics in both languages", async () => {
     assert.ok(splitTopics(dict["help.body"]).length >= 7, lang);
   }
 });
+
+test("the bugs topic links to the three pages that the g b, g f and g i shortcuts open, in every language", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { DESTINATIONS } = await import("../public/js/shortcuts.js");
+  for (const file of ["locales/en.json", "locales/cs.json", "lang/sk/ui.json"]) {
+    const dict = JSON.parse(await readFile(new URL(`../public/${file}`, import.meta.url), "utf8"));
+    const topic = splitTopics(dict["help.body"]).find((t) => t.id === "bugs");
+    assert.ok(topic, file);
+    for (const id of ["bug", "idea", "issues"]) assert.ok(topic.text.includes(`](${DESTINATIONS[id]})`), `${file} ${id}`);
+  }
+});

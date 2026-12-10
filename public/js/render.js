@@ -7,6 +7,8 @@ function renderInline(inline, doc) {
     const a = doc.createElement("a");
     a.setAttribute("href", inline.href);
     a.setAttribute("rel", "noopener noreferrer");
+    // A link to another site opens in a new tab, so the page the visitor reads stays open; a link inside the site does not.
+    if (/^https?:/i.test(inline.href)) a.setAttribute("target", "_blank");
     a.textContent = inline.text;
     return a;
   }

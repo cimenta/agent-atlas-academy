@@ -6,6 +6,7 @@ import { renderBlocks } from "./render.js";
 import { setTitle } from "./pages.js";
 import { markText, findMatches } from "./text-search.js";
 import { splitTopics } from "./help-topics.js";
+import { DESTINATIONS, DEFAULT_GO_KEYS } from "./shortcuts.js";
 
 export { splitTopics };
 
@@ -28,8 +29,22 @@ export function renderHelp(ctx, topicId) {
   const side = h(doc, "div", { class: "learn-side", "data-ui": "help-topics", role: "group", "aria-label": t("help.topics") });
   const main = h(doc, "div", { class: "learn-main help-main", "data-ui": "help-content" });
 
+  // A link that a "go to" shortcut also opens (report a bug, suggest a feature, see the issues) shows that shortcut after it,
+  // with the letters the visitor has set. Nothing is shown when the shortcuts are turned off in Settings.
+  const addShortcutHints = (node) => {
+    const settings = ctx.settings?.get?.();
+    if (settings && settings.shortcuts === false) return;
+    const goKeys = settings?.goKeys ?? DEFAULT_GO_KEYS;
+    for (const link of node.querySelectorAll("a[href]")) {
+      const id = ["bug", "idea", "issues"].find((name) => DESTINATIONS[name] === link.getAttribute("href"));
+      if (!id || !goKeys[id]) continue;
+      link.after(" ", h(doc, "span", { class: "kbd-keys", "data-ui": `shortcut-hint-${id}` }, h(doc, "kbd", {}, "g"), ` ${t("shortcuts.then")} `, h(doc, "kbd", {}, goKeys[id])));
+    }
+  };
+
   const topicNode = (topic) => {
     const node = h(doc, "section", { class: "help-topic" }, h(doc, "h2", {}, topic.title), renderBlocks(parseMarkdown(topic.text), doc));
+    addShortcutHints(node);
     // Every section heading knows its id, so a link or a ? button can point at it.
     for (const heading of node.querySelectorAll("h3")) {
       const section = topic.sections.find((s) => s.title === heading.textContent);

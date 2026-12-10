@@ -26,8 +26,9 @@
       "speed"
     ],
     "teaches": {
-      "en": "More agents in parallel bring more views for about the same waiting time, and cost more in tokens.",
-      "cs": "Víc paralelních agentů přinese víc pohledů za zhruba stejnou dobu čekání, ale stojí víc tokenů."
+      "en": "More agents side by side bring more views, and the combiner shows where they agree. On a free provider that serves calls one by one the wait still adds up.",
+      "cs": "Víc agentů vedle sebe přinese víc pohledů a slučovač ukáže, v čem se shodují. U bezplatného poskytovatele, který volání obsluhuje jedno po druhém, se čekání stejně sečte.",
+      "sk": "Viac agentov vedľa seba prinesie viac pohľadov a zlučovač ukáže, v čom sa zhodujú. Pri bezplatnom poskytovateľovi, ktorý volania obsluhuje jedno po druhom, sa čakanie aj tak sčíta."
     }
   },
   "design": {

@@ -1696,7 +1696,12 @@
         "sk": "Čo je agent ešte pred akýmkoľvek vzorom: jeden worker, jedna úloha, jedna odpoveď."
       },
       "studyMinutes": 8,
-      "runSeconds": 8
+      "runSeconds": 8,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-note-sequential",
@@ -1719,7 +1724,12 @@
         "sk": "Ako reťaz príde k výsledku z troch krokov a že poznámku nikto nevracia na prepísanie."
       },
       "studyMinutes": 11,
-      "runSeconds": 9
+      "runSeconds": 9,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-note-router",
@@ -1742,7 +1752,12 @@
         "sk": "Že router šetrí volania tým, že sa nespýta všetkých."
       },
       "studyMinutes": 10,
-      "runSeconds": 4
+      "runSeconds": 4,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-note-evaluator",
@@ -1765,7 +1780,12 @@
         "sk": "Čo stojí kontrola: viac volaní, a kontrola nezaručí, že výsledok splní kritériá."
       },
       "studyMinutes": 11,
-      "runSeconds": 8
+      "runSeconds": 8,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-trip-sequential",
@@ -1788,7 +1808,12 @@
         "sk": "Reťaz pri väčšej úlohe: úplný, ale nikto nekontroluje rozpočet voči časovému plánu."
       },
       "studyMinutes": 12,
-      "runSeconds": 19
+      "runSeconds": 19,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-trip-supervisor",
@@ -1811,7 +1836,12 @@
         "sk": "Prečo supervisor číta každý výsledok a prečo potrebuje viac volaní ako reťaz."
       },
       "studyMinutes": 16,
-      "runSeconds": 22
+      "runSeconds": 22,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-trip-planexec",
@@ -1834,7 +1864,12 @@
         "sk": "Že plán je vidieť pred prácou a že toto nahrávanie bolo najdrahšie."
       },
       "studyMinutes": 16,
-      "runSeconds": 40
+      "runSeconds": 40,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "cmp-trip-evaluator",
@@ -1857,7 +1892,12 @@
         "sk": "Kontrola hľadala chyby a našla ich, ale dve kolá ich nevyriešili: kontrola môže problém nájsť, a predsa ho nevyriešiť."
       },
       "studyMinutes": 13,
-      "runSeconds": 20
+      "runSeconds": 20,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "parallel-simple",
@@ -1882,7 +1922,12 @@
         "sk": "Agenti, ktorí pracujú naraz, na seba nečakajú a combiner spojí, čo našli."
       },
       "studyMinutes": 13,
-      "runSeconds": 36
+      "runSeconds": 36,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "voting-simple",
@@ -1907,7 +1952,12 @@
         "sk": "Nezávislé odpovede sa môžu líšiť; hlasovanie ukáže, ako istá je skupina, nie kto má pravdu."
       },
       "studyMinutes": 11,
-      "runSeconds": 18
+      "runSeconds": 18,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "voting-complex",
@@ -1932,7 +1982,12 @@
         "sk": "Viac hlasujúcich robí výsledok stabilnejším a stojí viac; rozdelené hlasy sú informácia, nie chyba."
       },
       "studyMinutes": 13,
-      "runSeconds": 59
+      "runSeconds": 59,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "evaluator-complex",
@@ -1957,7 +2012,12 @@
         "sk": "Kvalitu určujú dobré kritériá; každé ďalšie kolo stojí tokeny a slučka skončí, keď je práca prijatá."
       },
       "studyMinutes": 11,
-      "runSeconds": 41
+      "runSeconds": 41,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
     },
     {
       "id": "debate-complex",
@@ -1982,7 +2042,43 @@
         "sk": "Viac kôl spôsobí, že si argumenty odpovedajú, ale opakujú sa a stoja tokeny."
       },
       "studyMinutes": 18,
-      "runSeconds": 137
+      "runSeconds": 137,
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ]
+    },
+    {
+      "id": "parallel-complex",
+      "title": "A town of 20,000 people wants to reduce car traffic in its c…",
+      "pattern": "parallel",
+      "language": "en",
+      "timeScale": 3,
+      "provider": "openrouter",
+      "outcome": "finished",
+      "tags": [
+        "parallel-work",
+        "combining-answers",
+        "decision-making",
+        "speed"
+      ],
+      "level": 2,
+      "paths": {
+        "patterns": 9
+      },
+      "teaches": {
+        "en": "More agents side by side bring more views, and the combiner shows where they agree. On a free provider that serves calls one by one the wait still adds up.",
+        "cs": "Víc agentů vedle sebe přinese víc pohledů a slučovač ukáže, v čem se shodují. U bezplatného poskytovatele, který volání obsluhuje jedno po druhém, se čekání stejně sečte.",
+        "sk": "Viac agentov vedľa seba prinesie viac pohľadov a zlučovač ukáže, v čom sa zhodujú. Pri bezplatnom poskytovateľovi, ktorý volania obsluhuje jedno po druhom, sa čakanie aj tak sčíta."
+      },
+      "detail": [
+        "en",
+        "cs",
+        "sk"
+      ],
+      "studyMinutes": 13,
+      "runSeconds": 145
     }
   ]
 }

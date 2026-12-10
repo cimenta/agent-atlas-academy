@@ -1,0 +1,9 @@
+{
+  "1": "All four agents start at the same moment and each answers from its own point of view.",
+  "6": "The first answer: the Resident. The others do not see it.",
+  "12": "The fourth answer, after about 83 seconds. The free model served the four calls one after another.",
+  "16": "Four handoffs bring the answers to the combiner.",
+  "19": "The combiner joins the four views into one plan and marks where all four agree.",
+  "23": "The critic finds gaps in the plan, for example that no targets are given.",
+  "24": "The run ends after about 145 seconds."
+}

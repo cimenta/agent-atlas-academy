@@ -1,0 +1,6 @@
+{
+  "about": "Four agents each answer the same question from their own point of view, a combiner joins the four answers into one plan, and a critic reads the plan.",
+  "how": "The Resident, the Shop owner, the City planner and the Cyclist start together and do not see each other's answers. The combiner gets all four and writes one plan, and the critic then looks for gaps in it.",
+  "learns": "More agents side by side bring more views, and the combiner shows where they agree. On a free provider that serves calls one by one the waiting time still adds up, and the combiner and the critic are two more steps.",
+  "watch": "The four answers arriving after about 14, 36, 53 and 83 seconds, not at once; the combiner marking where all four agree; and the critic, which finds gaps such as missing targets."
+}

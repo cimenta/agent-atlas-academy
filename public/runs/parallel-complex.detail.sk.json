@@ -1,0 +1,6 @@
+{
+  "about": "Štyria agenti odpovedajú na tú istú otázku každý zo svojho pohľadu, zlučovač spojí štyri odpovede do jedného plánu a kritik plán prečíta.",
+  "how": "Obyvateľ, Majiteľ obchodu, Mestský plánovač a Cyklista začnú spolu a navzájom svoje odpovede nevidia. Zlučovač dostane všetky štyri a napíše jeden plán, kritik v ňom potom hľadá medzery.",
+  "learns": "Viac agentov vedľa seba prinesie viac pohľadov a zlučovač ukáže, v čom sa zhodujú. Pri bezplatnom poskytovateľovi, ktorý volania obsluhuje jedno po druhom, sa čas čakania aj tak sčíta a zlučovač s kritikom sú ešte dva kroky navyše.",
+  "watch": "Štyri odpovede, ktoré prichádzajú po približne 14, 36, 53 a 83 sekundách, nie naraz; zlučovač, ktorý označí, v čom sa všetci štyria zhodujú; a kritika, ktorý nájde medzery, napríklad chýbajúce ciele."
+}
